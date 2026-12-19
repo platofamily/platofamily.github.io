@@ -230,3 +230,76 @@ export async function fetchAlbums(): Promise<Album[]> {
     return [];
   }
 }
+
+
+/* ===== حالة التقديم (مفتوح / مغلق / قريبًا) ===== */
+export type ApplySettings = { state: string; soonText: string; formUrl: string; opensAt: string; closesAt: string };
+
+export async function fetchApply(): Promise<ApplySettings> {
+  const fallback: ApplySettings = { state: 'closed', soonText: 'التقديم هيفتح قريبًا', formUrl: '', opensAt: '', closesAt: '' };
+  try {
+    const raw = document.documentElement.dataset.base || '/';
+    const base = raw.endsWith('/') ? raw : `${raw}/`;
+    const res = await fetch(`${base}data/site.json`, { cache: 'no-store' });
+    if (!res.ok) return fallback;
+    const data = await res.json();
+    const a = data?.apply || {};
+    return {
+      state: a.state === 'open' || a.state === 'soon' ? a.state : 'closed',
+      soonText: typeof a.soonText === 'string' && a.soonText.trim() ? a.soonText : fallback.soonText,
+      formUrl: typeof a.formUrl === 'string' ? a.formUrl : '',
+      opensAt: typeof a.opensAt === 'string' ? a.opensAt : '',
+      closesAt: typeof a.closesAt === 'string' ? a.closesAt : '',
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+const SITE_PATH = 'public/data/site.json';
+
+/** تحديث حالة التقديم في site.json من غير ما يلمس باقي الملف. */
+export async function publishApply(values: ApplySettings): Promise<PublishResult> {
+  const { token, owner, repo, branch } = ghConfig();
+  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «المحتوى».' };
+  const api = `https://api.github.com/repos/${owner}/${repo}/contents/${SITE_PATH}`;
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  try {
+    const head = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
+    let sha = '';
+    let data: any = {};
+    if (head.status === 200) {
+      const meta = await head.json();
+      sha = typeof meta?.sha === 'string' ? meta.sha : '';
+      if (typeof meta?.content === 'string') {
+        try {
+          data = JSON.parse(atob(meta.content.replace(/\n/g, ''))) || {};
+        } catch {
+          data = {};
+        }
+      }
+    } else if (head.status === 401) {
+      return { ok: false, message: 'التوكن غلط أو منتهي.' };
+    } else if (head.status === 403) {
+      return { ok: false, message: 'التوكن ملوش صلاحية Contents: Read and write.' };
+    }
+    data.apply = { ...(data.apply || {}), ...values };
+    const putBody: Record<string, unknown> = {
+      message: 'تحديث حالة التقديم من لوحة الإدارة',
+      content: toBase64(JSON.stringify(data, null, 2)),
+      branch,
+    };
+    if (sha) putBody.sha = sha;
+    const put = await fetch(api, { method: 'PUT', headers, body: JSON.stringify(putBody) });
+    if (!put.ok) return { ok: false, message: `فشل النشر (كود ${put.status}).` };
+    const done = await put.json().catch(() => null);
+    const commit = typeof done?.commit?.sha === 'string' ? done.commit.sha.slice(0, 7) : '';
+    return { ok: true, message: commit ? `اتنشر. الكوميت ${commit}. الموقع بيتبني خلال دقيقة.` : 'اتنشر.' };
+  } catch {
+    return { ok: false, message: 'مش قادر أوصل GitHub من المتصفح ده.' };
+  }
+}

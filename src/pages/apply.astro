@@ -1,13 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import { season } from '../data/site';
+import ApplyBlock from '../components/sections/ApplyBlock.astro';
+import { loadApply } from '../data/apply';
 import type { Section as SectionDef } from '../data/sections';
 import { MODEL } from '../data/model';
 
 const sections: SectionDef[] = MODEL.apply;
+const apply = loadApply();
 ---
 
 <Base title="PLATO — التقديمات" description="جاهز تبدأ رحلتك معانا؟ استنى مواعيد فتح التقديم لأسرة PLATO قريبًا.">
-  {sections.map((section) => <Section section={section} />)}
+  {sections.map((section) =>
+    section.type === 'applyBlock'
+      ? <ApplyBlock {...section} state={apply.state} soonText={apply.soonText} formUrl={apply.formUrl} />
+      : <Section section={section} />
+  )}
 </Base>

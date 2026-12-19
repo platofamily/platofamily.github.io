@@ -67,6 +67,8 @@
   "members": [],
   "text": {},
   "apply": {
+    "state": "closed",
+    "soonText": "التقديم هيفتح قريبًا",
     "formUrl": "",
     "opensAt": "",
     "closesAt": ""

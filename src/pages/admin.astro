@@ -126,12 +126,21 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
           <label class="admin__field"><span>اسم الريبو</span><input id="set-repo" type="text" dir="ltr" placeholder="platofamily.github.io" /></label>
           <label class="admin__field"><span>الفرع (branch)</span><input id="set-branch" type="text" dir="ltr" placeholder="main" /></label>
           <label class="admin__field"><span>لينك فورم التقديم</span><input id="set-form" type="url" dir="ltr" /></label>
-          <label class="admin__field"><span>تاريخ فتح التقديم</span><input id="set-open" type="date" dir="ltr" /></label>
-          <label class="admin__field"><span>تاريخ قفل التقديم</span><input id="set-close" type="date" dir="ltr" /></label>
+          <label class="admin__field"><span>تاريخ فتح التقديم (اختياري)</span><input id="set-open" type="date" dir="ltr" /></label>
+          <label class="admin__field"><span>تاريخ قفل التقديم (اختياري)</span><input id="set-close" type="date" dir="ltr" /></label>
+          <label class="admin__field"><span>حالة التقديم على الموقع</span>
+            <select id="set-apply-state">
+              <option value="closed">مغلق</option>
+              <option value="soon">قريبًا</option>
+              <option value="open">مفتوح</option>
+            </select>
+          </label>
         </div>
         <div class="admin__tools">
+          <button class="btn btn--solid" type="button" id="set-apply-push">تطبيق حالة التقديم على الموقع</button>
           <button class="btn btn--solid" type="button" id="set-save">حفظ الإعدادات</button>
         </div>
+        <p class="admin__status" id="set-apply-status" role="status"></p>
         <p class="admin__status" id="set-status" role="status"></p>
       </div>
 
@@ -150,7 +159,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
 
 <script>
   import { collectEditable, readLocal, writeLocal, fetchPublished, type Editable } from '../scripts/content-lib';
-  import { loadSite, publishSite, previewSite, endPreview, publishPages } from '../scripts/admin-store';
+  import { loadSite, publishSite, previewSite, endPreview, publishPages, fetchApply, publishApply } from '../scripts/admin-store';
   import type { SiteData } from '../scripts/site-data';
 
   const RAW_BASE = document.documentElement.dataset.base || '/';
@@ -595,6 +604,12 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
     if (formLink) formLink.value = apps.form || '';
     if (open) open.value = apps.open || '';
     if (close) close.value = apps.close || '';
+    void fetchApply().then((a) => {
+      const sel = $('set-apply-state') as HTMLSelectElement | null;
+      if (sel) sel.value = a.state;
+      const st = $('set-apply-status');
+      if (st) st.textContent = '';
+    });
   }
 
   $('set-save')?.addEventListener('click', async () => {
@@ -611,6 +626,23 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
     ls.set(SETTINGS_KEY, JSON.stringify(apps));
     const st = $('set-status');
     if (st) st.textContent = 'اتحفظت الإعدادات على الجهاز ده.';
+  });
+
+  $('set-apply-push')?.addEventListener('click', async () => {
+    const st = $('set-apply-status');
+    const sel = $('set-apply-state') as HTMLSelectElement | null;
+    const state = sel?.value === 'open' || sel?.value === 'soon' ? sel.value : 'closed';
+    const formUrl = ($('set-form') as HTMLInputElement | null)?.value.trim() || '';
+    const opensAt = ($('set-open') as HTMLInputElement | null)?.value || '';
+    const closesAt = ($('set-close') as HTMLInputElement | null)?.value || '';
+    if (state === 'open' && !formUrl) {
+      if (st) st.textContent = 'عشان تفتح التقديم لازم لينك الفورم. حطه الأول.';
+      return;
+    }
+    if (st) st.textContent = 'بننشر…';
+    const current = await fetchApply();
+    const res = await publishApply({ ...current, state, formUrl, opensAt, closesAt });
+    if (st) st.textContent = res.message;
   });
 
   document.querySelectorAll<HTMLElement>('[data-tab]').forEach((btn) => {

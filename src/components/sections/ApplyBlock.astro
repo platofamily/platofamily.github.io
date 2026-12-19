@@ -1,53 +1,36 @@
 ---
 import ShareButton from '../ShareButton.astro';
 
-type Props = { title: string; line: string; shareTitle: string; open: boolean; closedText: string };
-const { title, line, shareTitle, open, closedText } = Astro.props;
+type Props = {
+  title: string;
+  line: string;
+  shareTitle: string;
+  open?: boolean;
+  closedText: string;
+  state?: 'open' | 'closed' | 'soon';
+  soonText?: string;
+  formUrl?: string;
+};
+const { title, line, shareTitle, closedText, soonText = 'التقديم هيفتح قريبًا' } = Astro.props;
+/* الحالة من بيانات الموقع وقت البناء؛ لو مش موجودة نرجع لحقل open القديم */
+const state = Astro.props.state ?? (Astro.props.open ? 'open' : 'closed');
+const formUrl = (Astro.props.formUrl || '').trim();
+const isOpen = state === 'open';
+const showForm = isOpen && formUrl !== '';
+const chip = state === 'closed' ? closedText : state === 'soon' ? soonText : '';
 ---
 
-<section class="apply">
+<section class="apply" data-apply-state={state}>
   <div class="wrap apply__inner">
     <span class="ring" aria-hidden="true"></span>
     <h1 class="apply__title">{title}</h1>
     <p class="apply__line">{line}</p>
     <ShareButton title={shareTitle} />
-    <div class="apply__slot" data-apply-slot hidden>
-      <iframe class="apply__frame" data-apply-frame title="فورم التقديم" loading="lazy" referrerpolicy="no-referrer"></iframe>
-    </div>
-    <p class="apply__closed" data-apply-closed>{closedText}</p>
+    {showForm && (
+      <div class="apply__slot" data-apply-slot>
+        <iframe class="apply__frame" data-apply-frame src={formUrl} title="فورم التقديم" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+    )}
+    {chip && <p class="apply__closed" data-apply-closed>{chip}</p>}
   </div>
 </section>
-
-<script>
-  const slot = document.querySelector<HTMLElement>('[data-apply-slot]');
-  const frame = document.querySelector<HTMLIFrameElement>('[data-apply-frame]');
-  const closed = document.querySelector<HTMLElement>('[data-apply-closed]');
-  const readLocalForm = () => {
-    try {
-      const apps = JSON.parse(localStorage.getItem('plato-apps') || '{}');
-      return typeof apps.form === 'string' ? apps.form.trim() : '';
-    } catch {
-      return '';
-    }
-  };
-  const readPublishedForm = async () => {
-    const raw = document.documentElement.dataset.base || '/';
-    const base = raw.endsWith('/') ? raw : `${raw}/`;
-    try {
-      const res = await fetch(`${base}content.json`, { cache: 'no-cache' });
-      if (!res.ok) return '';
-      const data = await res.json();
-      const value = data?.['apply:form'];
-      return typeof value === 'string' ? value.trim() : '';
-    } catch {
-      return '';
-    }
-  };
-  void (async () => {
-    const url = readLocalForm() || (await readPublishedForm());
-    if (!url || !slot || !frame) return;
-    frame.src = url;
-    slot.hidden = false;
-    if (closed) closed.hidden = true;
-  })();
-</script>
