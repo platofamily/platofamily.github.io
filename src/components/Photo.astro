@@ -1,5 +1,6 @@
 ---
 import { BASE } from '../data/site';
+import sizes from '../data/img-sizes.json';
 
 type Props = {
   src: string;
@@ -11,8 +12,23 @@ type Props = {
 
 const { src, alt = '', class: cls = '', ratio, eager = false } = Astro.props;
 const url = /^https?:/.test(src) ? src : `${BASE}assets/${src}`;
+const rel = src.replace(/^assets\//, '');
+const dims = (sizes as Record<string, [number, number]>)[rel];
+const smallRel = rel.replace(/\.(webp|jpe?g|png)$/i, '-820.webp');
+const hasSmall = !!dims && dims[0] > 820;
+const srcset = hasSmall ? `${BASE}assets/${smallRel} 820w, ${url} ${dims[0]}w` : undefined;
 ---
 
 <div class:list={['photo', cls]} style={ratio ? `aspect-ratio:${ratio}` : undefined}>
-  <img src={url} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img
+    src={url}
+    alt={alt}
+    width={dims ? dims[0] : undefined}
+    height={dims ? dims[1] : undefined}
+    srcset={srcset}
+    sizes={hasSmall ? '(max-width: 760px) 92vw, 46vw' : undefined}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  />
 </div>
