@@ -1,0 +1,48 @@
+---
+import LogoMark from './LogoMark.astro';
+---
+
+<div class="bye" id="bye" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="وداعًا">
+  <div class="bye__inner">
+    <LogoMark size={116} cls="bye__mark" />
+    <p class="bye__vale">VALE</p>
+    <p class="bye__ar">وداعًا</p>
+    <p class="bye__hint">تقدر تقفل التاب دلوقتي</p>
+    <button class="bye__back" type="button" id="bye-back">رجوع للموقع</button>
+  </div>
+</div>
+
+<script>
+  const bye = document.getElementById('bye');
+  const exitBtn = document.querySelector('[data-site-exit]');
+
+  const showBye = () => {
+    if (!bye || !bye.hidden) return;
+    bye.hidden = false;
+    bye.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => bye.classList.add('is-on'));
+    document.body.classList.add('is-locked');
+    document.getElementById('bye-back')?.focus();
+  };
+
+  exitBtn?.addEventListener('click', () => {
+    try {
+      window.close();
+    } catch {
+      /* المتصفح رفض */
+    }
+    /* لو التاب لسه مفتوح، المتصفح رفض الإغلاق: شاشة الوداع */
+    window.setTimeout(() => {
+      if (!window.closed) showBye();
+    }, 420);
+  });
+
+  document.getElementById('bye-back')?.addEventListener('click', () => {
+    try {
+      localStorage.removeItem('plato-entered-v1');
+    } catch {
+      /* التخزين مقفول */
+    }
+    location.reload();
+  });
+</script>

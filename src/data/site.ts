@@ -7,6 +7,15 @@ export const site = (import.meta.env.SITE || 'https://platofamily.github.io').re
 export type NavLeaf = { label: string; href: string };
 export type NavSection = { label: string; href: string; children: NavLeaf[] };
 
+// روابط القسم ١٢ من المواصفات.
+export const links = {
+  facebookPage: 'https://facebook.com/profile.php?id=61555999348153',
+  group1: 'https://facebook.com/groups/861883486916900',
+  group2: 'https://facebook.com/groups/1067812702210021',
+  group3: 'https://facebook.com/groups/844581291197090',
+  group4: 'https://facebook.com/groups/6992914364093530',
+};
+
 export const sections: NavSection[] = [
   {
     label: 'قسم الفلسفة',
@@ -58,6 +67,11 @@ export const sections: NavSection[] = [
     label: 'خليك معانا',
     href: '/join',
     children: [
+      { label: 'الصفحة الرسمية للأسرة', href: links.facebookPage },
+      { label: 'جروب المستوى الأول', href: links.group1 },
+      { label: 'جروب المستوى الثاني', href: links.group2 },
+      { label: 'جروب المستوى الثالث', href: links.group3 },
+      { label: 'جروب المستوى الرابع', href: links.group4 },
       { label: 'تواصل مع مقرر الأسرة', href: '/join/contact' },
     ],
   },
@@ -72,14 +86,6 @@ export const bottomBar = [
   { label: 'خليك معانا', href: '/join', icon: 'join' },
 ];
 
-// روابط القسم ١٢ من المواصفات.
-export const links = {
-  facebookPage: 'https://facebook.com/profile.php?id=61555999348153',
-  group1: 'https://facebook.com/groups/861883486916900',
-  group2: 'https://facebook.com/groups/1067812702210021',
-  group3: 'https://facebook.com/groups/844581291197090',
-  group4: 'https://facebook.com/groups/6992914364093530',
-};
 
 // التقديمات: مفتوحة/مغلقة بالتواريخ. لا تواريخ متفق عليها بعد، فالحالة الهادئة هي الافتراضية.
 export const season = {

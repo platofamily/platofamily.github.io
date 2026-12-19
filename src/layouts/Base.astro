@@ -9,6 +9,7 @@ import Footer from '../components/Footer.astro';
 import SearchPanel from '../components/SearchPanel.astro';
 import AdminDialog from '../components/AdminDialog.astro';
 import Preloader from '../components/Preloader.astro';
+import ExitScreen from '../components/ExitScreen.astro';
 import SiteNav from '../components/SiteNav.astro';
 import PageNav from '../components/PageNav.astro';
 import { BASE, site } from '../data/site';
@@ -102,7 +103,8 @@ const canonical = `${site}${path}/`;
   </head>
 
   <body>
-    {preloader && <Preloader />}
+    {preloader && <Preloader />
+    <ExitScreen />}
     <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
     <Header />
     <Sidebar />

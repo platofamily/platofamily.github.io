@@ -37,17 +37,30 @@ const isLeaf = (href: string) => href.split('#')[0] === path;
             </a>
             {s.children.length > 0 && (
               <ul class="sidebar__sub">
-                {s.children.map((c) => (
-                  <li>
-                    <a class={isLeaf(c.href) ? 'is-current' : ''} href={u(c.href)} aria-current={isLeaf(c.href) ? 'page' : undefined}>{c.label}</a>
-                  </li>
-                ))}
+                {s.children.map((c) => {
+                  const ext = c.href.startsWith('http');
+                  return (
+                    <li>
+                      <a
+                        class={isLeaf(c.href) ? 'is-current' : ''}
+                        href={ext ? c.href : u(c.href)}
+                        target={ext ? '_blank' : undefined}
+                        rel={ext ? 'noopener' : undefined}
+                        aria-current={isLeaf(c.href) ? 'page' : undefined}
+                      >{c.label}</a>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </div>
         ))
       }
     </nav>
+
+    <div class="sidebar__exit">
+      <button class="sidebar__exit-btn" type="button" data-site-exit>خروج</button>
+    </div>
   </div>
 
   <div class="sidebar__foot">

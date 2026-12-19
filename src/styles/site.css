@@ -3318,3 +3318,83 @@ body.is-preview { padding-block-start: 34px; }
 /* سطر التاريخ والوصف تحت عنوان القسم (الألبومات) */
 .sec__date { margin: -6px 0 0; font-size: .74rem; letter-spacing: .02em; color: var(--muted); }
 .sec__desc { margin: 10px 0 0; max-width: 62ch; font-size: clamp(.95rem, 1.5vw, 1.02rem); line-height: 1.9; color: var(--ink-2); }
+
+/* --------------------------- «خروج» وشاشة الوداع --------------------------- */
+.sidebar__exit {
+  border-block-start: 1px solid var(--rule-soft);
+  margin-block-start: 16px;
+  padding-block: 12px 4px;
+}
+.sidebar__exit-btn {
+  display: block;
+  width: 100%;
+  padding-block: 8px;
+  border: 0;
+  background: none;
+  text-align: start;
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: .9rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .22s var(--ease);
+}
+.sidebar__exit-btn:hover, .sidebar__exit-btn:focus-visible { color: var(--ink-2); }
+
+.bye {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 6vw, 64px);
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.bye[hidden] { display: none; }
+.bye.is-on { opacity: 1; }
+.bye__inner {
+  display: grid;
+  justify-items: center;
+  gap: clamp(10px, 1.8vh, 18px);
+  text-align: center;
+}
+.bye__mark { color: var(--gold); display: block; }
+.bye__vale {
+  margin: clamp(4px, 1.4vh, 12px) 0 0;
+  font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+  font-weight: 400;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  line-height: 1;
+  color: var(--ink);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--paper) 88%, #fff), 0 -1px 0 color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.bye__ar {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(.86rem, 1.5vw, 1rem);
+  letter-spacing: .04em;
+  color: var(--ink);
+  opacity: .7;
+}
+.bye__hint {
+  margin: clamp(6px, 1.6vh, 14px) 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(.78rem, 1.3vw, .88rem);
+  color: var(--muted);
+}
+.bye__back {
+  margin-block-start: clamp(2px, 1vh, 8px);
+  padding: 4px 2px;
+  border: 0;
+  border-block-end: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  background: none;
+  font-family: var(--font-body);
+  font-size: .82rem;
+  color: var(--gold);
+  cursor: pointer;
+}
+.bye__back:hover { border-block-end-color: var(--gold); }
