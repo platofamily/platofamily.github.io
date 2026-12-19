@@ -204,6 +204,8 @@ async function push() {
     photos: a.photos || [],
     videos: a.videos || [],
     href: a.href || '',
+    photosHeading: a.photosHeading || '',
+    videosHeading: a.videosHeading || '',
   }));
   const res = await publishAlbums(clean, images);
   busy = false;

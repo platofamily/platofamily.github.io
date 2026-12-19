@@ -147,6 +147,8 @@ export type Album = {
   photos?: string[];
   videos?: AlbumVideo[];
   href?: string;
+  photosHeading?: string;
+  videosHeading?: string;
 };
 
 function ghConfig() {

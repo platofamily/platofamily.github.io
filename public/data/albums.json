@@ -99,7 +99,9 @@
           "note": "٣:١١"
         }
       ],
-      "href": ""
+      "href": "",
+      "photosHeading": "صور",
+      "videosHeading": "فيديوهات"
     },
     {
       "id": "laqatat",
@@ -117,7 +119,8 @@
           "note": "٠:٥٦"
         }
       ],
-      "href": ""
+      "href": "",
+      "videosHeading": "لقطات PLATO"
     }
   ]
 }
