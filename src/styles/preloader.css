@@ -168,27 +168,6 @@ html[data-theme="night"] .pl__word { color: var(--ink); }
 .pl__glass { color: var(--gold); line-height: 0; }
 .pl__glass svg { width: clamp(30px, 4vw, 42px); height: auto; display: block; filter: drop-shadow(0 6px 12px rgba(24, 18, 12, .18)); }
 
-/* مفتاح الصوت: صغير وأنيق، بيظهر بس لو المتصفح منع التشغيل التلقائي */
-.pl__sound {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  padding: 5px 11px;
-  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--paper) 82%, transparent);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: .72rem;
-  letter-spacing: .02em;
-  cursor: pointer;
-  opacity: .86;
-  transition: opacity .2s ease, border-color .2s ease;
-}
-.pl__sound:hover, .pl__sound:focus-visible { opacity: 1; border-color: var(--gold); }
-.pl__sound svg { color: var(--gold); }
-html[data-theme="night"] .pl__sound { background: color-mix(in srgb, #1b1714 70%, transparent); color: var(--ink); }
 .pl__count {
   margin: 0;
   font-family: var(--font-head);
@@ -264,8 +243,24 @@ html[data-theme="night"] .pl__sound { background: color-mix(in srgb, #1b1714 70%
 .pl.is-gate .pl__hud { padding-block-start: clamp(20px, 3.4vh, 38px); }
 .pl.is-gate .pl__glass svg { width: clamp(44px, 4vw, 60px); }
 
-/* العدّاد بيظهر بعد ما الزائر يدوس «ادخل» */
-.pl.is-gate .pl__count { visibility: hidden; opacity: 0; }
+/* العدّاد مخفي لحد ما الزائر يدوس «ادخل» */
+.pl:not(.is-counting) .pl__count { visibility: hidden; opacity: 0; }
+
+/* شرخ الزجاج: خطوط رفيعة بتترسم في نص ثانية، ذهبي خافت، من غير شظايا */
+.pl__crack { opacity: 0; }
+.pl__crack path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pl.is-cracking .pl__crack { opacity: .78; transition: opacity .1s linear; }
+.pl.is-cracking .pl__crack path { animation: pl-crack-draw .4s cubic-bezier(.2, .75, .3, 1) forwards; }
+.pl.is-cracking .pl__crack path:nth-child(2) { animation-delay: .04s; }
+.pl.is-cracking .pl__crack path:nth-child(3) { animation-delay: .05s; }
+.pl.is-cracking .pl__crack path:nth-child(4) { animation-delay: .09s; }
+.pl.is-cracking .pl__crack path:nth-child(5) { animation-delay: .1s; }
+.pl.is-cracking .pl__crack path:nth-child(6) { animation-delay: .12s; }
+.pl.is-counting .pl__crack { opacity: .55; transition: opacity .5s ease .3s; }
+@keyframes pl-crack-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pl.is-cracking .pl__crack path { animation: none; stroke-dashoffset: 0; }
+}
 .pl__count { transition: opacity .35s ease; }
 
 @media (max-width: 420px) {

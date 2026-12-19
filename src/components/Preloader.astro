@@ -86,6 +86,15 @@ const pre = loadPreload();
         </g>
         <line id="pl-stream" x1="32" y1="50" x2="32" y2="50" stroke="#eed9a8" stroke-width=".65" stroke-linecap="round" opacity="0" />
 
+        <g id="pl-crack" class="pl__crack" fill="none" stroke="#6b5220" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M32 50 L30.6 44.6 L33.2 39.4 L30.2 34.2 L31.6 29.4" stroke-width=".62" pathLength="1" />
+          <path d="M32 50 L26.8 45.4 L21.6 43.6 L16.4 40.2" stroke-width=".5" pathLength="1" />
+          <path d="M32 50 L37.4 45.2 L42.6 43.2 L47.8 39.8" stroke-width=".5" pathLength="1" />
+          <path d="M32 50 L30.2 54.2 L31 58.6" stroke-width=".44" pathLength="1" />
+          <path d="M32 50 L35 52.2 L37.4 56.4" stroke-width=".44" pathLength="1" />
+          <path d="M30.6 44.6 L26.4 42.8 M33.2 39.4 L37 37.6 M26.8 45.4 L25 49" stroke-width=".36" pathLength="1" />
+        </g>
+
         <rect x="8" y="5.6" width="48" height="8" rx="1.7" fill="url(#pl-copper)" />
         <rect x="8" y="86.4" width="48" height="8" rx="1.7" fill="url(#pl-copper)" />
         <rect x="8.7" y="6.2" width="46.6" height="1.1" rx=".55" fill="#fff" opacity=".22" />
@@ -96,14 +105,7 @@ const pre = loadPreload();
         <path d="M29.4 47.2 H34.6" stroke="url(#pl-copper)" stroke-width="1.3" stroke-linecap="round" />
       </svg>
     </div>
-    <button class="pl__sound" type="button" id="pl-sound" hidden aria-label="تشغيل صوت العد التنازلي">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
-        <path d="M16 9a4.2 4.2 0 0 1 0 6" />
-        <path d="M18.6 6.6a7.6 7.6 0 0 1 0 10.8" />
-      </svg>
-      <span>الصوت</span>
-    </button>
+    <audio id="pl-audio-crack" src={a('preload/crack.wav')} preload="auto"></audio>
     <audio id="pl-audio-tick" src={a('preload/tick.wav')} preload="auto"></audio>
     <audio id="pl-audio-final" src={a('preload/final.wav')} preload="auto"></audio>
     {pre.gate && (
@@ -122,8 +124,12 @@ const pre = loadPreload();
   const sandUp = document.getElementById('pl-sand-up');
   const sandDown = document.getElementById('pl-sand-down');
   const stream = document.getElementById('pl-stream');
+  const enterBtn = document.getElementById('pl-enter') as HTMLButtonElement | null;
+  const crackAudio = document.getElementById('pl-audio-crack') as HTMLAudioElement | null;
+  const tickAudio = document.getElementById('pl-audio-tick') as HTMLAudioElement | null;
+  const finalAudio = document.getElementById('pl-audio-final') as HTMLAudioElement | null;
 
-  /* علامة الزيارة: localStorage عشان تفضل بعد الـ reload وبعد قفل التاب */
+  /* علامة الزيارة: localStorage عشان شاشة الدخول متتكررش في نفس المتصفح */
   const KEY = 'plato-entered-v1';
   const DURATION = 10000;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -140,25 +146,8 @@ const pre = loadPreload();
 
   const unlock = () => document.body.classList.remove('is-locked');
 
-  /* شاشة الدخول: أول زيارة بس. بعد كده بريلود قصير من غير زرار، مرة واحدة في التاب */
-  const gateFlag = root?.dataset.gate === '1';
-  let beatDone = false;
-  try {
-    beatDone = sessionStorage.getItem('plato-beat') === '1';
-  } catch {
-    beatDone = false;
-  }
-  const showGate = gateFlag && !seen;
-  const shortBeat = gateFlag && seen && !beatDone;
-  if (shortBeat) {
-    try {
-      sessionStorage.setItem('plato-beat', '1');
-    } catch {
-      /* التخزين مقفول */
-    }
-  }
-
-  if (!root || (seen && !shortBeat)) {
+  /* مفيش أي حركة ولا عد ولا صوت قبل ضغطة «ادخل»: الشاشة واقفة ساكنة */
+  if (!root || root.dataset.gate !== '1' || seen) {
     root?.remove();
     unlock();
   } else {
@@ -178,81 +167,19 @@ const pre = loadPreload();
       window.setTimeout(() => root.remove(), 520);
     };
 
-    /* ---------- الصوت: تكات هادية + نغمة قفلة (ملفات جوه الريبو) ---------- */
-    const SOUND_KEY = 'plato-preload-sound';
-    const soundBtn = document.getElementById('pl-sound') as HTMLButtonElement | null;
-    const tickAudio = document.getElementById('pl-audio-tick') as HTMLAudioElement | null;
-    const finalAudio = document.getElementById('pl-audio-final') as HTMLAudioElement | null;
-
-    let stored: string | null = null;
-    try {
-      stored = localStorage.getItem(SOUND_KEY);
-    } catch {
-      stored = null;
-    }
-    let soundOn = stored !== 'off';
-    let soundBlocked = false;
-
-    const remember = (value: string) => {
-      try {
-        localStorage.setItem(SOUND_KEY, value);
-      } catch {
-        /* التخزين مقفول */
-      }
-    };
-
-    const showSound = () => {
-      if (soundBtn && soundOn) soundBtn.hidden = false;
+    const setCount = (n: number) => {
+      if (countEl) countEl.textContent = String(n);
     };
 
     const play = (el: HTMLAudioElement | null) => {
-      if (!soundOn || !el) return;
+      if (!el) return;
       try {
         el.currentTime = 0;
         const pr = el.play();
-        if (pr && typeof pr.catch === 'function') pr.catch(() => { soundBlocked = true; showSound(); });
+        if (pr && typeof pr.catch === 'function') pr.catch(() => {});
       } catch {
-        soundBlocked = true;
-        showSound();
+        /* المتصفح رفض التشغيل */
       }
-    };
-
-    const tick = (_n: number) => play(tickAudio);
-    const chime = () => play(finalAudio);
-
-    soundBtn?.addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      soundOn = true;
-      soundBlocked = false;
-      remember('on');
-      if (soundBtn) soundBtn.hidden = true;
-      play(tickAudio);
-    });
-
-    /* أول تفاعل واحد بس: بنشغّل الصوت من اللحظة دي وبعدها مفيش أي محاولة تانية */
-    let unlocked = false;
-    const onFirstGesture = () => {
-      if (unlocked) return;
-      unlocked = true;
-      window.removeEventListener('pointerdown', onFirstGesture);
-      window.removeEventListener('touchstart', onFirstGesture);
-      window.removeEventListener('keydown', onFirstGesture);
-      window.removeEventListener('scroll', onFirstGesture);
-      window.removeEventListener('wheel', onFirstGesture);
-      if (soundOn && soundBlocked) {
-        soundBlocked = false;
-        if (soundBtn) soundBtn.hidden = true;
-        play(tickAudio);
-      }
-    };
-    window.addEventListener('pointerdown', onFirstGesture, { passive: true });
-    window.addEventListener('touchstart', onFirstGesture, { passive: true });
-    window.addEventListener('keydown', onFirstGesture);
-    window.addEventListener('scroll', onFirstGesture, { passive: true });
-    window.addEventListener('wheel', onFirstGesture, { passive: true });
-
-    const setCount = (n: number) => {
-      if (countEl) countEl.textContent = String(n);
     };
 
     /* ---------- الرمل: النص العلوي بيفضى والسفلي بيتملي ---------- */
@@ -284,32 +211,31 @@ const pre = loadPreload();
       root.classList.add('is-ready');
     };
 
-    const startSequence = (duration: number, showCount: boolean) => {
+    /* ---------- العد التنازلي: بيبدأ بعد الشرخ بس ---------- */
+    const startSequence = (duration: number) => {
       sand(0);
       root.style.setProperty('--blur', '7px');
       root.style.setProperty('--op', '.58');
       let last = -1;
       let raf = 0;
-      const steps = showCount ? 10 : 4;
       const start = performance.now();
       const frame = (now: number) => {
         if (leaving) return;
         const p = Math.min(1, (now - start) / duration);
-        /* الرؤية بتتوضح مع الوقت: آخر حبة رمل بتنزل مع وصول العداد لواحد */
         const e = 1 - Math.pow(1 - p, 1.7);
         root.style.setProperty('--blur', `${(7 * (1 - e)).toFixed(2)}px`);
         root.style.setProperty('--op', `${(0.58 + 0.42 * e).toFixed(3)}`);
         sand(p);
-        const value = Math.max(1, Math.ceil(steps * (1 - p)));
+        const value = Math.max(1, Math.ceil(10 * (1 - p)));
         if (value !== last) {
           last = value;
-          if (showCount) setCount(value);
-          tick(value);
+          setCount(value);
+          play(tickAudio);
         }
         if (p < 1) raf = window.requestAnimationFrame(frame);
         else {
           root.classList.add('is-ready');
-          chime();
+          play(finalAudio);
           window.setTimeout(leave, 1200);
         }
       };
@@ -317,66 +243,40 @@ const pre = loadPreload();
       window.addEventListener('pagehide', () => window.cancelAnimationFrame(raf), { once: true });
     };
 
-    const enterBtn = document.getElementById('pl-enter') as HTMLButtonElement | null;
-    let gateOpened = false;
+    /* ---------- الشرخ: صوت + اهتزاز + خطوط على الزجاج، في نفس اللحظة ---------- */
+    const crack = () => {
+      play(crackAudio);
+      try {
+        if (typeof navigator.vibrate === 'function') navigator.vibrate([12, 40, 18]);
+      } catch {
+        /* مش مدعوم */
+      }
+      root.classList.add('is-cracking');
+    };
 
-    const wireGate = (after: () => void) => {
-      if (!enterBtn) {
-        after();
+    /* الحالة الساكنة قبل الضغط: الرمل كله فوق، العد مخفي، مفيش صوت */
+    root.classList.add('is-ready', 'is-gate');
+    setCount(10);
+    sand(0);
+
+    let pressed = false;
+    const onEnter = () => {
+      if (pressed) return;
+      pressed = true;
+      if (enterBtn) enterBtn.hidden = true;
+      if (reduce) {
+        play(crackAudio);
+        still();
+        window.setTimeout(leave, 900);
         return;
       }
-      enterBtn.addEventListener('click', () => {
-        if (gateOpened) return;
-        gateOpened = true;
-        /* الضغطة نفسها تفاعل، فالصوت بيشتغل مضمون */
-        soundOn = true;
-        soundBlocked = false;
-        remember('on');
-        if (soundBtn) soundBtn.hidden = true;
-        play(tickAudio);
-        enterBtn.hidden = true;
-        root.classList.remove('is-gate');
-        after();
-      });
+      crack();
+      window.setTimeout(() => {
+        root.classList.add('is-counting');
+        startSequence(DURATION);
+      }, 440);
     };
-
-    const revealGate = () => {
-      root.classList.add('is-ready', 'is-gate');
-      setCount(10);
-      sand(0);
-    };
-
-    /* مفيش تسلسل بيبدأ قبل ما الصور والخطوط تتحلل، عشان مفيش حاجة تظهر نصها في النص */
-    const imgs = Array.from(root.querySelectorAll('img'));
-    const ready = Promise.all([
-      ...imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())),
-      document.fonts ? document.fonts.ready : Promise.resolve(),
-    ]);
-
-    if (reduce) {
-      if (showGate) {
-        revealGate();
-        wireGate(() => {
-          still();
-          window.setTimeout(leave, 900);
-        });
-      } else {
-        still();
-        window.setTimeout(leave, 1400);
-      }
-    } else if (showGate) {
-      /* الخط اليوناني لازم يكون محمّل قبل ما الشاشة تتكشف */
-      const fontsReady = Promise.race([
-        ready,
-        new Promise((r) => window.setTimeout(r, 2600)),
-      ]);
-      fontsReady.then(() => {
-        revealGate();
-        wireGate(() => startSequence(DURATION, true));
-      });
-    } else {
-      ready.then(() => startSequence(shortBeat ? 2400 : DURATION, !shortBeat));
-    }
+    enterBtn?.addEventListener('click', onEnter);
 
     /* ---------- قياس الإطارات ---------- */
     const frames = w.__plFrames as number[];
