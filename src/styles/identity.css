@@ -56,6 +56,9 @@
   --gold: #ab852c;
   --gold-2: #d5b25f;
   --gold-tint: rgba(171, 133, 44, .12);
+  /* لون العلامة والوورد مارك: أحمر في النهاري، أبيض دافي في الليلي */
+  --logo: var(--red);
+  --logo-on-dark: #f0e7d6;
   --glass: rgba(251, 248, 241, .62);
   --glass-line: rgba(171, 133, 44, .34);
   --shadow-1: 0 18px 44px -30px rgba(23, 20, 15, .55);
@@ -88,6 +91,7 @@
   --gold: #d9b45c;
   --gold-2: #f0d08a;
   --gold-tint: rgba(217, 180, 92, .14);
+  --logo: #f0e7d6;
   --glass: rgba(37, 31, 26, .60);
   --glass-line: rgba(217, 180, 92, .34);
   --shadow-1: 0 20px 50px -30px rgba(0, 0, 0, .62);

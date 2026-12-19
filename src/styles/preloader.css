@@ -139,7 +139,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   gap: calc(var(--fig-h) * 0.055);
   filter: blur(var(--blur, 0px));
   transition: filter 1.2s ease;
-  color: var(--gold);
+  color: var(--logo);
 }
 .pl__mark { display: block; width: calc(var(--fig-h) * 0.42); height: auto; }
 .pl__word {
@@ -149,9 +149,8 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   letter-spacing: .26em;
   text-indent: .26em;
   line-height: 1;
-  color: var(--ink);
+  color: var(--logo);
 }
-html[data-theme="night"] .pl__word { color: var(--ink); }
 .pl__rule {
   width: 1px;
   align-self: stretch;

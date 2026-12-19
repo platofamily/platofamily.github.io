@@ -44,7 +44,7 @@
 .site-header__mark {
   width: 34px;
   height: 34px;
-  color: var(--gold);
+  color: var(--logo);
   transition: transform .6s var(--ease);
 }
 .site-header__logo:hover .site-header__mark { transform: rotate(45deg); }
@@ -55,7 +55,7 @@
   font-size: var(--t-5);
   letter-spacing: .34em;
   padding-inline-start: .34em;
-  color: var(--ink);
+  color: var(--logo);
 }
 
 .site-header__actions {
@@ -263,7 +263,7 @@ html[data-theme="night"] .dock.dock--scrolling .dock__inner {
   display: flex;
   align-items: center;
   gap: .6rem;
-  color: var(--ink);
+  color: var(--logo);
   text-decoration: none;
 }
 .sidebar__brand .site-header__mark { width: 30px; height: 30px; }
@@ -1020,11 +1020,11 @@ main { padding-block-start: var(--header-h); }
   margin-block-end: 14px;
 }
 
-.footer__brand .site-header__mark { width: 32px; height: 32px; color: var(--gold-2); }
+.footer__brand .site-header__mark { width: 32px; height: 32px; color: var(--logo-on-dark); }
 
 .footer__brand .wordmark {
   font-size: var(--t-5);
-  color: #f6efe3;
+  color: var(--logo-on-dark);
 }
 
 .footer__line {
@@ -3361,7 +3361,7 @@ body.is-preview { padding-block-start: 34px; }
   gap: clamp(10px, 1.8vh, 18px);
   text-align: center;
 }
-.bye__mark { color: var(--gold); display: block; }
+.bye__mark { color: var(--logo); display: block; }
 .bye__vale {
   margin: clamp(4px, 1.4vh, 12px) 0 0;
   font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
