@@ -55,8 +55,6 @@ export const sections: NavSection[] = [
     label: 'أرشيف PLATO',
     href: '/archive',
     children: [
-      { label: 'القيادة الحالية', href: '/archive#shelf' },
-      { label: 'الأجيال والقيادات', href: '/archive#timeline' },
       { label: 'هويتنا', href: '/archive#identity' },
       { label: 'أثرنا في القسم', href: '/archive#impact' },
       { label: 'ميديا PLATO', href: '/archive/media' },
@@ -79,7 +77,14 @@ export const sections: NavSection[] = [
 
 // «القيادات»: عنصر تنقل مستقل بيوصل لبلوك القيادة اللي موجود في الأرشيف
 // (القيادة الحالية + الأجيال والقيادات). مفيش صفحة جديدة ومفيش نص جديد.
-export const leadershipNav: NavSection = { label: 'القيادات', href: '/archive#shelf', children: [] };
+export const leadershipNav: NavSection = {
+  label: 'القيادات',
+  href: '/archive#shelf',
+  children: [
+    { label: 'القيادة الحالية', href: '/archive#shelf' },
+    { label: 'الأجيال والقيادات', href: '/archive#timeline' },
+  ],
+};
 export const leadershipHashes = ['#shelf', '#timeline'];
 
 const archiveAt = sections.findIndex((s) => s.label === 'أرشيف PLATO');
