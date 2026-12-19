@@ -205,7 +205,7 @@ const pre = loadPreload();
         if (leaving) return;
         const p = Math.min(1, (now - start) / duration);
         sand(p);
-        const value = Math.max(1, Math.ceil(10 * (1 - p)));
+        const value = Math.max(0, Math.ceil(10 * (1 - p)));
         if (value !== last) {
           last = value;
           setCount(value);
