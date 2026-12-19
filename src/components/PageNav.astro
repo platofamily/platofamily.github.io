@@ -11,7 +11,7 @@ const u = (p: string) => `${BASE}${p.replace(/^\//, '')}`;
 ---
 
 {
-  !isHome && (prev || next) && (
+  (prev || next) && (
     <nav class="pagenav" aria-label="التنقل بين الصفحات">
       <div class="wrap pagenav__inner">
         {prev ? (
