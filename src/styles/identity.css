@@ -16,10 +16,25 @@
   --r-1: 4px;
   --ease: cubic-bezier(.22, 1, .36, 1);
 
-  --fs-body: clamp(.95rem, .92rem + .22vw, 1.05rem);
-  --fs-small: clamp(.76rem, .74rem + .12vw, .84rem);
-  --fs-h2: clamp(1.45rem, 1.1rem + 1.6vw, 2.15rem);
-  --fs-h3: clamp(1.05rem, .98rem + .5vw, 1.25rem);
+  /* ------------------------------------------------------------------
+     سلم الخطوط: سبع درجات + علامة واحدة. مفيش مقاس برّاه.
+     1 عنوان صفحة · 2 عنوان سكشن · 3 عنوان فرعي · 4 نص كبير/lead
+     5 نص أساسي · 6 كابشن · 7 ليبل/نيف · mark وورد مارك وأرقام كبيرة
+     ------------------------------------------------------------------ */
+  --t-1: clamp(2.1rem, 1.5rem + 2.2vw, 3rem);
+  --t-2: clamp(1.55rem, 1.25rem + 1.2vw, 2.15rem);
+  --t-3: clamp(1.15rem, 1.05rem + .5vw, 1.4rem);
+  --t-4: clamp(1.05rem, 1rem + .35vw, 1.2rem);
+  --t-5: clamp(1rem, .98rem + .15vw, 1.0625rem);
+  --t-6: clamp(.85rem, .84rem + .08vw, .9rem);
+  --t-7: clamp(.72rem, .71rem + .06vw, .78rem);
+  --t-mark: clamp(2.6rem, 1.6rem + 4.4vw, 4.4rem);
+
+  /* أسماء قديمة مربوطة بالسلم */
+  --fs-body: var(--t-5);
+  --fs-small: var(--t-6);
+  --fs-h2: var(--t-2);
+  --fs-h3: var(--t-3);
 }
 
 /* «أنوار أثينا» — نهاري: ورق دافئ، أحمر عميق، رمادي حجري، ذهب مطفي */
@@ -186,7 +201,7 @@ button {
   border-radius: 999px;
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: .95rem;
+  font-size: var(--t-5);
   text-decoration: none;
   border: 1px solid transparent;
   transition: transform .3s var(--ease), background-color .3s var(--ease),
@@ -320,4 +335,18 @@ button {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* الموبايل: مقاسات مختارة للموبايل نفسها، مش تصغير لأرقام الديسكتوب */
+@media (max-width: 759px) {
+  :root {
+    --t-1: 1.7rem;
+    --t-2: 1.35rem;
+    --t-3: 1.0625rem;
+    --t-4: 1.03rem;
+    --t-5: 1rem;
+    --t-6: .8125rem;
+    --t-7: .72rem;
+    --t-mark: 2.6rem;
+  }
 }
