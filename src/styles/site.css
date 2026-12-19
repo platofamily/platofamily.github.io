@@ -83,7 +83,7 @@
   pointer-events: none;
 }
 
-.dock.is-on-dark { color: var(--paper); }
+.dock.is-on-dark { color: var(--ink); }
 
 .dock__inner {
   position: relative;
@@ -102,33 +102,30 @@
   transition: padding .45s var(--ease), gap .45s var(--ease);
 }
 
-/* الكارت الزجاجي: مستطيل بحواف دائرية وحد ظاهر، والضباب جواه */
+/* الشريط: كارت بيج مصمت، ثابت وواضح في كل حالات السكرول والثيمين */
 .dock__inner {
   border-radius: 16px;
-  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  background: color-mix(in srgb, var(--paper) 76%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  backdrop-filter: blur(18px) saturate(1.2);
-  box-shadow: 0 6px 22px color-mix(in srgb, #1a140e 16%, transparent);
+  border: 1px solid color-mix(in srgb, #17140f 12%, transparent);
+  background: #f3eee4;
+  color: #17140f;
+  box-shadow: 0 2px 10px rgba(26, 20, 14, .10);
 }
 html[data-theme="night"] .dock__inner {
-  border-color: color-mix(in srgb, #f7f1e6 16%, transparent);
-  background: color-mix(in srgb, var(--paper-2) 80%, transparent);
+  border-color: color-mix(in srgb, #17140f 22%, transparent);
+  background: #f3eee4;
+  color: #17140f;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .28);
 }
-.dock.is-on-dark .dock__inner {
-  border-color: color-mix(in srgb, #f7f1e6 18%, transparent);
-  background: color-mix(in srgb, #171310 84%, transparent);
-}
-
-/* وقت السكرول: الكارت يختفي ويفضل الأيقونات، ويغطي على حالات الليل والفوتر */
+/* أي حالة سكرول أو وقوف فوق الفوتر: نفس الشكل بالظبط، مفيش شفافية */
 .dock.dock--scrolling .dock__inner,
+.dock.is-on-dark .dock__inner,
 .dock.is-on-dark.dock--scrolling .dock__inner,
-html[data-theme="night"] .dock.dock--scrolling .dock__inner {
-  border-color: transparent;
-  background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: none;
+html[data-theme="night"] .dock.dock--scrolling .dock__inner,
+html[data-theme="night"] .dock.is-on-dark .dock__inner {
+  border-color: color-mix(in srgb, #17140f 12%, transparent);
+  background: #f3eee4;
+  color: #17140f;
+  box-shadow: 0 2px 10px rgba(26, 20, 14, .10);
 }
 
 .dock__item {
@@ -187,12 +184,8 @@ html[data-theme="night"] .dock.dock--scrolling .dock__inner {
   flex: none;
 }
 
-.dock--compact .dock__label {
-  max-height: 0;
-  opacity: 0;
-  transform: translateY(3px);
-}
-.dock--compact .dock__item { padding: 9px 10px; }
+/* الشريط ما بيصغرش وقت السكرول: نفس المقاس دايماً */
+.dock--compact .dock__item { padding: 7px 11px 6px; }
 
 @media (max-width: 520px) {
   .dock { inset-block-end: 12px; }
