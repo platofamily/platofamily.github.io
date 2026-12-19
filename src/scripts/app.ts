@@ -292,7 +292,7 @@ document.querySelectorAll<HTMLElement>('[data-path]').forEach((btn) => {
       return;
     }
     if (value === 'family') {
-      document.querySelector('.doors')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.location.href = `${BASE}about/`;
       return;
     }
     if (value === 'ask') {

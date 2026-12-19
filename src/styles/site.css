@@ -2556,11 +2556,8 @@ main > :last-child::before {
 .door:nth-child(2) { order: 2; }
 .door:nth-child(3) { order: 3; }
 .door:nth-child(4) { order: 4; }
-body[data-path="family"] .door:nth-child(3) { order: 1; }
-body[data-path="family"] .door:nth-child(1) { order: 2; }
 body[data-path="ask"] .door:nth-child(4) { order: 1; }
 body[data-path="branch"] .door:nth-child(1),
-body[data-path="family"] .door:nth-child(3),
 body[data-path="ask"] .door:nth-child(4) { background: color-mix(in srgb, var(--gold) 9%, transparent); }
 .admin__avatar { position: relative; overflow: hidden; }
 .admin__seal { width: 100%; height: 100%; object-fit: contain; }
