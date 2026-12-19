@@ -203,6 +203,18 @@ html[data-theme="night"] .dock.dock--scrolling .dock__inner {
   .dock__label { max-height: 12px; }
 }
 
+/* ستة عناصر: ضغط بسيط على الشاشات الضيقة عشان الشريط ما يتقصّش */
+@media (max-width: 400px) {
+  .dock__inner { padding: 3px 3px; }
+  .dock__item { padding: 4px 6px 4px; }
+  .dock__sep { margin-inline: 1px; }
+}
+
+@media (max-width: 340px) {
+  .dock__item { padding: 4px 4px 4px; }
+  .dock__label { font-size: 10.5px; }
+}
+
 /* --------------------------- القائمة الجانبية --------------------------- */
 .sidebar-scrim {
   position: fixed;
@@ -1843,25 +1855,6 @@ main { padding-block-start: var(--header-h); }
 }
 
 /* --------------------------- الرفّ كبطل --------------------------- */
-.shelf-hero {
-  position: relative;
-  padding-block: clamp(26px, 5vw, 46px) clamp(30px, 6vw, 60px);
-  background:
-    radial-gradient(120% 90% at 78% 0%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 62%),
-    linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 70%, transparent), transparent);
-  border-block-end: 1px solid var(--rule-soft);
-}
-.shelf-hero__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; margin-block-end: clamp(18px, 3vw, 30px); }
-.shelf-hero__label { font-size: var(--t-7); color: var(--muted); }
-.shelf-hero__year {
-  font-family: var(--font-head);
-  font-size: var(--t-1);
-  font-weight: 700;
-  color: var(--gold);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-.shelf-hero__names { font-family: var(--font-head); font-size: var(--t-4); color: var(--ink); }
 .shelf--hero .book { width: clamp(64px, 15vw, 96px); height: clamp(140px, 30vw, 200px); }
 .shelf--hero .shelf__row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .shelf--hero .shelf__row::-webkit-scrollbar { display: none; }
@@ -3149,73 +3142,49 @@ h1:not(.wordmark), h2, h3, h4, .gt__node, .num__label { letter-spacing: normal !
 
 .notfound__ring { display: none !important; }
 
-/* «لمحة الأجيال»: خيط ذهبي أفقي والعقد عليه */
-.gen-strip { padding-block: clamp(36px, 5vw, 64px); }
-.hthread { position: relative; margin-block-start: clamp(16px, 2.4vw, 26px); }
-.hthread__list {
-  position: relative; list-style: none; margin: 0; padding: 22px 4px 6px;
-  display: flex; gap: clamp(18px, 3vw, 40px); align-items: flex-start;
-  overflow-x: auto; scroll-snap-type: x proximity;
+/* «لمحة الأجيال»: القيادة الحالية في سطر واحد هادي */
+.gen-strip { padding-block: clamp(34px, 4.5vw, 56px); }
+.shelf-hero__head {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 8px 16px; margin-block-start: clamp(14px, 2vw, 20px);
 }
-.hthread__list::before {
-  content: ""; position: absolute; inset-inline: 8px; inset-block-start: 34px; height: 1px;
-  background: linear-gradient(to left, var(--gold) 0%, color-mix(in srgb, var(--gold) 45%, transparent) 70%, color-mix(in srgb, var(--gold) 20%, transparent) 100%);
+.shelf-hero__label { font-size: var(--t-7); color: var(--muted); }
+.shelf-hero__year {
+  font-family: var(--font-head);
+  font-size: var(--t-4);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
-.hthread__item { position: relative; flex: 0 0 auto; display: grid; justify-items: center; gap: 8px; scroll-snap-align: center; }
-.hthread__node {
-  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
-  padding: 4px 10px; border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
-  border-radius: 999px; background: var(--paper);
-  font-family: var(--font-head); font-size: var(--t-7); line-height: 1.2; color: var(--ink); white-space: nowrap;
-}
-.hthread__item.is-current .hthread__node {
-  background: var(--gold); border-color: var(--gold); color: #221b10;
-  font-size: var(--t-7); padding: 7px 14px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 18%, transparent);
-}
+.shelf-hero__names { font-family: var(--font-head); font-size: var(--t-4); color: var(--ink); }
 /* سنتان مدمجتان في شيب واحد: الواو بينهما، بخط عربي، واتجاه ثابت لا يتأثر بالـRTL */
 .yrs { display: inline-flex; align-items: baseline; gap: .3em; direction: ltr; unicode-bidi: isolate; }
 .yrs__waw { font-family: var(--font-body); font-weight: 500; }
 
-.hthread__name { font-size: var(--t-7); color: var(--muted); white-space: nowrap; }
-.hthread__item.is-current .hthread__name { color: var(--ink); font-size: var(--t-7); }
-@media (max-width: 759px) {
-  .hthread__list { gap: 16px; padding-block-start: 18px; }
-  .hthread__list::before { inset-block-start: 29px; }
-  .hthread__node { font-size: var(--t-7); padding: 3px 8px; }
-  .hthread__item.is-current .hthread__node { font-size: var(--t-7); padding: 5px 10px; }
+/* «الأجيال والقيادات»: صفوف بسيطة، الأحدث فوق، مفصولة بخط شعري */
+.lin { list-style: none; margin: 0; padding: 0; display: grid; }
+.lin__row {
+  display: grid; align-items: baseline;
+  grid-template-columns: 168px minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(10px, 1.6vw, 24px);
+  padding-block: clamp(12px, 1.6vw, 16px);
+  border-block-start: 1px solid var(--rule-soft);
 }
-
-/* «الأجيال والقيادات»: خيط رأسي، السنة والاسم والصفة في كل صف */
-.lin { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(12px, 1.8vw, 18px); }
-.lin::before {
-  content: ""; position: absolute; inset-block: 12px; inset-inline-start: 9px; width: 1px;
-  background: linear-gradient(180deg, var(--gold) 0%, color-mix(in srgb, var(--gold) 40%, transparent) 70%, color-mix(in srgb, var(--gold) 16%, transparent) 100%);
+.lin__row:first-child { border-block-start: 0; }
+.lin__year {
+  font-family: var(--font-head); font-size: var(--t-7); color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.lin__row { position: relative; display: grid; align-items: baseline; grid-template-columns: 20px 130px minmax(0, 1fr) minmax(0, 1fr); gap: clamp(8px, 1.4vw, 18px); }
-.lin__node {
-  position: relative; z-index: 1; align-self: center;
-  width: 9px; height: 9px; margin-inline-start: 5px; border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); background: var(--paper);
-}
-.lin__row.is-current .lin__node { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 20%, transparent); }
-.lin__year { font-family: var(--font-head); font-size: var(--t-7); color: var(--muted); }
 .lin__row.is-current .lin__year { color: var(--gold); }
-.lin__person { display: grid; gap: 2px; }
-.lin__person b { font-family: var(--font-head); font-weight: 600; font-size: var(--t-5); color: var(--ink); }
+.lin__person { display: grid; gap: 3px; }
+.lin__person b { font-family: var(--font-head); font-weight: 600; font-size: var(--t-4); color: var(--ink); line-height: 1.35; }
 .lin__person small { font-size: var(--t-7); color: var(--muted); }
-.lin__person--vice b { font-size: var(--t-5); color: var(--ink-2); }
+.lin__person--vice b { color: var(--ink-2); }
 @media (max-width: 759px) {
-  .lin__row { grid-template-columns: 18px minmax(0, 1fr); row-gap: 2px; }
-  .lin__year { grid-column: 2; }
-  .lin__person { grid-column: 2; }
-  .lin__person small { font-size: var(--t-7); }
-}
-
-@media (min-width: 760px) {
-  .hthread__list { gap: 12px; }
-  .hthread__node { font-size: var(--t-7); padding: 3px 8px; }
-  .hthread__item.is-current .hthread__node { font-size: var(--t-7); padding: 6px 11px; }
-  .hthread__name { font-size: var(--t-7); }
+  .lin__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 6px; }
+  .lin__year { grid-column: 1 / -1; }
+  .lin__person b { font-size: var(--t-5); }
 }
 
 /* محرّر الأجيال في اللوحة */

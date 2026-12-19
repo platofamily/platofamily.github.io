@@ -3,6 +3,7 @@ import type { Generation } from '../data/content';
 
 type Props = { heading: string; note?: string; items: Generation[] };
 const { heading, note, items } = Astro.props;
+// الأحدث فوق، وأول واحد مسك القيادة آخر واحد تحت.
 const rows = [...items].reverse();
 ---
 
@@ -17,7 +18,6 @@ const rows = [...items].reverse();
       {
         rows.map((g) => (
           <li class={`lin__row${g.current ? ' is-current' : ''}`}>
-            <span class="lin__node" aria-hidden="true" />
             <span class="lin__year">{g.yearTo ? <span class="yrs" dir="ltr"><bdi>{g.yearFrom}</bdi><span class="yrs__waw">و</span><bdi>{g.yearTo}</bdi></span> : <bdi>{g.yearFrom}</bdi>}</span>
             <span class="lin__person">
               <b>{g.head}</b>

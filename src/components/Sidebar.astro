@@ -1,7 +1,7 @@
 ---
 import LogoMark from './LogoMark.astro';
 import Icon from './Icon.astro';
-import { sections, BASE } from '../data/site';
+import { navSections, leadershipHashes, BASE } from '../data/site';
 import { cleanPath } from '../data/nav';
 import { sidebarQuote } from '../data/content';
 
@@ -28,11 +28,17 @@ const isLeaf = (href: string) => href.split('#')[0] === path;
       </blockquote>
     </div>
 
-    <nav class="sidebar__nav" aria-label="أقسام الموقع">
+    <nav class="sidebar__nav" aria-label="أقسام الموقع" data-leadership-hashes={leadershipHashes.join(',')}>
       {
-        sections.map((s) => (
+        navSections.map((s) => (
           <div class="sidebar__group">
-            <a class={`sidebar__link${isSection(s.href) ? ' is-current' : ''}`} href={u(s.href)} aria-current={path === s.href ? 'page' : undefined}>
+            <a
+              class={`sidebar__link${isSection(s.href) ? ' is-current' : ''}`}
+              href={u(s.href)}
+              data-nav-path={s.href.includes('#') ? u(s.href) : undefined}
+              data-nav-class={s.href.includes('#') ? 'is-current' : undefined}
+              aria-current={path === s.href ? 'page' : undefined}
+            >
               <span>{s.label}</span>
             </a>
             {s.children.length > 0 && (

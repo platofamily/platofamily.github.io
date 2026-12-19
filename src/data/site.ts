@@ -77,11 +77,26 @@ export const sections: NavSection[] = [
   },
 ];
 
-// الشريط السفلي: خمسة عناصر، القائمة مفصولة بصرياً.
+// «القيادات»: عنصر تنقل مستقل بيوصل لبلوك القيادة اللي موجود في الأرشيف
+// (القيادة الحالية + الأجيال والقيادات). مفيش صفحة جديدة ومفيش نص جديد.
+export const leadershipNav: NavSection = { label: 'القيادات', href: '/archive#shelf', children: [] };
+export const leadershipHashes = ['#shelf', '#timeline'];
+
+const archiveAt = sections.findIndex((s) => s.label === 'أرشيف PLATO');
+
+// ترتيب التنقل: «القيادات» بين «بنعمل ايه» و«أرشيف PLATO»، والباقي زي ما هو.
+export const navSections: NavSection[] = [
+  ...sections.slice(0, archiveAt),
+  leadershipNav,
+  ...sections.slice(archiveAt),
+];
+
+// الشريط السفلي: القائمة مفصولة بصرياً، وبعدها عناصر التنقل بالترتيب.
 export const bottomBar = [
   { label: 'القائمة', href: '#menu', icon: 'menu' },
   { label: 'احنا مين', href: '/about', icon: 'who' },
   { label: 'بنعمل ايه', href: '/work', icon: 'work' },
+  { label: 'القيادات', href: '/archive#shelf', icon: 'leadership' },
   { label: 'أرشيف PLATO', href: '/archive', icon: 'archive' },
   { label: 'خليك معانا', href: '/join', icon: 'join' },
 ];

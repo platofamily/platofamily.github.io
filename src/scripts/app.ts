@@ -556,3 +556,33 @@ if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length) {
     ro.observe(el);
   });
 }
+
+/* --------------------- حالة التنقل النشطة مع الهاش --------------------- */
+/* عناصر التنقل اللي بتوصل لهاش جوه صفحة (زي «القيادات» → /archive#shelf)
+   مينفعش تتحدد من السيرفر، فالتحقق هنا بعد التحميل ومع كل تغيير في الهاش. */
+const hashNavItems = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-path]'));
+if (hashNavItems.length) {
+  const rawHashes =
+    document.querySelector('[data-leadership-hashes]')?.getAttribute('data-leadership-hashes') || '';
+  const leadership = new Set(rawHashes.split(',').filter(Boolean));
+  const normPath = (p: string) => p.replace(/\/$/, '') || '/';
+
+  const syncNav = () => {
+    const path = normPath(window.location.pathname);
+    const hash = window.location.hash;
+    const inLeadership = leadership.has(hash);
+    hashNavItems.forEach((el) => {
+      const target = el.getAttribute('data-nav-path') || '';
+      const [targetPath, targetHash] = target.split('#');
+      if (normPath(targetPath) !== path) return;
+      const on = targetHash ? inLeadership : !inLeadership;
+      if (on) el.setAttribute('aria-current', 'page');
+      else el.removeAttribute('aria-current');
+      const cls = el.getAttribute('data-nav-class');
+      if (cls) el.classList.toggle(cls, on);
+    });
+  };
+
+  syncNav();
+  window.addEventListener('hashchange', syncNav);
+}

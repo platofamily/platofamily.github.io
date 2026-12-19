@@ -10,31 +10,21 @@ const esc = (s: string) =>
   (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export async function renderGenerations() {
-  const strip = document.querySelector('.hthread__list');
   const list = document.querySelector('#timeline .lin');
   const headYear = document.querySelector('.shelf-hero__year');
   const headNames = document.querySelector('.shelf-hero__names');
-  if (!strip && !list) return;
+  if (!list) return;
 
   const { data, preview } = await resolveSiteData();
   const gens: Generation[] = (data.generations || []).filter((g) => g && (g.yearFrom || g.head));
   if (!gens.length) return;
   const rows = [...gens].reverse();
 
-  if (strip) {
-    strip.innerHTML = rows
-      .map(
-        (g) =>
-          `<li class="hthread__item${g.current ? ' is-current' : ''}"><span class="hthread__node">${yearHtml(g)}</span><span class="hthread__name">${esc(g.head)}</span></li>`
-      )
-      .join('');
-  }
-
   if (list) {
     list.innerHTML = rows
       .map(
         (g) =>
-          `<li class="lin__row${g.current ? ' is-current' : ''}"><span class="lin__node" aria-hidden="true"></span><span class="lin__year">${yearHtml(g)}</span><span class="lin__person"><b>${esc(g.head)}</b><small>مقرر الأسرة</small></span><span class="lin__person lin__person--vice"><b>${esc(
+          `<li class="lin__row${g.current ? ' is-current' : ''}"><span class="lin__year">${yearHtml(g)}</span><span class="lin__person"><b>${esc(g.head)}</b><small>مقرر الأسرة</small></span><span class="lin__person lin__person--vice"><b>${esc(
             g.vice
           )}</b><small>نائب مقرر الأسرة</small></span></li>`
       )

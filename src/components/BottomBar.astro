@@ -1,12 +1,13 @@
 ---
 import Icon from './Icon.astro';
-import { bottomBar, BASE } from '../data/site';
+import { bottomBar, BASE, leadershipHashes } from '../data/site';
 
 const norm = (p: string) => p.replace(/\/$/, '') || '/';
 const path = norm(Astro.url.pathname);
+const target = (href: string) => BASE + href.replace(/^\//, '');
 ---
 
-<nav class="dock" id="dock" aria-label="التنقل السريع">
+<nav class="dock" id="dock" aria-label="التنقل السريع" data-leadership-hashes={leadershipHashes.join(',')}>
   <div class="dock__inner">
     {
       bottomBar.map((item, i) => (
@@ -20,10 +21,9 @@ const path = norm(Astro.url.pathname);
           ) : (
             <a
               class="dock__item"
-              href={BASE + item.href.replace(/^\//, '')}
-              aria-current={
-                path === norm(BASE + item.href.replace(/^\//, '')) ? 'page' : undefined
-              }
+              href={target(item.href)}
+              data-nav-path={target(item.href)}
+              aria-current={path === norm(target(item.href)) ? 'page' : undefined}
             >
               <Icon name={item.icon} size={21} />
               <span class="dock__label">{item.label}</span>
