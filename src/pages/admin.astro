@@ -53,6 +53,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
 
       <nav class="admin__tabs" role="tablist">
         <button type="button" class="is-on" data-tab="sections">الأقسام</button>
+        <button type="button" data-tab="albums">الألبومات</button>
         <button type="button" data-tab="content">النصوص</button>
         <button type="button" data-tab="settings">الإعدادات</button>
         <button type="button" data-tab="guide">الدليل</button>
@@ -68,12 +69,21 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
         <div class="ed" id="ed-root"></div>
       </div>
 
+      <div class="admin__tab" id="tab-albums" hidden>
+        <div class="admin__tools">
+          <button class="btn btn--solid" type="button" id="alb-add">أضف ألبوم</button>
+          <button class="btn btn--solid" type="button" id="alb-push">تطبيق على الموقع</button>
+        </div>
+        <p class="admin__status" id="alb-status" role="status"></p>
+        <div class="albe" id="alb-root"></div>
+      </div>
+
       <div class="admin__tab" id="tab-content">
         <div class="admin__setup" id="admin-token-setup" hidden>
           <p class="admin__setup-h">النشر محتاج توكن GitHub، مرة واحدة بس:</p>
           <ol class="admin__setup-list">
             <li><span dir="ltr">GitHub › Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token</span></li>
-            <li>اختار الريبو <b dir="ltr">platofamily/website</b> بس، والصلاحية <b dir="ltr">Contents: Read and write</b> بس</li>
+            <li>اختار الريبو <b dir="ltr">platofamily/platofamily.github.io</b> بس، والصلاحية <b dir="ltr">Contents: Read and write</b> بس</li>
             <li>حدّد مدة صلاحية، الصق التوكن تحت، واضغط «حفظ التوكن»</li>
           </ol>
           <form class="admin__setup-row" id="setup-token-form" novalidate>
@@ -113,7 +123,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
         <div class="admin__grid">
           <label class="admin__field"><span>المفتاح (token)</span><input id="set-token" type="text" dir="ltr" /></label>
           <label class="admin__field"><span>مالك الريبو على GitHub</span><input id="set-owner" type="text" dir="ltr" placeholder="platofamily" /></label>
-          <label class="admin__field"><span>اسم الريبو</span><input id="set-repo" type="text" dir="ltr" placeholder="website" /></label>
+          <label class="admin__field"><span>اسم الريبو</span><input id="set-repo" type="text" dir="ltr" placeholder="platofamily.github.io" /></label>
           <label class="admin__field"><span>الفرع (branch)</span><input id="set-branch" type="text" dir="ltr" placeholder="main" /></label>
           <label class="admin__field"><span>لينك فورم التقديم</span><input id="set-form" type="url" dir="ltr" /></label>
           <label class="admin__field"><span>تاريخ فتح التقديم</span><input id="set-open" type="date" dir="ltr" /></label>
@@ -128,7 +138,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
       <div class="admin__tab" id="tab-guide" hidden>
         <ol class="admin__guide">
           <li>غيّر كلمة المرور من تاب الإعدادات قبل أي حاجة، وبعدها متشاركهاش مع حد.</li>
-          <li>التوكن بيتعمل مرة واحدة من GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token. اختار الريبو <b dir="ltr">platofamily/website</b> بس، وصلاحية <b dir="ltr">Contents: Read and write</b>، وحدّد مدة صلاحية.</li>
+          <li>التوكن بيتعمل مرة واحدة من GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token. اختار الريبو <b dir="ltr">platofamily/platofamily.github.io</b> بس، وصلاحية <b dir="ltr">Contents: Read and write</b>، وحدّد مدة صلاحية.</li>
           <li>الصق التوكن في تاب المحتوى (أول مرة بس). بيتحفظ في المتصفح ده، ومش بيطلع في أي ملف ولا في الريبو.</li>
           <li>اختار الصفحة، عدّل النص، واضغط «حفظ ونشر». لو نجح هتشوف رقم الكوميت، والموقع بيتحدّث خلال دقيقة تقريبًا.</li>
           <li>لو النشر فشل، التعديل بيفضل محفوظ على جهازك. «خيارات» فيه «تصدير JSON» كطريقة بديلة لو احتجت ترفعه بإيدك.</li>
@@ -580,7 +590,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
     const repo = $('set-repo') as HTMLInputElement | null;
     const branch = $('set-branch') as HTMLInputElement | null;
     if (owner) owner.value = apps.owner || 'platofamily';
-    if (repo) repo.value = apps.repo || 'website';
+    if (repo) repo.value = apps.repo || 'platofamily.github.io';
     if (branch) branch.value = apps.branch || 'main';
     if (formLink) formLink.value = apps.form || '';
     if (open) open.value = apps.open || '';
@@ -591,7 +601,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
     const token = ($('set-token') as HTMLInputElement | null)?.value.trim();
     const apps = {
       owner: ($('set-owner') as HTMLInputElement | null)?.value.trim() || 'platofamily',
-      repo: ($('set-repo') as HTMLInputElement | null)?.value.trim() || 'website',
+      repo: ($('set-repo') as HTMLInputElement | null)?.value.trim() || 'platofamily.github.io',
       branch: ($('set-branch') as HTMLInputElement | null)?.value.trim() || 'main',
       form: ($('set-form') as HTMLInputElement | null)?.value || '',
       open: ($('set-open') as HTMLInputElement | null)?.value || '',
@@ -608,7 +618,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
       document.querySelectorAll('[data-tab]').forEach((b) => b.classList.remove('is-on'));
       btn.classList.add('is-on');
       const name = btn.dataset.tab || 'content';
-      ['sections', 'content', 'team', 'settings', 'guide'].forEach((tab) => {
+      ['sections', 'albums', 'content', 'team', 'settings', 'guide'].forEach((tab) => {
         const el = document.getElementById(`tab-${tab}`);
         if (el) el.hidden = tab !== name;
       });
@@ -622,6 +632,8 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
 <script>
   import { teamEditor } from '../scripts/team-admin';
   import { sectionsEditor } from '../scripts/sections-editor';
+  import { albumsEditor } from '../scripts/admin-albums';
   teamEditor();
   sectionsEditor();
+  albumsEditor();
 </script>

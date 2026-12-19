@@ -6,11 +6,16 @@ type Sec = { id?: string; type: string; [k: string]: any };
 const esc = (s: any) =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+const baseUrl = () => {
+  const raw = document.documentElement.dataset.base || '/';
+  return raw.endsWith('/') ? raw : `${raw}/`;
+};
+
 const head = (t: string) => (t ? `<div class="sec__head"><h2>${esc(t)}</h2><span class="rule" aria-hidden="true"></span></div>` : '');
 
 const img = (p: any) => {
   const v = String(p || '');
-  return v.startsWith('http') || v.startsWith('/') ? v : `/website/assets/${v}`;
+  return v.startsWith('http') || v.startsWith('/') ? v : `${baseUrl()}assets/${v}`;
 };
 
 const paragraphs = (list: any[]) =>

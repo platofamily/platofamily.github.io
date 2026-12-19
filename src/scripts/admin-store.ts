@@ -41,7 +41,7 @@ export async function publishSite(model: SiteData): Promise<PublishResult> {
     apps = {};
   }
   const owner = apps.owner || 'platofamily';
-  const repo = apps.repo || 'website';
+  const repo = apps.repo || 'platofamily.github.io';
   const branch = apps.branch || 'main';
   const api = `https://api.github.com/repos/${owner}/${repo}/contents/${FILE_PATH}`;
   const headers: Record<string, string> = {
@@ -99,7 +99,7 @@ export async function publishPages(model: Record<string, unknown>): Promise<Publ
     apps = {};
   }
   const owner = apps.owner || 'platofamily';
-  const repo = apps.repo || 'website';
+  const repo = apps.repo || 'platofamily.github.io';
   const branch = apps.branch || 'main';
   const api = `https://api.github.com/repos/${owner}/${repo}/contents/${PAGES_PATH}`;
   const headers: Record<string, string> = {
@@ -130,5 +130,101 @@ export async function publishPages(model: Record<string, unknown>): Promise<Publ
     return { ok: false, message: `فشل النشر (كود ${put.status}).` };
   } catch {
     return { ok: false, message: 'مش قادر أوصل GitHub من المتصفح ده.' };
+  }
+}
+
+
+const ALBUMS_PATH = 'public/data/albums.json';
+
+export type AlbumVideo = { src: string; poster: string; title: string; note?: string };
+export type Album = {
+  id: string;
+  title: string;
+  date?: string;
+  description?: string;
+  cover: string;
+  count?: string;
+  photos?: string[];
+  videos?: AlbumVideo[];
+  href?: string;
+};
+
+function ghConfig() {
+  const token = lsGet(TOKEN_KEY).trim();
+  let apps: Record<string, string> = {};
+  try {
+    apps = JSON.parse(lsGet(SETTINGS_KEY) || '{}');
+  } catch {
+    apps = {};
+  }
+  return {
+    token,
+    owner: apps.owner || 'platofamily',
+    repo: apps.repo || 'platofamily.github.io',
+    branch: apps.branch || 'main',
+  };
+}
+
+function toBase64(text: string): string {
+  const bytes = new TextEncoder().encode(text);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+/** كتابة ملف واحد في الريبو عبر Contents API (نص أو صورة base64). */
+async function ghPut(path: string, contentB64: string, message: string): Promise<PublishResult> {
+  const { token, owner, repo, branch } = ghConfig();
+  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «المحتوى».' };
+  const api = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  try {
+    const head = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
+    let sha = '';
+    if (head.status === 200) {
+      const meta = await head.json();
+      sha = typeof meta?.sha === 'string' ? meta.sha : '';
+    } else if (head.status === 401) {
+      return { ok: false, message: 'التوكن غلط أو منتهي.' };
+    } else if (head.status === 403) {
+      return { ok: false, message: 'التوكن ملوش صلاحية Contents: Read and write.' };
+    }
+    const putBody: Record<string, unknown> = { message, content: contentB64, branch };
+    if (sha) putBody.sha = sha;
+    const put = await fetch(api, { method: 'PUT', headers, body: JSON.stringify(putBody) });
+    if (!put.ok) return { ok: false, message: `فشل الرفع (كود ${put.status}) في ${path}.` };
+    return { ok: true, message: 'تم' };
+  } catch {
+    return { ok: false, message: 'مش قادر أوصل GitHub من المتصفح ده.' };
+  }
+}
+
+/** نشر الألبومات: الصور الأول وبعدها ملف البيانات، عشان الموقع ما يشاورش على صورة مش موجودة. */
+export async function publishAlbums(albums: Album[], images: { path: string; base64: string }[]): Promise<PublishResult> {
+  for (const img of images) {
+    const res = await ghPut(img.path, img.base64, 'صورة ألبوم من لوحة الإدارة');
+    if (!res.ok) return { ok: false, message: `الصور ما اترفعتش: ${res.message}` };
+  }
+  const body = JSON.stringify({ albums }, null, 2);
+  const res = await ghPut(ALBUMS_PATH, toBase64(body), 'تحديث الألبومات من لوحة الإدارة');
+  if (!res.ok) return res;
+  return { ok: true, message: 'اتنشر. الموقع بيتبني خلال دقيقة.' };
+}
+
+/** قراءة الألبومات المنشورة (للمعاينة والتحرير). */
+export async function fetchAlbums(): Promise<Album[]> {
+  try {
+    const raw = document.documentElement.dataset.base || '/';
+    const base = raw.endsWith('/') ? raw : `${raw}/`;
+    const res = await fetch(`${base}data/albums.json`, { cache: 'no-store' });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.albums) ? (data.albums as Album[]) : [];
+  } catch {
+    return [];
   }
 }

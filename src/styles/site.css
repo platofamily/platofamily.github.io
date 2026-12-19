@@ -3293,3 +3293,24 @@ body.is-preview { padding-block-start: 34px; }
 .pv .contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 
 .preview-bar--static { position: static; }
+
+/* لوحة الإدارة: محرّر الألبومات (الإيفنتات) */
+.albe { display: grid; gap: 18px; }
+.albe__card { border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); border-radius: 14px; padding: 14px; display: grid; gap: 12px; background: var(--paper); }
+.albe__head { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 14px; align-items: start; }
+.albe__cover { width: 96px; height: 72px; border-radius: 10px; overflow: hidden; background: #eee; display: grid; place-items: center; font-size: .7rem; color: var(--muted); }
+.albe__cover img { width: 100%; height: 100%; object-fit: cover; }
+.albe__fields { display: grid; gap: 8px; }
+.albe__ord { display: flex; flex-direction: column; gap: 6px; }
+.albe__photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.albe__ph { margin: 0; border-radius: 10px; overflow: hidden; background: #f2efe9; border: 2px solid transparent; }
+.albe__ph.is-cover { border-color: var(--gold); }
+.albe__ph img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.albe__ph figcaption { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; }
+.albe__mini { font-size: .68rem; padding: 2px 6px; }
+.albe__del { color: #9b2c2c; }
+.albe__add { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; width: fit-content; }
+@media (max-width: 640px) {
+  .albe__head { grid-template-columns: 72px minmax(0, 1fr); }
+  .albe__ord { grid-column: 1 / -1; flex-direction: row; }
+}

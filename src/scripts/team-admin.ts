@@ -169,7 +169,7 @@ export function teamEditor() {
       apps = {};
     }
     const owner = apps.owner || 'platofamily';
-    const repo = apps.repo || 'website';
+    const repo = apps.repo || 'platofamily.github.io';
     const branch = apps.branch || 'main';
     const api = `https://api.github.com/repos/${owner}/${repo}/contents/${FILE_PATH}`;
     const headers: Record<string, string> = {

@@ -2,14 +2,47 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Section from '../../components/Section.astro';
+import AlbumGrid from '../../components/sections/AlbumGrid.astro';
+import PhotoFlow from '../../components/sections/PhotoFlow.astro';
+import VideoBlock from '../../components/sections/VideoBlock.astro';
 import { MODEL } from '../../data/model';
+import { loadAlbums, albumCount } from '../../data/albums';
 import type { Section as SectionDef } from '../../data/sections';
 
 const sections: SectionDef[] = MODEL.media;
----
+const albums = loadAlbums();
+const hasAlbums = albums.length > 0;
 
+const gridItems = albums.map((a) => {
+  const hasMedia = (a.photos || []).length > 0 || (a.videos || []).length > 0;
+  return {
+    title: a.title,
+    count: albumCount(a),
+    cover: a.cover,
+    href: a.href || (hasMedia ? `#album-${a.id}` : undefined),
+  };
+});
+---
 
 <Base title="PLATO — ميديا PLATO" description="الإيفنتات، تنظيم الامتحانات، الخروجات، رحلة الفيوم، إفطار الفلاسفة السنوي، لقطات PLATO.">
   <PageHead title="ميديا PLATO" />
-  {sections.map((section) => <Section section={section} />)}
+  {sections.map((section) => (
+    <>
+      {section.type === 'albumGrid' && section.id === 'albums' && hasAlbums
+        ? <AlbumGrid id={section.id} anchor={section.anchor} flush={section.flush} heading={section.heading} items={gridItems} />
+        : <Section section={section} />}
+      {section.type === 'albumGrid' && section.id === 'albums' && hasAlbums
+        ? albums.map((a) => (
+            <>
+              {(a.photos || []).length > 0 && (
+                <PhotoFlow anchor={`album-${a.id}`} heading={a.title} photos={a.photos as string[]} />
+              )}
+              {(a.videos || []).length > 0 && (
+                <VideoBlock anchor={`album-${a.id}-videos`} heading={a.title} videos={a.videos as any} />
+              )}
+            </>
+          ))
+        : null}
+    </>
+  ))}
 </Base>
