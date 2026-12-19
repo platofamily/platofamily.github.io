@@ -200,14 +200,20 @@ html[data-theme="night"] .dock.is-on-dark .dock__inner {
     gap: 3px;
   }
   .dock__item svg { width: 18px; height: 18px; }
-  .dock__sep { height: 20px; margin-inline: 2px; flex: none; }
+  .dock__sep { height: 18px; margin-inline: 2px; flex: none; }
+  /* الاسم كسطرين ثابتين في كل العناصر: نفس الإيقاع، ونفس ارتفاع الشريط */
   .dock__label {
-    font-size: 9.5px;
-    line-height: 1.15;
+    font-size: 9px;
+    line-height: 1.12;
+    letter-spacing: .1px;
     max-height: none;
+    min-height: 2.24em;
     white-space: normal;
     text-align: center;
     overflow-wrap: anywhere;
+    display: grid;
+    align-content: start;
+    justify-items: center;
   }
 }
 
