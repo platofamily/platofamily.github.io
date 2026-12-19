@@ -34,7 +34,7 @@ const TYPE_LABEL: Record<string, string> = {
   stageList: 'مراحل',
   examMosaic: 'موزاييك امتحانات',
   natureBlock: 'بلوك طبيعة الدراسة',
-  branchMatcher: 'محدد الشُعبة',
+  branchMatcher: 'محدد الشُّعبة',
   shelfHero: 'لمحة الأجيال',
   generations: 'الأجيال والقيادات',
   contactList: 'بيانات تواصل',

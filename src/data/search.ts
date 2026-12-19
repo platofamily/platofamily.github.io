@@ -6,7 +6,7 @@ export type SearchEntry = { t: string; s: string; h: string };
 export const searchIndex: SearchEntry[] = [
   { t: 'الرئيسية', s: 'PLATO', h: '/' },
   { t: 'قسم الفلسفة', s: 'أقسام الموقع', h: '/philosophy' },
-  { t: 'الشُعبة العامة', s: 'قسم الفلسفة', h: '/philosophy#general' },
+  { t: 'الشُّعبة العامة', s: 'قسم الفلسفة', h: '/philosophy#general' },
   { t: 'شُعبة تاريخ العلوم وفلسفتها', s: 'قسم الفلسفة', h: '/philosophy#science' },
   { t: 'شُعبة فلسفة السياسة', s: 'قسم الفلسفة', h: '/philosophy#politics' },
   { t: 'احنا مين', s: 'أقسام الموقع', h: '/about' },
