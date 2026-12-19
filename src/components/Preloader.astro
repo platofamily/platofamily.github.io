@@ -132,6 +132,7 @@ const pre = loadPreload();
     };
 
     let flipTimer = 0;
+    let sweepTimer = 0;
     const setCount = (n: number) => {
       const text = String(n);
       if (arcEl) arcEl.style.strokeDashoffset = String(Math.max(0, 10 - n) * 10);
@@ -143,15 +144,18 @@ const pre = loadPreload();
       }
       nextEl.textContent = text;
       nextEl.dataset.n = text;
-      cdWin.classList.remove('is-flip');
+      /* اللمعة بتبدأ مع الفليب على الرقم الجديد */
+      countEl.dataset.n = text;
+      cdWin.classList.remove('is-flip', 'is-sweep');
       void cdWin.offsetWidth;
-      cdWin.classList.add('is-flip');
+      cdWin.classList.add('is-flip', 'is-sweep');
       window.clearTimeout(flipTimer);
+      window.clearTimeout(sweepTimer);
       flipTimer = window.setTimeout(() => {
         countEl.textContent = text;
-        countEl.dataset.n = text;
         cdWin.classList.remove('is-flip');
       }, 180);
+      sweepTimer = window.setTimeout(() => cdWin.classList.remove('is-sweep'), 210);
     };
 
     const play = (el: HTMLAudioElement | null) => {
@@ -198,7 +202,8 @@ const pre = loadPreload();
     const startSequence = (duration: number) => {
       sand(0);
       root.style.setProperty('--op', '.42');
-      let last = -1;
+      /* الرقم بيبدأ من ١٠ وهو ثابت: أول نقرة بتحصل مع أول نقص، مش مع بداية العد */
+      let last = 10;
       let raf = 0;
       const start = performance.now();
       const frame = (now: number) => {
