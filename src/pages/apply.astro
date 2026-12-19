@@ -13,7 +13,7 @@ const apply = loadApply();
 <Base title="PLATO — التقديمات" description="جاهز تبدأ رحلتك معانا؟ استنى مواعيد فتح التقديم لأسرة PLATO قريبًا.">
   {sections.map((section) =>
     section.type === 'applyBlock'
-      ? <ApplyBlock {...section} state={apply.state} soonText={apply.soonText} formUrl={apply.formUrl} />
+      ? <ApplyBlock {...section} state={apply.state} openText={apply.openText} soonText={apply.soonText} formUrl={apply.formUrl} />
       : <Section section={section} />
   )}
 </Base>

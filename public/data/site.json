@@ -68,7 +68,8 @@
   "text": {},
   "apply": {
     "state": "closed",
-    "soonText": "التقديم هيفتح قريبًا",
+    "openText": "التقديم مفتوح حاليًا",
+    "soonText": "التقديم سيفتح قريبًا",
     "formUrl": "",
     "opensAt": "",
     "closesAt": ""

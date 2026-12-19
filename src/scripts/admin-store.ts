@@ -236,7 +236,7 @@ export async function fetchAlbums(): Promise<Album[]> {
 export type ApplySettings = { state: string; soonText: string; formUrl: string; opensAt: string; closesAt: string };
 
 export async function fetchApply(): Promise<ApplySettings> {
-  const fallback: ApplySettings = { state: 'closed', soonText: 'التقديم هيفتح قريبًا', formUrl: '', opensAt: '', closesAt: '' };
+  const fallback: ApplySettings = { state: 'closed', soonText: 'التقديم سيفتح قريبًا', formUrl: '', opensAt: '', closesAt: '' };
   try {
     const raw = document.documentElement.dataset.base || '/';
     const base = raw.endsWith('/') ? raw : `${raw}/`;

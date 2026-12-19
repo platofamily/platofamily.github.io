@@ -7,7 +7,7 @@ export type SiteData = {
   generations: Generation[];
   members: Member[];
   text: Record<string, string>;
-  apply: { state: string; soonText?: string; formUrl: string; opensAt: string; closesAt: string };
+  apply: { state: string; openText?: string; soonText?: string; formUrl: string; opensAt: string; closesAt: string };
   albums: { id: string; title: string; cover: string; photos: string[] }[];
   events: { id: string; title: string; kind: string; count: string; href: string }[];
 };
@@ -18,7 +18,7 @@ export const emptyData: SiteData = {
   generations: [],
   members: [],
   text: {},
-  apply: { state: 'closed', soonText: 'التقديم هيفتح قريبًا', formUrl: '', opensAt: '', closesAt: '' },
+  apply: { state: 'closed', openText: 'التقديم مفتوح حاليًا', soonText: 'التقديم سيفتح قريبًا', formUrl: '', opensAt: '', closesAt: '' },
   albums: [],
   events: [],
 };

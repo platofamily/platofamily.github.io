@@ -9,15 +9,16 @@ type Props = {
   closedText: string;
   state?: 'open' | 'closed' | 'soon';
   soonText?: string;
+  openText?: string;
   formUrl?: string;
 };
-const { title, line, shareTitle, closedText, soonText = 'التقديم هيفتح قريبًا' } = Astro.props;
+const { title, line, shareTitle, closedText, soonText = 'التقديم سيفتح قريبًا', openText = 'التقديم مفتوح حاليًا' } = Astro.props;
 /* الحالة من بيانات الموقع وقت البناء؛ لو مش موجودة نرجع لحقل open القديم */
 const state = Astro.props.state ?? (Astro.props.open ? 'open' : 'closed');
 const formUrl = (Astro.props.formUrl || '').trim();
 const isOpen = state === 'open';
 const showForm = isOpen && formUrl !== '';
-const chip = state === 'closed' ? closedText : state === 'soon' ? soonText : '';
+const chip = state === 'closed' ? closedText : state === 'soon' ? soonText : openText;
 ---
 
 <section class="apply" data-apply-state={state}>
