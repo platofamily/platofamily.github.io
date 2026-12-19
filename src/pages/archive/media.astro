@@ -31,18 +31,16 @@ const gridItems = albums.map((a) => {
       {section.type === 'albumGrid' && section.id === 'albums' && hasAlbums
         ? <AlbumGrid id={section.id} anchor={section.anchor} flush={section.flush} heading={section.heading} items={gridItems} />
         : <Section section={section} />}
-      {section.type === 'albumGrid' && section.id === 'albums' && hasAlbums
-        ? albums.map((a) => (
-            <>
-              {(a.photos || []).length > 0 && (
-                <PhotoFlow anchor={`album-${a.id}`} heading={a.title} photos={a.photos as string[]} />
-              )}
-              {(a.videos || []).length > 0 && (
-                <VideoBlock anchor={`album-${a.id}-videos`} heading={a.title} videos={a.videos as any} />
-              )}
-            </>
-          ))
-        : null}
+    </>
+  ))}
+  {hasAlbums && albums.map((a) => (
+    <>
+      {(a.photos || []).length > 0 && (
+        <PhotoFlow anchor={`album-${a.id}`} heading={a.title} photos={a.photos as string[]} />
+      )}
+      {(a.videos || []).length > 0 && (
+        <VideoBlock anchor={`album-${a.id}-videos`} heading={a.title} videos={a.videos as any} />
+      )}
     </>
   ))}
 </Base>
