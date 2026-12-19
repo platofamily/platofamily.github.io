@@ -52,12 +52,18 @@
 .site-header__brand {
   justify-self: center;
   text-decoration: none;
-  font-size: var(--t-5);
-  letter-spacing: .34em;
-  padding-inline-start: .34em;
-  /* PLATO في الهيدر: أسود في النهاري، فاتح في الليلي. الشعار نفسه فضل أحمر. */
-  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
 }
+/* PLATO في الهيدر: نفس حروف اللوجو الأصلي، مش خط شبيه.
+   أسود في النهاري، أبيض في الليلي. */
+.site-header__wordmark {
+  display: block;
+  height: 17px;
+  width: auto;
+  filter: brightness(0);
+}
+html[data-theme="night"] .site-header__wordmark { filter: brightness(0) invert(1); }
 
 .site-header__actions {
   justify-self: end;
@@ -3396,6 +3402,4 @@ body.is-preview { padding-block-start: 34px; }
 }
 .admin__back:hover, .admin__back:focus-visible { color: var(--ink); border-block-end-color: var(--gold); }
 
-/* الهيدر في الليلي: PLATO والشعار أبيض ناصع، مش كريمي */
-html[data-theme="night"] .site-header__brand { color: #ffffff; }
 html[data-theme="night"] .site-header .site-header__mark { color: #ffffff; }

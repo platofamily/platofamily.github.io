@@ -9,7 +9,16 @@ import { BASE } from '../data/site';
     <LogoMark size={34} cls="site-header__mark" />
   </a>
 
-  <a class="site-header__brand wordmark" href={BASE}>PLATO</a>
+  <a class="site-header__brand" href={BASE} aria-label="PLATO — الرئيسية">
+    <img
+      class="site-header__wordmark"
+      src={`${BASE}assets/logo/plato-wordmark.png`}
+      alt="PLATO"
+      width="996"
+      height="228"
+      decoding="async"
+    />
+  </a>
 
   <div class="site-header__actions">
     <button class="icon-btn" type="button" data-search-open aria-label="البحث">
