@@ -223,7 +223,8 @@ export async function albumsEditor() {
   bind();
   render();
   document.getElementById('alb-add')?.addEventListener('click', () => {
-    albums.push({ id: newId(), title: '', date: '', description: '', cover: '', count: '', photos: [], videos: [] });
+    const id = newId();
+    albums.push({ id, title: '', date: '', description: '', cover: '', count: '', photos: [], videos: [], href: `#album-${id}` });
     render();
     setStatus('ألبوم جديد. اكتب اسمه وأضف صور.');
   });

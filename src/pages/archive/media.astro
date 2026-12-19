@@ -19,15 +19,12 @@ const HREF: Record<string, string> = {
   '#philosophers-videos': '#album-philosophers-videos',
 };
 
-const gridItems = albums.map((a) => {
-  const hasMedia = (a.photos || []).length > 0 || (a.videos || []).length > 0;
-  return {
-    title: a.title,
-    count: albumCount(a),
-    cover: a.cover,
-    href: a.href || (hasMedia ? `#album-${a.id}` : undefined),
-  };
-});
+const gridItems = albums.map((a) => ({
+  title: a.title,
+  count: albumCount(a),
+  cover: a.cover,
+  href: a.href || undefined,
+}));
 
 const visible = sections
   .filter((s) => !LEGACY.has(s.id))
