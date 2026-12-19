@@ -87,6 +87,7 @@
 
 .dock__inner {
   position: relative;
+  max-width: calc(100vw - 16px);
   pointer-events: auto;
   display: flex;
   align-items: center;
@@ -189,24 +190,23 @@ html[data-theme="night"] .dock.is-on-dark .dock__inner {
 
 @media (max-width: 520px) {
   .dock { inset-block-end: 12px; }
-  .dock__inner { padding: 3px 5px; border-radius: 14px; }
-  .dock__item { font-size: var(--t-7); padding: 4px 7px 4px; gap: 2px; }
-  .dock__item svg { width: 18px; height: 18px; }
-  .dock__sep { height: 16px; margin-inline: 2px; }
-  .dock__label { max-height: 12px; }
+  .dock__inner { padding: 4px 6px; border-radius: 14px; }
+  .dock__item { font-size: var(--t-7); padding: 9px 11px; gap: 0; }
+  .dock__item svg { width: 20px; height: 20px; }
+  .dock__sep { height: 18px; margin-inline: 3px; }
+  /* الستة مش بيسعوا مع النص على الموبايل: الأيقونات بتحمل الشريط،
+     والنص بيفضل موجود لقارئ الشاشة */
+  .dock__label {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    max-height: none; opacity: 1;
+  }
 }
 
-/* ستة عناصر: ضغط بسيط على الشاشات الضيقة عشان الشريط ما يتقصّش */
-@media (max-width: 400px) {
-  .dock__inner { padding: 3px 3px; }
-  .dock__item { padding: 4px 6px 4px; }
-  .dock__sep { margin-inline: 1px; }
-}
-
-@media (max-width: 340px) {
-  .dock__item { padding: 4px 4px 4px; }
-  .dock__label { font-size: 10.5px; }
-}
 
 /* --------------------------- القائمة الجانبية --------------------------- */
 .sidebar-scrim {
