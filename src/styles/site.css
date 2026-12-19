@@ -2061,10 +2061,11 @@ main { padding-block-start: var(--header-h); }
 }
 
 /* --------------------------- حركة هادية --------------------------- */
-.reveal { opacity: 0; transition: opacity .55s var(--ease); }
-.reveal.is-in { opacity: 1; }
+/* المحتوى ظاهر افتراضيًا؛ الإخفاء للحركة بس وبيتفعّل لما الـJS يشتغل */
+html.js .reveal { opacity: 0; transition: opacity .55s var(--ease); }
+html.js .reveal.is-in { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 /* --------------------------- الرئيسية --------------------------- */
