@@ -89,8 +89,7 @@ function openSidebar() {
   sidebar.setAttribute('aria-hidden', 'false');
   scrim?.classList.add('is-open');
   body.classList.add('is-locked');
-  const first = sidebar.querySelector<HTMLElement>('a, button');
-  window.setTimeout(() => first?.focus({ preventScroll: true }), 220);
+  window.setTimeout(() => sidebar.focus({ preventScroll: true }), 220);
 }
 
 function closeSidebar() {

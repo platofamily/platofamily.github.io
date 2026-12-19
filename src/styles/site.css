@@ -255,6 +255,10 @@ html[data-theme="night"] .dock.dock--scrolling .dock__inner {
   padding: 0 clamp(18px, 5vw, 26px) 24px;
 }
 
+/* لوحة القائمة بتاخد الفوكس بنفسها عند الفتح، فمفيش إطار حوالين زرار الإغلاق */
+.sidebar:focus,
+.sidebar:focus-visible { outline: none; }
+
 .sidebar__close {
   position: absolute;
   inset-block-start: 10px;
