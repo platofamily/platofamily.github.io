@@ -1,3 +1,20 @@
+@font-face {
+  font-family: 'GFS Didot';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/gfs-didot-greek.woff2') format('woff2');
+  unicode-range: U+0370-03FF;
+}
+@font-face {
+  font-family: 'GFS Didot';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/gfs-didot-greek-ext.woff2') format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+
 /* ============================ شاشة الدخول ============================ */
 .pl {
   position: fixed;
@@ -49,6 +66,26 @@ html[data-theme="night"] .pl__veil {
 }
 /* في الليل الحبر هو الكريمي والورق هو الغامق، فالاقتباس بياخد لون الحبر مش لون الورق */
 html[data-theme="night"] .pl__quote-text { color: var(--ink); opacity: .96; }
+/* المقولة اليونانية بخط يوناني حقيقي (GFS Didot محمّل جوّه الريبو) */
+.pl__quote-text--gr {
+  font-family: 'GFS Didot', 'Amiri', 'Times New Roman', serif;
+  font-size: clamp(1.7rem, 3.3vw, 2.6rem);
+  line-height: 1.32;
+  letter-spacing: .015em;
+  direction: ltr;
+  unicode-bidi: isolate;
+  max-width: none;
+  color: var(--ink);
+  opacity: .92;
+}
+.pl__quote-tr {
+  margin: clamp(5px, 1vh, 10px) 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(.84rem, 1.3vw, .98rem);
+  letter-spacing: .02em;
+  color: var(--ink);
+  opacity: .74;
+}
 .pl__quote-by {
   margin-block-start: clamp(4px, 1vh, 10px);
   font-family: var(--font-body);
@@ -129,7 +166,29 @@ html[data-theme="night"] .pl__word { color: var(--ink); }
   padding: clamp(20px, 4vh, 44px) clamp(16px, 5vw, 56px) clamp(26px, 5vh, 50px);
 }
 .pl__glass { color: var(--gold); line-height: 0; }
-.pl__glass svg { width: clamp(26px, 3.4vw, 34px); height: auto; }
+.pl__glass svg { width: clamp(30px, 4vw, 42px); height: auto; display: block; filter: drop-shadow(0 6px 12px rgba(24, 18, 12, .18)); }
+
+/* مفتاح الصوت: صغير وأنيق، بيظهر بس لو المتصفح منع التشغيل التلقائي */
+.pl__sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 5px 11px;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: .72rem;
+  letter-spacing: .02em;
+  cursor: pointer;
+  opacity: .86;
+  transition: opacity .2s ease, border-color .2s ease;
+}
+.pl__sound:hover, .pl__sound:focus-visible { opacity: 1; border-color: var(--gold); }
+.pl__sound svg { color: var(--gold); }
+html[data-theme="night"] .pl__sound { background: color-mix(in srgb, #1b1714 70%, transparent); color: var(--ink); }
 .pl__count {
   margin: 0;
   font-family: var(--font-head);
@@ -147,4 +206,68 @@ html[data-theme="night"] .pl__word { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   .pl { transition: none; }
+}
+
+/* نسخة «شاشة الدخول» (مخفي ورا فلاج preload.gate في site.json) */
+.pl__gate {
+  display: grid;
+  justify-items: center;
+  gap: clamp(7px, 1.3vh, 13px);
+  margin-block-start: clamp(2px, 1vh, 10px);
+}
+
+/* سطر الدخول تحت الساعة الرملية */
+.pl__entry {
+  margin: 0;
+  max-width: 36ch;
+  font-family: var(--font-body);
+  font-size: clamp(.94rem, 1.7vw, 1.1rem);
+  line-height: 1.85;
+  letter-spacing: .01em;
+  text-align: center;
+  color: var(--ink);
+  opacity: .84;
+}
+
+/* زرار مش نص: خلفية ذهبية، نص غامق، ارتفاع ٤٨px */
+.pl__enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 158px;
+  margin: clamp(4px, 1.2vh, 10px) 0 4px;
+  padding: 12px 42px;
+  border: 1px solid color-mix(in srgb, var(--gold) 78%, #000);
+  border-radius: 999px;
+  background: var(--gold);
+  color: #241c10;
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: .05em;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(24, 18, 12, .18), inset 0 1px 0 rgba(255, 255, 255, .28);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.pl__enter:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--gold) 88%, #000);
+  box-shadow: 0 14px 28px rgba(24, 18, 12, .22), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+.pl__enter:active { transform: translateY(0); }
+.pl__enter:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* شاشة الدخول: اللوجو والتمثال يقربوا من الساعة الرملية، والساعة تكبر شوية */
+.pl.is-gate .pl__stage { align-items: end; padding-block-end: 0; }
+.pl.is-gate .pl__hud { padding-block-start: clamp(20px, 3.4vh, 38px); }
+.pl.is-gate .pl__glass svg { width: clamp(44px, 4vw, 60px); }
+
+/* العدّاد بيظهر بعد ما الزائر يدوس «ادخل» */
+.pl.is-gate .pl__count { visibility: hidden; opacity: 0; }
+.pl__count { transition: opacity .35s ease; }
+
+@media (max-width: 420px) {
+  .pl__enter { min-height: 48px; min-width: 168px; padding: 13px 46px; font-size: 1.02rem; }
 }

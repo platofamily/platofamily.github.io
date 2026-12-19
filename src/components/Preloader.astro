@@ -1,14 +1,16 @@
 ---
 import LogoMark from './LogoMark.astro';
 import { BASE } from '../data/site';
+import { loadPreload } from '../data/preload';
 
 const a = (p: string) => `${BASE}assets/${p}`;
 const statue = a('preload/plato-statue.webp');
 const bg = a('preload/preload-bg-mobile.webp');
 const bgWide = a('preload/preload-bg-desktop.webp');
+const pre = loadPreload();
 ---
 
-<div class="pl" id="preloader" data-preloader role="dialog" aria-modal="true" aria-label="شاشة الدخول">
+<div class="pl" id="preloader" data-preloader data-gate={pre.gate ? '1' : '0'} role="dialog" aria-modal="true" aria-label="شاشة الدخول">
   <div class="pl__bg" aria-hidden="true">
     <img
       class="pl__bg-img"
@@ -24,8 +26,9 @@ const bgWide = a('preload/preload-bg-desktop.webp');
   <span class="pl__veil" aria-hidden="true"></span>
 
   <figure class="pl__quote">
-    <blockquote class="pl__quote-text">بالدهشة تبدأ الفلسفة</blockquote>
-    <figcaption class="pl__quote-by">أفلاطون، ثياتيتوس ١٥٥د</figcaption>
+    <blockquote class="pl__quote-text pl__quote-text--gr" lang="el" dir="ltr">γνῶθι σεαυτόν</blockquote>
+    <p class="pl__quote-tr">اعرف نفسك</p>
+    <figcaption class="pl__quote-by">نقش معبد أبولو في دلفي</figcaption>
   </figure>
 
   <div class="pl__stage">
@@ -43,16 +46,72 @@ const bgWide = a('preload/preload-bg-desktop.webp');
 
   <div class="pl__hud">
     <div class="pl__glass" aria-hidden="true">
-      <svg viewBox="0 0 40 62" width="40" height="62" fill="none" aria-hidden="true">
-        <clipPath id="pl-upper"><path d="M7 6 H33 L20 31 Z" /></clipPath>
-        <clipPath id="pl-lower"><path d="M7 56 H33 L20 31 Z" /></clipPath>
-        <rect id="pl-sand-up" x="0" y="6" width="40" height="25" fill="currentColor" opacity=".85" clip-path="url(#pl-upper)" />
-        <rect id="pl-sand-down" x="0" y="31" width="40" height="25" fill="currentColor" opacity=".85" clip-path="url(#pl-lower)" />
-        <line id="pl-stream" x1="20" y1="30" x2="20" y2="31" stroke="currentColor" stroke-width="1" opacity=".9" />
-        <path d="M7 6 H33 L20 31 L33 56 H7 L20 31 Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />
-        <path d="M4 6 H36 M4 56 H36" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <svg viewBox="0 0 64 100" role="img" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="pl-glass" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity=".34" />
+            <stop offset=".26" stop-color="#fff" stop-opacity=".07" />
+            <stop offset=".74" stop-color="#fff" stop-opacity=".04" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".20" />
+          </linearGradient>
+          <linearGradient id="pl-copper" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e3c584" />
+            <stop offset=".42" stop-color="#ab852c" />
+            <stop offset="1" stop-color="#775a1d" />
+          </linearGradient>
+          <linearGradient id="pl-sand" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eed9a8" />
+            <stop offset="1" stop-color="#bd9448" />
+          </linearGradient>
+          <pattern id="pl-meander" width="8" height="5" patternUnits="userSpaceOnUse">
+            <path d="M0 4.1 H1.7 V1.1 H5.3 V3.1 H3.2 V2.1 H4.2" fill="none" stroke="#f7e8c6" stroke-opacity=".9" stroke-width=".55" stroke-linecap="square" />
+          </pattern>
+          <clipPath id="pl-up"><path d="M12 14 H52 L32 50 Z" /></clipPath>
+          <clipPath id="pl-down"><path d="M12 86 H52 L32 50 Z" /></clipPath>
+          <clipPath id="pl-up-in"><path d="M14.4 15.4 H49.6 L32 48.4 Z" /></clipPath>
+          <clipPath id="pl-down-in"><path d="M14.4 84.6 H49.6 L32 51.6 Z" /></clipPath>
+        </defs>
+
+        <path d="M12 14 H52 L32 50 Z" fill="url(#pl-glass)" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" />
+        <path d="M12 86 H52 L32 50 Z" fill="url(#pl-glass)" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" />
+        <path d="M17.4 18.6 L31.4 46.6" stroke="#fff" stroke-opacity=".30" stroke-width="1" stroke-linecap="round" />
+        <path d="M17.4 81.4 L31.4 53.4" stroke="#fff" stroke-opacity=".14" stroke-width="1" stroke-linecap="round" />
+
+        <g clip-path="url(#pl-up-in)">
+          <rect id="pl-sand-up" x="10" y="14" width="44" height="36" fill="url(#pl-sand)" />
+        </g>
+        <g clip-path="url(#pl-down-in)">
+          <rect id="pl-sand-down" x="10" y="86" width="44" height="0" fill="url(#pl-sand)" />
+          <ellipse id="pl-mound" cx="32" cy="86" rx="0" ry="0" fill="#e2c98f" opacity=".92" />
+        </g>
+        <line id="pl-stream" x1="32" y1="50" x2="32" y2="50" stroke="#eed9a8" stroke-width=".65" stroke-linecap="round" opacity="0" />
+
+        <rect x="8" y="5.6" width="48" height="8" rx="1.7" fill="url(#pl-copper)" />
+        <rect x="8" y="86.4" width="48" height="8" rx="1.7" fill="url(#pl-copper)" />
+        <rect x="8.7" y="6.2" width="46.6" height="1.1" rx=".55" fill="#fff" opacity=".22" />
+        <rect x="8.7" y="87" width="46.6" height="1.1" rx=".55" fill="#fff" opacity=".14" />
+        <rect x="9.4" y="7.4" width="45.2" height="3.1" fill="url(#pl-meander)" />
+        <rect x="9.4" y="88.2" width="45.2" height="3.1" fill="url(#pl-meander)" />
+        <path d="M10 13.4 V86.6 M54 13.4 V86.6" stroke="url(#pl-copper)" stroke-width="1.05" stroke-linecap="round" />
+        <path d="M29.4 47.2 H34.6" stroke="url(#pl-copper)" stroke-width="1.3" stroke-linecap="round" />
       </svg>
     </div>
+    <button class="pl__sound" type="button" id="pl-sound" hidden aria-label="تشغيل صوت العد التنازلي">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+        <path d="M16 9a4.2 4.2 0 0 1 0 6" />
+        <path d="M18.6 6.6a7.6 7.6 0 0 1 0 10.8" />
+      </svg>
+      <span>الصوت</span>
+    </button>
+    <audio id="pl-audio-tick" src={a('preload/tick.wav')} preload="auto"></audio>
+    <audio id="pl-audio-final" src={a('preload/final.wav')} preload="auto"></audio>
+    {pre.gate && (
+      <div class="pl__gate">
+        <p class="pl__entry">الدهشة بداية الفلسفة، هيَّا بنا نكتشف منابع الحكمة معًا.</p>
+        <button class="pl__enter" type="button" id="pl-enter">{pre.gateLabel}</button>
+      </div>
+    )}
     <p class="pl__count" aria-hidden="true"><span id="pl-count">10</span></p>
   </div>
 </div>
@@ -81,7 +140,25 @@ const bgWide = a('preload/preload-bg-desktop.webp');
 
   const unlock = () => document.body.classList.remove('is-locked');
 
-  if (!root || seen) {
+  /* شاشة الدخول: أول زيارة بس. بعد كده بريلود قصير من غير زرار، مرة واحدة في التاب */
+  const gateFlag = root?.dataset.gate === '1';
+  let beatDone = false;
+  try {
+    beatDone = sessionStorage.getItem('plato-beat') === '1';
+  } catch {
+    beatDone = false;
+  }
+  const showGate = gateFlag && !seen;
+  const shortBeat = gateFlag && seen && !beatDone;
+  if (shortBeat) {
+    try {
+      sessionStorage.setItem('plato-beat', '1');
+    } catch {
+      /* التخزين مقفول */
+    }
+  }
+
+  if (!root || (seen && !shortBeat)) {
     root?.remove();
     unlock();
   } else {
@@ -101,41 +178,78 @@ const bgWide = a('preload/preload-bg-desktop.webp');
       window.setTimeout(() => root.remove(), 520);
     };
 
-    /* ---------- الصوت: نقرة مع كل ثانية ---------- */
-    let ctx: AudioContext | null = null;
-    const audio = () => {
-      if (ctx) return ctx;
-      try {
-        const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        ctx = new AC();
-      } catch {
-        ctx = null;
-      }
-      return ctx;
-    };
-    const arm = () => {
-      const c = audio();
-      if (c && c.state === 'suspended') c.resume().catch(() => {});
-    };
-    window.addEventListener('pointerdown', arm, { passive: true });
-    window.addEventListener('keydown', arm);
-    arm();
+    /* ---------- الصوت: تكات هادية + نغمة قفلة (ملفات جوه الريبو) ---------- */
+    const SOUND_KEY = 'plato-preload-sound';
+    const soundBtn = document.getElementById('pl-sound') as HTMLButtonElement | null;
+    const tickAudio = document.getElementById('pl-audio-tick') as HTMLAudioElement | null;
+    const finalAudio = document.getElementById('pl-audio-final') as HTMLAudioElement | null;
 
-    const tick = (n: number) => {
-      const c = audio();
-      if (!c || c.state !== 'running') return;
-      const t = c.currentTime;
-      const osc = c.createOscillator();
-      const gain = c.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(620 + n * 34, t);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.16, t + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-      osc.connect(gain).connect(c.destination);
-      osc.start(t);
-      osc.stop(t + 0.24);
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(SOUND_KEY);
+    } catch {
+      stored = null;
+    }
+    let soundOn = stored !== 'off';
+    let soundBlocked = false;
+
+    const remember = (value: string) => {
+      try {
+        localStorage.setItem(SOUND_KEY, value);
+      } catch {
+        /* التخزين مقفول */
+      }
     };
+
+    const showSound = () => {
+      if (soundBtn && soundOn) soundBtn.hidden = false;
+    };
+
+    const play = (el: HTMLAudioElement | null) => {
+      if (!soundOn || !el) return;
+      try {
+        el.currentTime = 0;
+        const pr = el.play();
+        if (pr && typeof pr.catch === 'function') pr.catch(() => { soundBlocked = true; showSound(); });
+      } catch {
+        soundBlocked = true;
+        showSound();
+      }
+    };
+
+    const tick = (_n: number) => play(tickAudio);
+    const chime = () => play(finalAudio);
+
+    soundBtn?.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      soundOn = true;
+      soundBlocked = false;
+      remember('on');
+      if (soundBtn) soundBtn.hidden = true;
+      play(tickAudio);
+    });
+
+    /* أول تفاعل واحد بس: بنشغّل الصوت من اللحظة دي وبعدها مفيش أي محاولة تانية */
+    let unlocked = false;
+    const onFirstGesture = () => {
+      if (unlocked) return;
+      unlocked = true;
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('touchstart', onFirstGesture);
+      window.removeEventListener('keydown', onFirstGesture);
+      window.removeEventListener('scroll', onFirstGesture);
+      window.removeEventListener('wheel', onFirstGesture);
+      if (soundOn && soundBlocked) {
+        soundBlocked = false;
+        if (soundBtn) soundBtn.hidden = true;
+        play(tickAudio);
+      }
+    };
+    window.addEventListener('pointerdown', onFirstGesture, { passive: true });
+    window.addEventListener('touchstart', onFirstGesture, { passive: true });
+    window.addEventListener('keydown', onFirstGesture);
+    window.addEventListener('scroll', onFirstGesture, { passive: true });
+    window.addEventListener('wheel', onFirstGesture, { passive: true });
 
     const setCount = (n: number) => {
       if (countEl) countEl.textContent = String(n);
@@ -143,16 +257,22 @@ const bgWide = a('preload/preload-bg-desktop.webp');
 
     /* ---------- الرمل: النص العلوي بيفضى والسفلي بيتملي ---------- */
     const sand = (p: number) => {
-      const upH = 25 * (1 - p);
-      const downH = 25 * p;
-      sandUp?.setAttribute('y', String(6));
+      const upH = 36 * (1 - p);
+      const downH = 36 * p * 0.94;
+      sandUp?.setAttribute('y', (50 - upH).toFixed(2));
       sandUp?.setAttribute('height', upH.toFixed(2));
-      sandDown?.setAttribute('y', (56 - downH).toFixed(2));
+      sandDown?.setAttribute('y', (86 - downH).toFixed(2));
       sandDown?.setAttribute('height', downH.toFixed(2));
+      const mound = document.getElementById('pl-mound');
+      if (mound) {
+        mound.setAttribute('cy', (86 - downH).toFixed(2));
+        mound.setAttribute('rx', (9 * p).toFixed(2));
+        mound.setAttribute('ry', (2.2 * p).toFixed(2));
+        mound.setAttribute('opacity', p > 0.04 ? '0.92' : '0');
+      }
       if (stream) {
-        const y2 = 31 + downH * 0.96;
-        stream.setAttribute('y2', y2.toFixed(2));
-        stream.setAttribute('opacity', p > 0.01 && p < 0.99 ? '0.9' : '0');
+        stream.setAttribute('y2', (86 - downH).toFixed(2));
+        stream.setAttribute('opacity', p > 0.02 && p < 0.98 ? '0.95' : '0');
       }
     };
 
@@ -164,30 +284,32 @@ const bgWide = a('preload/preload-bg-desktop.webp');
       root.classList.add('is-ready');
     };
 
-    const startSequence = () => {
+    const startSequence = (duration: number, showCount: boolean) => {
       sand(0);
-      root.style.setProperty('--blur', '14px');
-      root.style.setProperty('--op', '.42');
+      root.style.setProperty('--blur', '7px');
+      root.style.setProperty('--op', '.58');
       let last = -1;
       let raf = 0;
+      const steps = showCount ? 10 : 4;
       const start = performance.now();
       const frame = (now: number) => {
         if (leaving) return;
-        const p = Math.min(1, (now - start) / DURATION);
+        const p = Math.min(1, (now - start) / duration);
         /* الرؤية بتتوضح مع الوقت: آخر حبة رمل بتنزل مع وصول العداد لواحد */
         const e = 1 - Math.pow(1 - p, 1.7);
-        root.style.setProperty('--blur', `${(14 * (1 - e)).toFixed(2)}px`);
-        root.style.setProperty('--op', `${(0.42 + 0.58 * e).toFixed(3)}`);
+        root.style.setProperty('--blur', `${(7 * (1 - e)).toFixed(2)}px`);
+        root.style.setProperty('--op', `${(0.58 + 0.42 * e).toFixed(3)}`);
         sand(p);
-        const value = Math.max(1, Math.ceil(10 * (1 - p)));
+        const value = Math.max(1, Math.ceil(steps * (1 - p)));
         if (value !== last) {
           last = value;
-          setCount(value);
+          if (showCount) setCount(value);
           tick(value);
         }
         if (p < 1) raf = window.requestAnimationFrame(frame);
         else {
           root.classList.add('is-ready');
+          chime();
           window.setTimeout(leave, 1200);
         }
       };
@@ -195,17 +317,65 @@ const bgWide = a('preload/preload-bg-desktop.webp');
       window.addEventListener('pagehide', () => window.cancelAnimationFrame(raf), { once: true });
     };
 
+    const enterBtn = document.getElementById('pl-enter') as HTMLButtonElement | null;
+    let gateOpened = false;
+
+    const wireGate = (after: () => void) => {
+      if (!enterBtn) {
+        after();
+        return;
+      }
+      enterBtn.addEventListener('click', () => {
+        if (gateOpened) return;
+        gateOpened = true;
+        /* الضغطة نفسها تفاعل، فالصوت بيشتغل مضمون */
+        soundOn = true;
+        soundBlocked = false;
+        remember('on');
+        if (soundBtn) soundBtn.hidden = true;
+        play(tickAudio);
+        enterBtn.hidden = true;
+        root.classList.remove('is-gate');
+        after();
+      });
+    };
+
+    const revealGate = () => {
+      root.classList.add('is-ready', 'is-gate');
+      setCount(10);
+      sand(0);
+    };
+
+    /* مفيش تسلسل بيبدأ قبل ما الصور والخطوط تتحلل، عشان مفيش حاجة تظهر نصها في النص */
+    const imgs = Array.from(root.querySelectorAll('img'));
+    const ready = Promise.all([
+      ...imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())),
+      document.fonts ? document.fonts.ready : Promise.resolve(),
+    ]);
+
     if (reduce) {
-      still();
-      window.setTimeout(leave, 1400);
-    } else {
-      /* مفيش تسلسل بيبدأ قبل ما الصور والخطوط تتحلل، عشان مفيش حاجة تظهر نصها في النص */
-      const imgs = Array.from(root.querySelectorAll('img'));
-      const ready = Promise.all([
-        ...imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())),
-        document.fonts ? document.fonts.ready : Promise.resolve(),
+      if (showGate) {
+        revealGate();
+        wireGate(() => {
+          still();
+          window.setTimeout(leave, 900);
+        });
+      } else {
+        still();
+        window.setTimeout(leave, 1400);
+      }
+    } else if (showGate) {
+      /* الخط اليوناني لازم يكون محمّل قبل ما الشاشة تتكشف */
+      const fontsReady = Promise.race([
+        ready,
+        new Promise((r) => window.setTimeout(r, 2600)),
       ]);
-      ready.then(() => startSequence());
+      fontsReady.then(() => {
+        revealGate();
+        wireGate(() => startSequence(DURATION, true));
+      });
+    } else {
+      ready.then(() => startSequence(shortBeat ? 2400 : DURATION, !shortBeat));
     }
 
     /* ---------- قياس الإطارات ---------- */

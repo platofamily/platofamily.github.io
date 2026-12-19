@@ -75,5 +75,9 @@
     "closesAt": ""
   },
   "albums": [],
-  "events": []
+  "events": [],
+  "preload": {
+    "gate": true,
+    "gateLabel": "ادخل"
+  }
 }
