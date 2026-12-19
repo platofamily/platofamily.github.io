@@ -2940,7 +2940,9 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 /* القصّ على التيشرت: الكادر ينزل لتحت ويتمركز على اللي واقف باللوجو */
 .exams__ph--single img { object-position: 50% 100%; }
 @media (min-width: 900px) {
-  .exams__single { grid-template-columns: 1fr 1.15fr; }
+  /* الكابشن ياخد عموده كامل والصورة تكبر، والمسافة بينهم هي الجاب بس */
+  .exams__single { grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); }
+  .exams__single .exams__count { max-width: none; }
 }
 
 .contact__icon { display: inline-flex; align-items: center; color: var(--gold); margin-block-end: 2px; }
