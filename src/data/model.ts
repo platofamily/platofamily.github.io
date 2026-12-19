@@ -50,8 +50,7 @@ const aboutSections: SectionDef[] = [
 ];
 
 const workSections: SectionDef[] = [
-  { id: 'exams', type: 'examMosaic', anchor: 'exams', heading: 'تنظيم الامتحانات', photos: exams.album.slice(0, 1), total: exams.album.length },
-  { id: 'slogan', type: 'slogan', sloganId: 'work' },
+  // مقدمة «بنعمل ايه» أول حاجة في الصفحة، زي ما هي في نص الأسرة
   {
     id: 'intro',
     type: 'textBlock',
@@ -62,6 +61,8 @@ const workSections: SectionDef[] = [
     proseClass: 'prose prose--lead',
     paragraphs: work.intro.body.map((p) => (typeof p === 'string' ? { text: p } : p)),
   },
+  { id: 'slogan', type: 'slogan', sloganId: 'work' },
+  { id: 'exams', type: 'examMosaic', anchor: 'exams', heading: 'تنظيم الامتحانات', photos: exams.album.slice(0, 1), total: exams.album.length },
   { id: 'stages', type: 'stageList', stages: work.sections.map((s) => ({ id: s.id, title: s.title, paragraphs: s.paragraphs, blocks: s.blocks })) },
   { id: 'activities', type: 'latestList', anchor: 'activities', heading: 'آخر الأنشطة', items: activities },
 ];

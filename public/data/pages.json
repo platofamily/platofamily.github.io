@@ -190,21 +190,6 @@
   ],
   "work": [
     {
-      "id": "exams",
-      "type": "examMosaic",
-      "anchor": "exams",
-      "heading": "تنظيم الامتحانات",
-      "photos": [
-        "exams/1.webp"
-      ],
-      "total": 46
-    },
-    {
-      "id": "slogan",
-      "type": "slogan",
-      "sloganId": "work"
-    },
-    {
       "id": "intro",
       "type": "textBlock",
       "anchor": "intro",
@@ -230,6 +215,21 @@
           "text": "يعني لو فيه معلومة تخص القسم، أو إعلان مهم، أو تحديث يخص الدراسة، هتلاقينا موجودين علشان نوصلها ليكم من مصدرها الرسمي وبكل وضوح."
         }
       ]
+    },
+    {
+      "id": "exams",
+      "type": "examMosaic",
+      "anchor": "exams",
+      "heading": "تنظيم الامتحانات",
+      "photos": [
+        "exams/1.webp"
+      ],
+      "total": 46
+    },
+    {
+      "id": "slogan",
+      "type": "slogan",
+      "sloganId": "work"
     },
     {
       "id": "stages",
