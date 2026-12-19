@@ -209,7 +209,8 @@ const pre = loadPreload();
         if (value !== last) {
           last = value;
           setCount(value);
-          play(ticks[Math.floor(Math.random() * ticks.length)] ?? tickAudio);
+          /* آخر خطوة (الصفر) صوتها النقرة الأعمق بس، من غير تكرار */
+          if (p < 1) play(ticks[Math.floor(Math.random() * ticks.length)] ?? tickAudio);
         }
         if (p < 1) raf = window.requestAnimationFrame(frame);
         else {
