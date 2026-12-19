@@ -3,50 +3,82 @@
     {
       "id": "events",
       "title": "الإيفنتات",
+      "date": "",
+      "description": "",
       "cover": "events/events-cover.webp",
       "count": "٢١ صورة",
       "photos": [],
-      "videos": []
+      "videos": [],
+      "href": ""
     },
     {
       "id": "exams",
       "title": "تنظيم الامتحانات",
+      "date": "",
+      "description": "",
       "cover": "exams/exams-other-cover.webp",
       "count": "٤٦ صورة",
       "photos": [],
-      "videos": []
+      "videos": [],
+      "href": ""
     },
     {
       "id": "outings",
       "title": "الخروجات",
+      "date": "",
+      "description": "",
       "cover": "outings/outing-cover.webp",
       "count": "٣ صور",
       "photos": [],
-      "videos": []
+      "videos": [],
+      "href": ""
     },
     {
       "id": "fayoum",
       "title": "رحلة الفيوم",
+      "date": "",
+      "description": "",
       "cover": "fayoum/fayoum-trip-cover.webp",
       "count": "٢ صورة",
       "photos": [],
-      "videos": []
+      "videos": [],
+      "href": ""
     },
     {
       "id": "philosophers",
       "title": "إفطار الفلاسفة السنوي",
+      "date": "",
+      "description": "",
       "cover": "videos/iftar-4-2.jpg",
       "count": "١٤ صورة و٥ فيديوهات",
       "photos": [],
-      "videos": []
+      "videos": [],
+      "href": ""
     },
     {
       "id": "laqatat",
       "title": "لقطات PLATO",
+      "date": "",
+      "description": "",
       "cover": "videos/laqatat-1.jpg",
       "count": "فيديو واحد",
       "photos": [],
-      "videos": []
+      "videos": [],
+      "href": ""
+    },
+    {
+      "id": "alb-mxuu7on7dgy",
+      "title": "اختبار اللوحة",
+      "date": "",
+      "description": "ألبوم تجريبي للاختبار",
+      "cover": "albums/alb-mxuu7on7dgy/mxuu7p3f-1.jpg",
+      "count": "",
+      "photos": [
+        "albums/alb-mxuu7on7dgy/mxuu7p3f-1.jpg",
+        "albums/alb-mxuu7on7dgy/mxuu7p4t-2.jpg"
+      ],
+      "videos": [],
+      "href": ""
     }
   ]
 }
