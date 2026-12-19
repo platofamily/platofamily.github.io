@@ -1,0 +1,11 @@
+---
+type Props = { anchor?: string; text: string; mark?: boolean };
+const { anchor, text, mark = false } = Astro.props;
+---
+
+<section class="pull" id={anchor}>
+  <div class="wrap">
+    {mark && <span class="pull__mark" aria-hidden="true">”</span>}
+    <p class="pull__text">{text}</p>
+  </div>
+</section>

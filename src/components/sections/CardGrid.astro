@@ -1,0 +1,51 @@
+---
+import Icon from '../Icon.astro';
+import Photo from '../Photo.astro';
+
+type Props = {
+  cards: { title: string; href: string; tone?: string; image?: string }[];
+  back?: { label: string; href: string };
+  heading?: string;
+  flush?: boolean;
+  id?: string;
+};
+const { cards, back, heading, flush, id } = Astro.props;
+---
+
+<section class={`sec${flush ? ' sec--flush' : ''}`} id={id}>
+  <div class="wrap">
+    {
+      heading && (
+        <div class="sec__head">
+          <span class="ring" aria-hidden="true" />
+          <h2>{heading}</h2>
+          <span class="rule" aria-hidden="true" />
+        </div>
+      )
+    }
+    {
+      cards.length > 0 && (
+        <div class="follow">
+          {cards.map((c) => (
+            <a class="fcard" href={c.href} target="_blank" rel="noopener">
+              {c.image ? (
+                <Photo src={c.image} class="fcard__cover" alt={c.title} />
+              ) : (
+                <div class={`fcard__cover placeholder placeholder--${c.tone}`}>
+                  <span class="ring" aria-hidden="true" />
+                </div>
+              )}
+              <div class="fcard__body">
+                <span class="fcard__title">{c.title}</span>
+                <span class="fcard__go">
+                  دخول <Icon name="arrow" size={14} />
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )
+    }
+    {back && <a class="subnav__back" href={back.href}>{back.label}</a>}
+  </div>
+</section>

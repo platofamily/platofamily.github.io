@@ -1,0 +1,134 @@
+/* تطبيق واحد للموقع: بيجمع كل التعديلات في ملف واحد وينشرها على GitHub. */
+import { writePreview, clearPreview, fetchSiteData, type SiteData, emptyData } from './site-data';
+
+const TOKEN_KEY = 'plato-admin-token';
+const SETTINGS_KEY = 'plato-apps';
+const FILE_PATH = 'public/data/site.json';
+
+const lsGet = (k: string) => {
+  try {
+    return localStorage.getItem(k) || '';
+  } catch {
+    return '';
+  }
+};
+
+export async function loadSite(): Promise<SiteData> {
+  return await fetchSiteData();
+}
+
+export function previewSite(model: SiteData, path = '') {
+  writePreview(model);
+  const raw = document.documentElement.dataset.base || '/';
+  const base = raw.endsWith('/') ? raw : `${raw}/`;
+  window.open(`${base}${path.replace(/^\//, '')}`, '_blank', 'noopener');
+}
+
+export function endPreview() {
+  clearPreview();
+}
+
+export type PublishResult = { ok: boolean; message: string };
+
+export async function publishSite(model: SiteData): Promise<PublishResult> {
+  const token = lsGet(TOKEN_KEY).trim();
+  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «المحتوى».' };
+
+  let apps: Record<string, string> = {};
+  try {
+    apps = JSON.parse(lsGet(SETTINGS_KEY) || '{}');
+  } catch {
+    apps = {};
+  }
+  const owner = apps.owner || 'platofamily';
+  const repo = apps.repo || 'website';
+  const branch = apps.branch || 'main';
+  const api = `https://api.github.com/repos/${owner}/${repo}/contents/${FILE_PATH}`;
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+
+  const payload = { ...emptyData, ...model };
+  const body = JSON.stringify(payload, null, 2);
+  const bytes = new TextEncoder().encode(body);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+  const content = btoa(bin);
+
+  try {
+    const head = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
+    let sha = '';
+    if (head.status === 200) {
+      const meta = await head.json();
+      sha = typeof meta?.sha === 'string' ? meta.sha : '';
+    } else if (head.status === 401) {
+      return { ok: false, message: 'التوكن غلط أو منتهي.' };
+    } else if (head.status === 403) {
+      return { ok: false, message: 'التوكن ملوش صلاحية Contents: Read and write على الريبو.' };
+    }
+
+    const putBody: Record<string, unknown> = {
+      message: 'تحديث الموقع من لوحة الإدارة',
+      content,
+      branch,
+    };
+    if (sha) putBody.sha = sha;
+    const put = await fetch(api, { method: 'PUT', headers, body: JSON.stringify(putBody) });
+    if (put.ok) {
+      const done = await put.json().catch(() => null);
+      const commit = typeof done?.commit?.sha === 'string' ? done.commit.sha.slice(0, 7) : '';
+      return { ok: true, message: commit ? `اتنشر على الموقع. الكوميت ${commit}.` : 'اتنشر على الموقع.' };
+    }
+    return { ok: false, message: `فشل النشر (كود ${put.status}). جرّب تاني.` };
+  } catch {
+    return { ok: false, message: 'مش قادر أوصل GitHub من المتصفح ده.' };
+  }
+}
+
+const PAGES_PATH = 'public/data/pages.json';
+
+export async function publishPages(model: Record<string, unknown>): Promise<PublishResult> {
+  const token = lsGet(TOKEN_KEY).trim();
+  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «المحتوى».' };
+  let apps: Record<string, string> = {};
+  try {
+    apps = JSON.parse(lsGet(SETTINGS_KEY) || '{}');
+  } catch {
+    apps = {};
+  }
+  const owner = apps.owner || 'platofamily';
+  const repo = apps.repo || 'website';
+  const branch = apps.branch || 'main';
+  const api = `https://api.github.com/repos/${owner}/${repo}/contents/${PAGES_PATH}`;
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  const body = JSON.stringify(model, null, 2);
+  const bytes = new TextEncoder().encode(body);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+  const content = btoa(bin);
+  try {
+    const head = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
+    let sha = '';
+    if (head.status === 200) {
+      const meta = await head.json();
+      sha = typeof meta?.sha === 'string' ? meta.sha : '';
+    }
+    const putBody: Record<string, unknown> = { message: 'تحديث أقسام الموقع من لوحة الإدارة', content, branch };
+    if (sha) putBody.sha = sha;
+    const put = await fetch(api, { method: 'PUT', headers, body: JSON.stringify(putBody) });
+    if (put.ok) {
+      const done = await put.json().catch(() => null);
+      const commit = typeof done?.commit?.sha === 'string' ? done.commit.sha.slice(0, 7) : '';
+      return { ok: true, message: commit ? `اتنشر. الكوميت ${commit}. الموقع بيتبني خلال دقيقة.` : 'اتنشر.' };
+    }
+    return { ok: false, message: `فشل النشر (كود ${put.status}).` };
+  } catch {
+    return { ok: false, message: 'مش قادر أوصل GitHub من المتصفح ده.' };
+  }
+}

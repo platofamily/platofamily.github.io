@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /website/admin/
+
+Sitemap: https://platofamily.github.io/website/sitemap.xml

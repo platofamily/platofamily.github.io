@@ -1,0 +1,558 @@
+/* PLATO — تفاعل الصفحة. خفيف ومقصود. */
+
+const root = document.documentElement;
+const body = document.body;
+const THEME_KEY = 'plato-theme';
+const THEME_LABELS: Record<string, string> = { day: 'أنوار أثينا', night: 'ليالي روما' };
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------------------- الثيم ---------------------------- */
+function syncThemeButtons(mode: string) {
+  document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', mode === 'night' ? 'true' : 'false');
+  });
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', mode === 'night' ? '#0e0c0a' : '#f3eee4');
+}
+
+function showThemeName(mode: string) {
+  const toast = document.getElementById('theme-toast');
+  if (!toast) return;
+  const label = toast.querySelector('span');
+  if (!label) return;
+  label.textContent = THEME_LABELS[mode] ?? '';
+  toast.classList.add('is-on');
+  window.setTimeout(() => toast.classList.remove('is-on'), 1300);
+}
+
+function setTheme(mode: string, announce = false) {
+  root.setAttribute('data-theme', mode);
+  try {
+    localStorage.setItem(THEME_KEY, mode);
+  } catch {
+    /* التخزين مقفول */
+  }
+  syncThemeButtons(mode);
+  if (announce) showThemeName(mode);
+}
+
+syncThemeButtons(root.getAttribute('data-theme') || 'day');
+
+document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'night' ? 'day' : 'night';
+    setTheme(next, true);
+  });
+});
+
+/* --------------------------- الشريط السفلي --------------------------- */
+const header = document.getElementById('site-header');
+const dock = document.getElementById('dock');
+let lastState = '';
+
+function onScroll() {
+  const y = window.scrollY;
+  const stuck = y > 12;
+  const compact = y > 90;
+  const state = `${stuck}-${compact}`;
+  if (state === lastState) return;
+  lastState = state;
+  header?.classList.toggle('is-stuck', stuck);
+  dock?.classList.toggle('dock--compact', compact);
+}
+
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+
+/* الكارت بيخف وقت السكرول ويرجع لما الوقوف */
+let scrollIdle = 0;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!dock) return;
+    dock.classList.add('dock--scrolling');
+    window.clearTimeout(scrollIdle);
+    scrollIdle = window.setTimeout(() => dock.classList.remove('dock--scrolling'), 420);
+  },
+  { passive: true }
+);
+
+/* --------------------------- القائمة الجانبية --------------------------- */
+const sidebar = document.getElementById('sidebar');
+const scrim = document.querySelector('.sidebar-scrim');
+let lastFocused: HTMLElement | null = null;
+
+function openSidebar() {
+  if (!sidebar) return;
+  lastFocused = document.activeElement as HTMLElement;
+  sidebar.classList.add('is-open');
+  sidebar.setAttribute('aria-hidden', 'false');
+  scrim?.classList.add('is-open');
+  body.classList.add('is-locked');
+  const first = sidebar.querySelector<HTMLElement>('a, button');
+  window.setTimeout(() => first?.focus({ preventScroll: true }), 220);
+}
+
+function closeSidebar() {
+  if (!sidebar || !sidebar.classList.contains('is-open')) return;
+  sidebar.classList.remove('is-open');
+  sidebar.setAttribute('aria-hidden', 'true');
+  scrim?.classList.remove('is-open');
+  body.classList.remove('is-locked');
+  lastFocused?.focus({ preventScroll: true });
+}
+
+document.querySelectorAll('[data-sidebar-open]').forEach((btn) => {
+  btn.addEventListener('click', openSidebar);
+});
+document.querySelectorAll('[data-sidebar-close]').forEach((el) => {
+  el.addEventListener('click', closeSidebar);
+});
+
+/* ---------------------------- البحث ---------------------------- */
+const searchEl = document.getElementById('search');
+const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+const resultsEl = document.getElementById('search-results');
+const emptyEl = document.getElementById('search-empty');
+let index: { t: string; s: string; h: string; b?: string }[] = [];
+let indexLoaded = false;
+let indexPromise: Promise<void> | null = null;
+
+const BASE = root.dataset.base || '/';
+
+function normalize(text: string) {
+  return text
+    .replace(/[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED]/g, '')
+    .replace(/\u0640/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function loadIndex() {
+  if (indexPromise) return indexPromise;
+  indexPromise = fetch(`${BASE}search-index.json`)
+    .then((r) => (r.ok ? r.json() : []))
+    .then((data: unknown) => {
+      index = Array.isArray(data) ? (data as { t: string; s: string; h: string; b?: string }[]) : [];
+    })
+    .catch(() => {
+      index = [];
+    })
+    .then(() => {
+      indexLoaded = true;
+    });
+  return indexPromise;
+}
+
+function render(query: string) {
+  if (!resultsEl || !emptyEl) return;
+  const q = normalize(query);
+  resultsEl.innerHTML = '';
+  if (!q) {
+    emptyEl.hidden = true;
+    return;
+  }
+  if (!indexLoaded) {
+    void loadIndex().then(() => render(query));
+    return;
+  }
+  const hits = index
+    .map((item) => {
+      const inTitle = normalize(item.t).includes(q);
+      const inSection = normalize(item.s).includes(q);
+      const inBody = item.b ? normalize(item.b).includes(q) : false;
+      return { item, score: inTitle ? 3 : inSection ? 2 : inBody ? 1 : 0 };
+    })
+    .filter((hit) => hit.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map((hit) => hit.item)
+    .filter((item, i, list) => list.findIndex((o) => o.h.split('#')[0] === item.h.split('#')[0]) === i)
+    .slice(0, 8);
+  emptyEl.hidden = hits.length > 0;
+  hits.forEach((hit) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = BASE + hit.h.replace(/^\//, '');
+    const strong = document.createElement('b');
+    strong.textContent = hit.t;
+    a.appendChild(strong);
+    if (hit.s) {
+      const small = document.createElement('small');
+      small.textContent = hit.s;
+      a.appendChild(small);
+    }
+    li.appendChild(a);
+    resultsEl.appendChild(li);
+  });
+}
+
+function openSearch() {
+  if (!searchEl) return;
+  loadIndex();
+  lastFocused = document.activeElement as HTMLElement;
+  searchEl.classList.add('is-open');
+  searchEl.setAttribute('aria-hidden', 'false');
+  body.classList.add('is-locked');
+  window.setTimeout(() => searchInput?.focus(), 120);
+}
+
+function closeSearch() {
+  if (!searchEl || !searchEl.classList.contains('is-open')) return;
+  searchEl.classList.remove('is-open');
+  searchEl.setAttribute('aria-hidden', 'true');
+  body.classList.remove('is-locked');
+  if (searchInput) searchInput.value = '';
+  render('');
+  lastFocused?.focus({ preventScroll: true });
+}
+
+document.querySelectorAll('[data-search-open]').forEach((btn) => {
+  btn.addEventListener('click', openSearch);
+});
+document.querySelectorAll('[data-search-close]').forEach((el) => {
+  el.addEventListener('click', closeSearch);
+});
+searchInput?.addEventListener('input', () => render(searchInput.value));
+
+/* -------------------------- حوار الإدارة -------------------------- */
+const adminDialog = document.getElementById('admin-dialog') as HTMLDialogElement | null;
+
+document.querySelectorAll('[data-admin-open]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    closeSidebar();
+    adminDialog?.showModal();
+  });
+});
+document.querySelector('[data-admin-close]')?.addEventListener('click', () => adminDialog?.close());
+
+/* --------------------------- شاشة الوداع --------------------------- */
+const farewell = document.getElementById('farewell');
+
+const logoutDialog = document.getElementById('logout-dialog') as HTMLDialogElement | null;
+
+document.querySelectorAll('[data-farewell]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    closeSidebar();
+    logoutDialog?.showModal();
+  });
+});
+document.getElementById('logout-no')?.addEventListener('click', () => logoutDialog?.close());
+document.getElementById('logout-yes')?.addEventListener('click', () => {
+  logoutDialog?.close();
+  try {
+    ['plato-admin-tries', 'plato-admin-lock', 'plato-admin-session'].forEach((k) => localStorage.removeItem(k));
+  } catch {
+    /* التخزين مقفول */
+  }
+  farewell?.classList.add('is-open');
+  farewell?.setAttribute('aria-hidden', 'false');
+  body.classList.add('is-locked');
+});
+
+/* ------------------- سؤال الافتتاح والطريق ------------------- */
+const PATH_KEY = 'plato-path';
+const pathValue = (() => {
+  try {
+    return sessionStorage.getItem(PATH_KEY) || '';
+  } catch {
+    return '';
+  }
+})();
+
+const applyPath = (value: string) => {
+  document.body.dataset.path = value;
+  document.querySelectorAll<HTMLElement>('[data-path]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.path === value));
+  });
+  const reset = document.querySelector<HTMLElement>('[data-path-reset]');
+  if (reset) reset.hidden = !value;
+};
+
+if (pathValue) applyPath(pathValue);
+
+document.querySelectorAll<HTMLElement>('[data-path]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const value = btn.dataset.path || '';
+    try {
+      sessionStorage.setItem(PATH_KEY, value);
+    } catch {
+      /* التخزين مقفول */
+    }
+    applyPath(value);
+    const ask = document.getElementById('ask');
+    if (ask) ask.classList.add('is-answered');
+    if (value === 'branch') {
+      window.location.href = `${BASE}philosophy/#matcher`;
+      return;
+    }
+    if (value === 'family') {
+      document.querySelector('.doors')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (value === 'ask') {
+      const panel = document.getElementById('ask-panel');
+      if (panel) {
+        panel.hidden = false;
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  });
+});
+document.querySelector('[data-path-reset]')?.addEventListener('click', () => {
+  try {
+    sessionStorage.removeItem(PATH_KEY);
+  } catch {
+    /* التخزين مقفول */
+  }
+  applyPath('');
+  document.getElementById('ask')?.classList.remove('is-answered');
+});
+
+/* ------------------- «أنت من شُعبة إيه؟» ------------------- */
+const matcher = document.querySelector<HTMLElement>('[data-matcher]');
+if (matcher) {
+  const steps = [...matcher.querySelectorAll<HTMLElement>('.matcher__step')];
+  const result = matcher.querySelector<HTMLElement>('[data-result]');
+  const title = matcher.querySelector<HTMLElement>('[data-result-title]');
+  const link = matcher.querySelector<HTMLElement>('[data-result-link]');
+  const names: Record<string, string> = {
+    general: 'الشُّعبة العامة',
+    science: 'شُعبة تاريخ العلوم وفلسفتها',
+    politics: 'شُعبة فلسفة السياسة',
+  };
+  const scores: Record<string, number> = {};
+  let index = 0;
+  const show = (i: number) => {
+    steps.forEach((el, n) => (el.hidden = n !== i));
+    if (result) result.hidden = true;
+  };
+  matcher.querySelectorAll<HTMLElement>('.matcher__opt').forEach((opt) => {
+    opt.addEventListener('click', () => {
+      const key = opt.dataset.key || '';
+      scores[key] = (scores[key] || 0) + 1;
+      index += 1;
+      if (index < steps.length) {
+        show(index);
+        return;
+      }
+      const best = Object.entries(scores).sort((a, b) => b[1] - a[1])[0]?.[0] || 'general';
+      steps.forEach((el) => (el.hidden = true));
+      if (title) title.textContent = names[best] || '';
+      if (link) link.setAttribute('href', `#${best}`);
+      if (result) {
+        result.hidden = false;
+        result.setAttribute('data-best', best);
+      }
+      document.querySelectorAll<HTMLElement>('.shubab__card').forEach((card) => {
+        card.classList.toggle('is-best', card.id === best);
+      });
+    });
+  });
+  matcher.querySelector('[data-restart]')?.addEventListener('click', () => {
+    Object.keys(scores).forEach((k) => delete scores[k]);
+    index = 0;
+    show(0);
+    document.querySelectorAll('.shubab__card').forEach((c) => c.classList.remove('is-best'));
+  });
+}
+
+/* ------------------- الرفّ: سحب + سناب ------------------- */
+document.querySelectorAll<HTMLElement>('.shelf__row').forEach((row) => {
+  let down = false;
+  let startX = 0;
+  let startScroll = 0;
+  let moved = 0;
+  row.addEventListener('pointerdown', (e) => {
+    down = true;
+    moved = 0;
+    startX = e.clientX;
+    startScroll = row.scrollLeft;
+    row.classList.add('is-dragging');
+  });
+  row.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    moved = Math.max(moved, Math.abs(dx));
+    row.scrollLeft = startScroll - dx;
+  });
+  const end = () => {
+    if (!down) return;
+    down = false;
+    row.classList.remove('is-dragging');
+  };
+  row.addEventListener('pointerup', end);
+  row.addEventListener('pointercancel', end);
+  row.addEventListener('pointerleave', end);
+  row.addEventListener('click', (e) => {
+    if (moved > 6) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+});
+
+/* ------------------- اللهب بيبقى عمود حجر (مع السكرول) ------------------- */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce) {
+  let frame = 0;
+  const slogans = [...document.querySelectorAll<HTMLElement>('.slogan__text')];
+  const paintMorph = () => {
+    frame = 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    document.body.style.setProperty('--morph', p.toFixed(3));
+    const mid = window.innerHeight / 2;
+    slogans.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const d = (r.top + r.height / 2 - mid) / window.innerHeight;
+      const k = Math.max(-1, Math.min(1, d));
+      el.style.transform = `translateY(${(k * -6).toFixed(1)}px)`;
+      el.style.opacity = String(1 - Math.min(0.28, Math.abs(k) * 0.3));
+    });
+  };
+  window.addEventListener('scroll', () => {
+    if (!frame) frame = window.requestAnimationFrame(paintMorph);
+  }, { passive: true });
+  paintMorph();
+}
+
+/* ------------------- «اقرأ المزيد» للنصوص الطويلة ------------------- */
+document.querySelectorAll<HTMLElement>('#main .prose').forEach((prose) => {
+  const paras = prose.querySelectorAll(':scope > p');
+  if (paras.length < 3) return;
+  if (prose.getBoundingClientRect().height < 460) return;
+  prose.classList.add('is-clamped');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'read-more';
+  btn.textContent = 'اقرأ المزيد';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', () => {
+    const open = prose.classList.toggle('is-open');
+    prose.classList.toggle('is-clamped', !open);
+    btn.textContent = open ? 'اقرأ أقل' : 'اقرأ المزيد';
+    btn.setAttribute('aria-expanded', String(open));
+    if (!open) prose.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+  prose.after(btn);
+});
+
+/* ------------------------------ المشاركة ------------------------------ */
+document.querySelectorAll<HTMLElement>('[data-share]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const url = window.location.href;
+    const title = btn.dataset.shareTitle || document.title;
+    const note = btn.parentElement?.querySelector('.share__note');
+    const say = (text: string) => {
+      if (!note) return;
+      note.textContent = text;
+      window.setTimeout(() => {
+        note.textContent = '';
+      }, 2400);
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch {
+        /* المستخدم قفل نافذة المشاركة */
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      say('اتنقل لينك الصفحة');
+    } catch {
+      say('انسخ اللينك من شريط العنوان');
+    }
+  });
+});
+
+/* ------------------------------ الرفّ ------------------------------ */
+const bookPanel = document.getElementById('book-panel');
+const books = document.querySelectorAll<HTMLElement>('.book');
+
+function selectBook(book: HTMLElement) {
+  books.forEach((b) => b.setAttribute('aria-pressed', b === book ? 'true' : 'false'));
+  if (!bookPanel) return;
+  const year = bookPanel.querySelector('#book-year');
+  const head = bookPanel.querySelector('#book-head');
+  const vice = bookPanel.querySelector('#book-vice');
+  if (year) year.textContent = book.dataset.year || '';
+  if (head) head.textContent = book.dataset.head || '';
+  if (vice) vice.textContent = book.dataset.vice || '';
+}
+
+books.forEach((book) => {
+  book.addEventListener('click', () => selectBook(book));
+});
+
+/* ----------------------------- الأرقام ----------------------------- */
+const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+
+function runCounter(el: HTMLElement) {
+  const target = Number(el.dataset.count || '0');
+  if (reduceMotion || !Number.isFinite(target)) {
+    el.textContent = String(target);
+    return;
+  }
+  const duration = 900;
+  const start = performance.now();
+  const tick = (now: number) => {
+    const p = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = String(Math.round(target * eased));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+if ('IntersectionObserver' in window && counters.length) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          runCounter(entry.target as HTMLElement);
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.4 },
+  );
+  counters.forEach((el) => io.observe(el));
+}
+
+/* ------------------------------ مفاتيح ------------------------------ */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  closeSearch();
+  closeSidebar();
+});
+
+
+/* --------------------------- حركة عند النزول --------------------------- */
+const revealTargets = document.querySelectorAll<HTMLElement>(
+  '.sec, .stage, .shubab__card, .tl__item, .mosaic__card, .pull, .shelf-hero',
+);
+if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length) {
+  const ro = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          ro.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+  );
+  revealTargets.forEach((el) => {
+    el.classList.add('reveal');
+    ro.observe(el);
+  });
+}

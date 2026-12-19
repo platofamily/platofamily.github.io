@@ -1,0 +1,35 @@
+---
+import type { Generation } from '../../data/content';
+
+type Props = { anchor?: string; heading: string; label: string; year: string; head: string; vice: string; items: Generation[] };
+const { anchor, heading, label, year, head, vice, items } = Astro.props;
+const rows = [...items].reverse();
+---
+
+<section class="gen-strip" id={anchor}>
+  <div class="wrap">
+    <div class="sec__head">
+      <h2>{heading}</h2>
+      <span class="rule" aria-hidden="true" />
+    </div>
+
+    <div class="shelf-hero__head">
+      <span class="shelf-hero__label">{label}</span>
+      <span class="shelf-hero__year">{year}</span>
+      <span class="shelf-hero__names">{head} — {vice}</span>
+    </div>
+
+    <div class="hthread">
+      <ol class="hthread__list">
+        {
+          rows.map((g) => (
+            <li class={`hthread__item${g.current ? ' is-current' : ''}`}>
+              <span class="hthread__node">{g.yearTo ? <bdi dir="ltr">{g.yearFrom} و {g.yearTo}</bdi> : <bdi>{g.yearFrom}</bdi>}</span>
+              <span class="hthread__name">{g.head}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

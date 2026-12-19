@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Section from '../../components/Section.astro';
+import { MODEL } from '../../data/model';
+import type { Section as SectionDef } from '../../data/sections';
+
+const sections: SectionDef[] = MODEL.media;
+---
+
+
+<Base title="PLATO — ميديا PLATO" description="الإيفنتات، تنظيم الامتحانات، الخروجات، رحلة الفيوم، إفطار الفلاسفة السنوي، لقطات PLATO.">
+  <PageHead title="ميديا PLATO" />
+  {sections.map((section) => <Section section={section} />)}
+</Base>

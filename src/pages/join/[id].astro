@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Section from '../../components/Section.astro';
+import { followCards } from '../../data/content';
+import { BASE } from '../../data/site';
+import { joinPages } from '../../data/subpages';
+import type { Section as SectionDef } from '../../data/sections';
+
+export function getStaticPaths() {
+  return joinPages.map((p) => ({ params: { id: p.id }, props: { page: p } }));
+}
+
+const { page } = Astro.props;
+const back = { label: 'خليك معانا', href: `${BASE}join` };
+
+const groupCovers = ['covers/cover-level-1.webp', 'covers/cover-level-2.webp', 'covers/cover-level-3.webp', 'covers/cover-level-4.webp'];
+
+const sections: SectionDef[] =
+  page.id === 'groups'
+      ? [{ id: 'cards', type: 'cardGrid', flush: true, cards: followCards.slice(1).map((c, i) => ({ ...c, image: groupCovers[i] ?? groupCovers[0] })), back }]
+      : [
+          {
+            id: 'contact',
+            type: 'contactList',
+            flush: true,
+            items: [
+              { label: 'واتساب', value: '+20 127 457 4555', href: 'https://wa.me/201274574555', ltr: true, copy: '+201274574555', icon: 'whatsapp' },
+              { label: 'فيسبوك', value: 'شهد وليد', href: 'https://facebook.com/shahd.walid.911062', icon: 'facebook' },
+            ],
+            back,
+          },
+        ];
+---
+
+<Base title={`PLATO — ${page.title}`} description="تواصل مع مقرر الأسرة: واتساب +20 127 457 4555، فيسبوك شهد وليد.">
+  <PageHead title={page.title} kicker="خليك معانا" />
+  {sections.map((section) => <Section section={section} />)}
+</Base>

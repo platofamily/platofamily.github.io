@@ -1,0 +1,72 @@
+---
+import LogoMark from './LogoMark.astro';
+import Icon from './Icon.astro';
+import { sections, BASE } from '../data/site';
+import { cleanPath } from '../data/nav';
+import { sidebarQuote } from '../data/content';
+
+const u = (p: string) => (p.startsWith('#') ? p : BASE + p.replace(/^\//, ''));
+const path = cleanPath(Astro.url.pathname, BASE);
+const isSection = (href: string) => path === href || path.startsWith(`${href}/`);
+const isLeaf = (href: string) => href.split('#')[0] === path;
+---
+
+<div class="sidebar-scrim" data-sidebar-close aria-hidden="true"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="القائمة" aria-hidden="true">
+  <button class="icon-btn sidebar__close" type="button" data-sidebar-close aria-label="إغلاق القائمة">
+    <Icon name="close" size={20} />
+  </button>
+  <div class="sidebar__scroll">
+    <div class="sidebar__top">
+      <a class="sidebar__brand" href={BASE}>
+        <LogoMark size={30} cls="site-header__mark" />
+        <span class="wordmark">PLATO</span>
+      </a>
+      <blockquote class="sidebar__quote">
+        {sidebarQuote.map((line) => <span>{line}</span>)}
+      </blockquote>
+    </div>
+
+    <nav class="sidebar__nav" aria-label="أقسام الموقع">
+      {
+        sections.map((s) => (
+          <div class="sidebar__group">
+            <a class={`sidebar__link${isSection(s.href) ? ' is-current' : ''}`} href={u(s.href)} aria-current={path === s.href ? 'page' : undefined}>
+              <span>{s.label}</span>
+            </a>
+            {s.children.length > 0 && (
+              <ul class="sidebar__sub">
+                {s.children.map((c) => (
+                  <li>
+                    <a class={isLeaf(c.href) ? 'is-current' : ''} href={u(c.href)} aria-current={isLeaf(c.href) ? 'page' : undefined}>{c.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+
+  <div class="sidebar__foot">
+    <button class="sidebar__action" type="button" data-admin-open>
+      <Icon name="admin" size={19} />
+      <span>الإدارة</span>
+    </button>
+    <button class="sidebar__action" type="button" data-theme-toggle>
+      <span class="i-sun"><Icon name="sun" size={19} /></span>
+      <span class="i-moon"><Icon name="moon" size={19} /></span>
+      <span>تبديل الثيم</span>
+    </button>
+  </div>
+</aside>
+
+<dialog class="dialog" id="logout-dialog" aria-labelledby="logout-dialog-text">
+  <p id="logout-dialog-text">هيتم تسجيل خروجك من الموقع، وهتحتاج تدخل كلمة المرور تاني عشان تدخل الإدارة. متأكد؟</p>
+  <div class="dialog__actions">
+    <button class="btn btn--solid" type="button" id="logout-yes">اخرج</button>
+    <button class="btn btn--ghost" type="button" id="logout-no">رجوع</button>
+  </div>
+</dialog>

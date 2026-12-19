@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { BASE } from '../data/site';
+import { cleanPath, nextFor, prevFor } from '../data/nav';
+
+const path = cleanPath(Astro.url.pathname, BASE);
+const isHome = path === '/' || path === '';
+const next = nextFor(path);
+const prev = prevFor(path);
+const u = (p: string) => `${BASE}${p.replace(/^\//, '')}`;
+---
+
+{
+  !isHome && (prev || next) && (
+    <nav class="pagenav" aria-label="التنقل بين الصفحات">
+      <div class="wrap pagenav__inner">
+        {prev ? (
+          <a class="pagenav__item pagenav__item--prev" href={u(prev.href)}>
+            <span class="pagenav__label">
+              <Icon name="arrow" size={14} />
+              الصفحة اللي قبلها
+            </span>
+            <span class="pagenav__title">{prev.label}</span>
+          </a>
+        ) : (
+          <span class="pagenav__item pagenav__item--empty" aria-hidden="true" />
+        )}
+        {next ? (
+          <a class="pagenav__item pagenav__item--next" href={u(next.href)}>
+            <span class="pagenav__label">
+              الصفحة اللي بعدها
+              <Icon name="arrow" size={14} />
+            </span>
+            <span class="pagenav__title">{next.label}</span>
+          </a>
+        ) : (
+          <span class="pagenav__item pagenav__item--empty" aria-hidden="true" />
+        )}
+      </div>
+    </nav>
+  )
+}

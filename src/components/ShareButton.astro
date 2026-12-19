@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+
+type Props = { title: string };
+const { title } = Astro.props;
+---
+
+<div class="share">
+  <button class="share__btn" type="button" data-share data-share-title={title} aria-label="مشاركة الصفحة">
+    <Icon name="share" size={17} />
+    <span>شارك</span>
+  </button>
+  <span class="share__note" role="status" aria-live="polite"></span>
+</div>

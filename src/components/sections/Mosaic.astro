@@ -1,0 +1,38 @@
+---
+import Photo from '../Photo.astro';
+import { events, outings, fayoum, ramadan, exams } from '../../data/media';
+
+type Props = { anchor?: string; heading: string; items: { title: string; count: string; cover?: string }[] };
+const { anchor, heading, items } = Astro.props;
+const albumImg = (t: string) =>
+  /إيفنت|فعال/.test(t) ? events.cover : /خروج/.test(t) ? outings.cover : /فيوم/.test(t) ? fayoum.cover : /رمضان|إفطار/.test(t) ? ramadan.cover : exams.cover;
+// خمسة ألبومات: كارت عريض أعلى، كارتان صغيران في العمود الثالث، ثم كارت عريض وكارت صغير في الصف الأخير، بلا فراغ
+const shape = (i: number, n: number) => {
+  if (n === 5) return ['wide', 'small', 'small', 'wide2', 'last'][i];
+  return i === 0 ? 'wide' : 'small';
+};
+
+---
+
+<section class="sec" id={anchor}>
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="ring" aria-hidden="true" />
+      <h2>{heading}</h2>
+      <span class="rule" aria-hidden="true" />
+    </div>
+    <div class="mosaic">
+      {
+        items.map((a, i) => (
+          <article class={`mosaic__card mosaic__card--${shape(i, items.length)}`}>
+            <Photo src={a.cover ?? albumImg(a.title)} class="mosaic__cover" alt={a.title} />
+            <div class="mosaic__body">
+              <h3 class="mosaic__title">{a.title}</h3>
+              <span class="mosaic__count">{a.count}</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

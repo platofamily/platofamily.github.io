@@ -1,0 +1,91 @@
+// إعدادات الموقع ومسارات الأقسام. كل النصوص هنا منقولة من ملف المواصفات حرفياً.
+const RAW_BASE = import.meta.env.BASE_URL || '/';
+export const BASE = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`;
+// أصل الموقع الكامل (بيتغيّر من astro.config.mjs: site)
+export const site = (import.meta.env.SITE || 'https://platofamily.github.io').replace(/\/$/, '');
+
+export type NavLeaf = { label: string; href: string };
+export type NavSection = { label: string; href: string; children: NavLeaf[] };
+
+export const sections: NavSection[] = [
+  {
+    label: 'قسم الفلسفة',
+    href: '/philosophy',
+    children: [
+      { label: 'طبيعة الدراسة', href: '/philosophy#nature' },
+      { label: 'الشُعبة العامة', href: '/philosophy#general' },
+      { label: 'شُعبة تاريخ العلوم وفلسفتها', href: '/philosophy#science' },
+      { label: 'شُعبة فلسفة السياسة', href: '/philosophy#politics' },
+      { label: 'نظام الدراسة والتشعب', href: '/philosophy#system' },
+    ],
+  },
+  {
+    label: 'احنا مين',
+    href: '/about',
+    children: [
+      { label: 'الاسم والحكاية', href: '/about#name' },
+      { label: 'إحنا مين', href: '/about#who' },
+      { label: 'النظام الإداري', href: '/about#system' },
+      { label: 'طموحنا', href: '/about#ambition' },
+      { label: 'وعدنا: من أول يوم لحد التخرج', href: '/about#promise' },
+    ],
+  },
+  {
+    label: 'بنعمل ايه',
+    href: '/work',
+    children: [
+      { label: 'الندوات العلمية', href: '/work#seminars' },
+      { label: 'الورش التدريبية', href: '/work#workshops' },
+      { label: 'التعاون مع اتحاد الطلاب والكليات', href: '/work#union' },
+      { label: 'الرحلات', href: '/work#trips' },
+      { label: 'الفعاليات', href: '/work#events' },
+      { label: 'إفطار الفلاسفة السنوي', href: '/work#iftar' },
+    ],
+  },
+  {
+    label: 'أرشيف PLATO',
+    href: '/archive',
+    children: [
+      { label: 'القيادة الحالية', href: '/archive#shelf' },
+      { label: 'الأجيال والقيادات', href: '/archive#timeline' },
+      { label: 'هويتنا', href: '/archive#identity' },
+      { label: 'أثرنا في القسم', href: '/archive#impact' },
+      { label: 'ميديا PLATO', href: '/archive/media' },
+    ],
+  },
+  { label: 'التقديمات', href: '/apply', children: [] },
+  {
+    label: 'خليك معانا',
+    href: '/join',
+    children: [
+      { label: 'تواصل مع مقرر الأسرة', href: '/join/contact' },
+    ],
+  },
+];
+
+// الشريط السفلي: خمسة عناصر، القائمة مفصولة بصرياً.
+export const bottomBar = [
+  { label: 'القائمة', href: '#menu', icon: 'menu' },
+  { label: 'احنا مين', href: '/about', icon: 'who' },
+  { label: 'بنعمل ايه', href: '/work', icon: 'work' },
+  { label: 'أرشيف PLATO', href: '/archive', icon: 'archive' },
+  { label: 'خليك معانا', href: '/join', icon: 'join' },
+];
+
+// روابط القسم ١٢ من المواصفات.
+export const links = {
+  facebookPage: 'https://facebook.com/profile.php?id=61555999348153',
+  group1: 'https://facebook.com/groups/861883486916900',
+  group2: 'https://facebook.com/groups/1067812702210021',
+  group3: 'https://facebook.com/groups/844581291197090',
+  group4: 'https://facebook.com/groups/6992914364093530',
+};
+
+// التقديمات: مفتوحة/مغلقة بالتواريخ. لا تواريخ متفق عليها بعد، فالحالة الهادئة هي الافتراضية.
+export const season = {
+  mode: 'quiet' as 'open' | 'upcoming' | 'quiet',
+  applicationsOpen: false,
+  closesAt: null as string | null,
+};
+
+export const buildDate = new Date();

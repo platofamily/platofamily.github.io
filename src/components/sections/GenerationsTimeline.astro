@@ -1,0 +1,19 @@
+---
+import Timeline from '../Timeline.astro';
+import type { Generation } from '../../data/content';
+
+type Props = { anchor?: string; heading: string; items: Generation[]; note: string };
+const { anchor, heading, items, note } = Astro.props;
+---
+
+<section class="sec sec--tl" id={anchor}>
+  <div class="wrap">
+    <div class="sec__head sec__head--big">
+      <span class="ring" aria-hidden="true" />
+      <h2>{heading}</h2>
+      <span class="rule" aria-hidden="true" />
+    </div>
+    <Timeline items={items} />
+    <p class="prose prose--note">{note}</p>
+  </div>
+</section>

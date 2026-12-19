@@ -1,0 +1,16 @@
+---
+import Icon from '../Icon.astro';
+import ShareButton from '../ShareButton.astro';
+
+type Props = { text: string; shareTitle: string; back: { label: string; href: string } };
+const { text, shareTitle, back } = Astro.props;
+---
+
+<section class="farewell-page">
+  <div class="wrap farewell-page__inner">
+    <span class="farewell-page__icon"><Icon name="door" size={72} /></span>
+    <p class="farewell-page__text">{text}</p>
+    <ShareButton title={shareTitle} />
+    <a class="btn btn--ghost" href={back.href}>{back.label}</a>
+  </div>
+</section>

@@ -1,0 +1,232 @@
+---
+import LogoMark from './LogoMark.astro';
+import { BASE } from '../data/site';
+
+const a = (p: string) => `${BASE}assets/${p}`;
+const statue = a('preload/plato-statue.webp');
+const bg = a('preload/preload-bg-mobile.webp');
+const bgWide = a('preload/preload-bg-desktop.webp');
+---
+
+<div class="pl" id="preloader" data-preloader role="dialog" aria-modal="true" aria-label="شاشة الدخول">
+  <div class="pl__bg" aria-hidden="true">
+    <img
+      class="pl__bg-img"
+      src={bg}
+      srcset={`${bg} 800w, ${bgWide} 1600w`}
+      sizes="100vw"
+      alt=""
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+    />
+  </div>
+  <span class="pl__veil" aria-hidden="true"></span>
+
+  <figure class="pl__quote">
+    <blockquote class="pl__quote-text">بالدهشة تبدأ الفلسفة</blockquote>
+    <figcaption class="pl__quote-by">أفلاطون، ثياتيتوس ١٥٥د</figcaption>
+  </figure>
+
+  <div class="pl__stage">
+    <div class="pl__lockup">
+      <div class="pl__brand">
+        <LogoMark size={190} cls="pl__mark" />
+        <span class="pl__word wordmark">PLATO</span>
+      </div>
+      <span class="pl__rule" aria-hidden="true"></span>
+      <div class="pl__figure">
+        <img class="pl__statue" id="pl-statue" src={statue} alt="" width="480" height="1080" loading="eager" decoding="sync" fetchpriority="high" />
+      </div>
+    </div>
+  </div>
+
+  <div class="pl__hud">
+    <div class="pl__glass" aria-hidden="true">
+      <svg viewBox="0 0 40 62" width="40" height="62" fill="none" aria-hidden="true">
+        <clipPath id="pl-upper"><path d="M7 6 H33 L20 31 Z" /></clipPath>
+        <clipPath id="pl-lower"><path d="M7 56 H33 L20 31 Z" /></clipPath>
+        <rect id="pl-sand-up" x="0" y="6" width="40" height="25" fill="currentColor" opacity=".85" clip-path="url(#pl-upper)" />
+        <rect id="pl-sand-down" x="0" y="31" width="40" height="25" fill="currentColor" opacity=".85" clip-path="url(#pl-lower)" />
+        <line id="pl-stream" x1="20" y1="30" x2="20" y2="31" stroke="currentColor" stroke-width="1" opacity=".9" />
+        <path d="M7 6 H33 L20 31 L33 56 H7 L20 31 Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />
+        <path d="M4 6 H36 M4 56 H36" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+    </div>
+    <p class="pl__count" aria-hidden="true"><span id="pl-count">10</span></p>
+  </div>
+</div>
+
+<script>
+  const root = document.getElementById('preloader');
+  const countEl = document.getElementById('pl-count');
+  const sandUp = document.getElementById('pl-sand-up');
+  const sandDown = document.getElementById('pl-sand-down');
+  const stream = document.getElementById('pl-stream');
+
+  /* علامة الزيارة: localStorage عشان تفضل بعد الـ reload وبعد قفل التاب */
+  const KEY = 'plato-entered-v1';
+  const DURATION = 10000;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const w = window as unknown as { __plFrames?: number[]; __plCls?: number };
+  w.__plFrames = [];
+
+  let seen = false;
+  try {
+    seen = localStorage.getItem(KEY) === '1';
+  } catch {
+    seen = false;
+  }
+
+  const unlock = () => document.body.classList.remove('is-locked');
+
+  if (!root || seen) {
+    root?.remove();
+    unlock();
+  } else {
+    document.body.classList.add('is-locked');
+
+    let leaving = false;
+    const leave = () => {
+      if (leaving) return;
+      leaving = true;
+      try {
+        localStorage.setItem(KEY, '1');
+      } catch {
+        /* التخزين مقفول */
+      }
+      root.classList.add('is-leaving');
+      unlock();
+      window.setTimeout(() => root.remove(), 520);
+    };
+
+    /* ---------- الصوت: نقرة مع كل ثانية ---------- */
+    let ctx: AudioContext | null = null;
+    const audio = () => {
+      if (ctx) return ctx;
+      try {
+        const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        ctx = new AC();
+      } catch {
+        ctx = null;
+      }
+      return ctx;
+    };
+    const arm = () => {
+      const c = audio();
+      if (c && c.state === 'suspended') c.resume().catch(() => {});
+    };
+    window.addEventListener('pointerdown', arm, { passive: true });
+    window.addEventListener('keydown', arm);
+    arm();
+
+    const tick = (n: number) => {
+      const c = audio();
+      if (!c || c.state !== 'running') return;
+      const t = c.currentTime;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(620 + n * 34, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.16, t + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      osc.connect(gain).connect(c.destination);
+      osc.start(t);
+      osc.stop(t + 0.24);
+    };
+
+    const setCount = (n: number) => {
+      if (countEl) countEl.textContent = String(n);
+    };
+
+    /* ---------- الرمل: النص العلوي بيفضى والسفلي بيتملي ---------- */
+    const sand = (p: number) => {
+      const upH = 25 * (1 - p);
+      const downH = 25 * p;
+      sandUp?.setAttribute('y', String(6));
+      sandUp?.setAttribute('height', upH.toFixed(2));
+      sandDown?.setAttribute('y', (56 - downH).toFixed(2));
+      sandDown?.setAttribute('height', downH.toFixed(2));
+      if (stream) {
+        const y2 = 31 + downH * 0.96;
+        stream.setAttribute('y2', y2.toFixed(2));
+        stream.setAttribute('opacity', p > 0.01 && p < 0.99 ? '0.9' : '0');
+      }
+    };
+
+    const still = () => {
+      setCount(1);
+      sand(1);
+      root.style.setProperty('--blur', '0px');
+      root.style.setProperty('--op', '1');
+      root.classList.add('is-ready');
+    };
+
+    const startSequence = () => {
+      sand(0);
+      root.style.setProperty('--blur', '14px');
+      root.style.setProperty('--op', '.42');
+      let last = -1;
+      let raf = 0;
+      const start = performance.now();
+      const frame = (now: number) => {
+        if (leaving) return;
+        const p = Math.min(1, (now - start) / DURATION);
+        /* الرؤية بتتوضح مع الوقت: آخر حبة رمل بتنزل مع وصول العداد لواحد */
+        const e = 1 - Math.pow(1 - p, 1.7);
+        root.style.setProperty('--blur', `${(14 * (1 - e)).toFixed(2)}px`);
+        root.style.setProperty('--op', `${(0.42 + 0.58 * e).toFixed(3)}`);
+        sand(p);
+        const value = Math.max(1, Math.ceil(10 * (1 - p)));
+        if (value !== last) {
+          last = value;
+          setCount(value);
+          tick(value);
+        }
+        if (p < 1) raf = window.requestAnimationFrame(frame);
+        else {
+          root.classList.add('is-ready');
+          window.setTimeout(leave, 1200);
+        }
+      };
+      raf = window.requestAnimationFrame(frame);
+      window.addEventListener('pagehide', () => window.cancelAnimationFrame(raf), { once: true });
+    };
+
+    if (reduce) {
+      still();
+      window.setTimeout(leave, 1400);
+    } else {
+      /* مفيش تسلسل بيبدأ قبل ما الصور والخطوط تتحلل، عشان مفيش حاجة تظهر نصها في النص */
+      const imgs = Array.from(root.querySelectorAll('img'));
+      const ready = Promise.all([
+        ...imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())),
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+      ]);
+      ready.then(() => startSequence());
+    }
+
+    /* ---------- قياس الإطارات ---------- */
+    const frames = w.__plFrames as number[];
+    let prev = performance.now();
+    const collect = (t: number) => {
+      frames.push(t - prev);
+      prev = t;
+      if (frames.length < 900 && root.isConnected) window.requestAnimationFrame(collect);
+    };
+    window.requestAnimationFrame(collect);
+
+    try {
+      const po = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
+          if (!entry.hadRecentInput) w.__plCls = (w.__plCls || 0) + entry.value;
+        }
+      });
+      po.observe({ type: 'layout-shift', buffered: true } as PerformanceObserverInit);
+    } catch {
+      /* مش مدعوم */
+    }
+  }
+</script>

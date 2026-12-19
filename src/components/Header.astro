@@ -1,0 +1,29 @@
+---
+import LogoMark from './LogoMark.astro';
+import Icon from './Icon.astro';
+import { BASE } from '../data/site';
+---
+
+<header class="site-header" id="site-header">
+  <a class="site-header__logo" href={BASE} aria-label="PLATO — الرئيسية">
+    <LogoMark size={34} cls="site-header__mark" />
+  </a>
+
+  <a class="site-header__brand wordmark" href={BASE}>PLATO</a>
+
+  <div class="site-header__actions">
+    <button class="icon-btn" type="button" data-search-open aria-label="البحث">
+      <Icon name="search" size={22} />
+    </button>
+    <button
+      class="icon-btn site-header__theme"
+      type="button"
+      data-theme-toggle
+      aria-label="تبديل الثيم"
+      aria-pressed="false"
+    >
+      <span class="i-sun"><Icon name="sun" size={21} /></span>
+      <span class="i-moon"><Icon name="moon" size={21} /></span>
+    </button>
+  </div>
+</header>

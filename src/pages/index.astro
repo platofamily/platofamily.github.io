@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PathDialog from '../components/PathDialog.astro';
+import ShareButton from '../components/ShareButton.astro';
+import Section from '../components/Section.astro';
+import { followCards } from '../data/content';
+import { MODEL } from '../data/model';
+import type { Section as SectionDef } from '../data/sections';
+
+const sections: SectionDef[] = MODEL.home;
+---
+
+<Base preloader description="إحنا مش مجرد أسرة طلابية. إحنا PLATO.">
+  <PathDialog />
+
+  {sections.filter((x) => x.type === 'hero').map((section) => <Section section={section} />)}
+
+  {sections.filter((x) => x.type === 'pullLines').map((section) => <Section section={section} />)}
+
+  {sections.filter((x) => x.type === 'seasonBar').map((section) => <Section section={section} />)}
+
+  <section class="askpanel" id="ask-panel" hidden aria-labelledby="ask-panel-title">
+    <div class="wrap">
+      <p class="askpanel__line" id="ask-panel-title">اسأل براحتك</p>
+      <ul class="askpanel__list">
+        {followCards.map((c) => (
+          <li>
+            <a class="askpanel__link" href={c.href} target="_blank" rel="noopener">
+              <span>{c.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ShareButton title="الرئيسية" />
+
+  {sections.filter((x) => x.type === 'doors').map((section) => <Section section={section} />)}
+</Base>

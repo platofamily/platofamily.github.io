@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import { BASE } from '../data/site';
+---
+
+<section class="ask" id="ask" aria-labelledby="ask-q">
+  <div class="wrap ask__inner">
+    <p class="ask__q" id="ask-q">إيه اللي جابك هنا؟</p>
+    <div class="ask__opts" role="group" aria-labelledby="ask-q">
+      <button class="ask__opt" type="button" data-path="branch">
+        <span class="ask__num" aria-hidden="true">٠١</span>
+        <span>بتدور على شُعبة</span>
+        <Icon name="arrow" size={16} cls="ask__arrow" />
+      </button>
+      <button class="ask__opt" type="button" data-path="family">
+        <span class="ask__num" aria-hidden="true">٠٢</span>
+        <span>عايز تعرف الأسرة</span>
+        <Icon name="arrow" size={16} cls="ask__arrow" />
+      </button>
+      <button class="ask__opt" type="button" data-path="ask">
+        <span class="ask__num" aria-hidden="true">٠٣</span>
+        <span>عندك سؤال</span>
+        <Icon name="arrow" size={16} cls="ask__arrow" />
+      </button>
+    </div>
+    <p class="ask__answer" aria-live="polite">إنت في المكان الصح</p>
+    <button class="ask__change" type="button" data-path-reset hidden>تغيّر الطريق</button>
+
+    <!-- الشاشات الواسعة: العمود الفاضي بيشيل ميدالية التمثال -->
+    <div class="ask__medal" aria-hidden="true">
+      <img class="ask__medal-img" src={`${BASE}assets/logo/plato-mark.svg`} alt="" width="512" height="512" loading="lazy" decoding="async" />
+    </div>
+  </div>
+</section>

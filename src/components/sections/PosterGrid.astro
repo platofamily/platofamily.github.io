@@ -1,0 +1,50 @@
+---
+import Icon from '../Icon.astro';
+
+type Card = {
+  id: string;
+  tone: string;
+  icon: string;
+  title: string;
+  nature: string;
+  work: string[];
+  workLabel: string;
+  natureLabel?: string;
+  moreLabel?: string;
+};
+type Props = { anchor?: string; cards: Card[] };
+const { anchor, cards } = Astro.props;
+
+---
+
+<section class="sec sec--shubab" id={anchor}>
+  <div class="wrap">
+    <div class="shubab">
+      {
+        cards.map((c) => (
+          <article class={`shubab__card shubab__card--${c.tone}`} id={c.id}>
+            <div class="shubab__poster">
+              <span class="shubab__poster-mark">
+                <Icon name={c.icon} size={20} />
+              </span>
+              <h2 class="shubab__poster-title">{c.title}</h2>
+              <span class="shubab__poster-rule" aria-hidden="true" />
+              <p class="shubab__poster-line">{c.title}</p>
+            </div>
+            <p class="shubab__label">{c.natureLabel ?? 'طبيعة الدراسة:'}</p>
+            <p class="shubab__nature">{c.nature}</p>
+            <p class="shubab__label">{c.workLabel}</p>
+            <ul class="shubab__work">
+              {c.work.map((w) => (
+                <li>{w}</li>
+              ))}
+            </ul>
+            <a class="shubab__more" href={`#${c.id}`}>
+              {c.moreLabel ?? 'تفاصيل الشُّعبة'}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

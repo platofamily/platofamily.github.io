@@ -1,0 +1,23 @@
+---
+type Props = { anchor?: string; heading: string; items: { value: string | number; label: string }[] };
+const { anchor, heading, items } = Astro.props;
+---
+
+<section class="sec" id={anchor}>
+  <div class="wrap">
+    <div class="sec__head">
+      <h2>{heading}</h2>
+      <span class="rule" aria-hidden="true" />
+    </div>
+    <div class="numbers">
+      {
+        items.map((s) => (
+          <div class="num">
+            <span class="num__value">{s.value}</span>
+            <span class="num__label"><bdi>{s.label}</bdi></span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

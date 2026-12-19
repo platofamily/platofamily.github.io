@@ -1,0 +1,627 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { brand } from '../data/media';
+import { searchIndex } from '../data/search';
+import { BASE } from '../data/site';
+
+const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h) => h !== '/404');
+---
+
+<Base title="PLATO — الإدارة" footer={false} content={false} dock={false} nav={false}>
+  <section class="admin" id="admin">
+    <div class="admin__gate" id="admin-gate">
+      <div class="admin__card">
+        <Photo src={brand.avatar} class="admin__avatar" alt="صورة إدارة PLATO" />
+        <h1 class="admin__title">الإدارة</h1>
+        <p class="admin__quote">من يحرس حكاية، لا يحرس ملفات.</p>
+        <form id="admin-form" novalidate>
+          <label class="admin__field">
+            <span>اسم المستخدم</span>
+            <input id="admin-user" type="text" dir="ltr" autocomplete="username" spellcheck="false" />
+          </label>
+          <label class="admin__field">
+            <span>كلمة المرور</span>
+            <input id="admin-pass" type="password" dir="ltr" autocomplete="current-password" />
+          </label>
+          <p class="admin__error" id="admin-error" hidden>اسم المستخدم أو كلمة المرور غير صحيحة</p>
+          <p class="admin__lock" id="admin-lock" hidden></p>
+          <button class="btn btn--solid admin__submit" type="submit" id="admin-submit">دخول</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="admin__panel" id="admin-panel" hidden>
+      <header class="admin__bar">
+        <span class="admin__badge">الإدارة</span>
+        <div class="admin__session">
+          <span id="admin-timer">15:00</span>
+          <button class="btn btn--ghost" type="button" id="admin-extend" hidden>استمرار</button>
+        </div>
+        <a class="btn btn--ghost" href={BASE}>رجوع للموقع</a>
+        <button class="btn btn--ghost" type="button" id="admin-theme">تبديل الثيم</button>
+        <button class="btn btn--ghost" type="button" id="admin-logout">خروج</button>
+      </header>
+
+      <dialog class="dialog" id="admin-logout-dialog" aria-labelledby="admin-logout-text">
+        <p id="admin-logout-text">هيتم تسجيل خروجك من الموقع، وهتحتاج تدخل كلمة المرور تاني عشان تدخل الإدارة. متأكد؟</p>
+        <div class="dialog__actions">
+          <button class="btn btn--solid" type="button" id="admin-logout-yes">اخرج</button>
+          <button class="btn btn--ghost" type="button" id="admin-logout-no">رجوع</button>
+        </div>
+      </dialog>
+
+      <nav class="admin__tabs" role="tablist">
+        <button type="button" class="is-on" data-tab="sections">الأقسام</button>
+        <button type="button" data-tab="content">النصوص</button>
+        <button type="button" data-tab="settings">الإعدادات</button>
+        <button type="button" data-tab="guide">الدليل</button>
+      </nav>
+
+      <div class="admin__tab" id="tab-sections">
+        <div class="admin__tools">
+          <button class="btn btn--ghost" type="button" data-preview-pages>معاينة الأقسام</button>
+          <button class="btn btn--solid" type="button" id="ed-push">تطبيق على الموقع</button>
+          <button class="btn btn--ghost" type="button" data-end-preview>إلغاء المعاينة</button>
+        </div>
+        <p class="admin__status" id="ed-status" role="status"></p>
+        <div class="ed" id="ed-root"></div>
+      </div>
+
+      <div class="admin__tab" id="tab-content">
+        <div class="admin__setup" id="admin-token-setup" hidden>
+          <p class="admin__setup-h">النشر محتاج توكن GitHub، مرة واحدة بس:</p>
+          <ol class="admin__setup-list">
+            <li><span dir="ltr">GitHub › Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token</span></li>
+            <li>اختار الريبو <b dir="ltr">platofamily/website</b> بس، والصلاحية <b dir="ltr">Contents: Read and write</b> بس</li>
+            <li>حدّد مدة صلاحية، الصق التوكن تحت، واضغط «حفظ التوكن»</li>
+          </ol>
+          <form class="admin__setup-row" id="setup-token-form" novalidate>
+            <input id="setup-token" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="توكن GitHub" />
+            <button class="btn btn--ghost" type="button" id="setup-token-save">حفظ التوكن</button>
+          </form>
+          <p class="admin__setup-note">التوكن بيتحفظ في المتصفح ده بس، ومش بيطلع في أي ملف ولا في الريبو.</p>
+        </div>
+        <div class="admin__tools">
+          <label class="admin__pick">
+            <span>الصفحة</span>
+            <select id="admin-page">
+              {pages.map((h) => <option value={h}>{h === '/' ? 'الرئيسية' : h}</option>)}
+            </select>
+          </label>
+          <button class="btn btn--solid" type="button" id="admin-push">تطبيق على الموقع</button>
+          <button class="btn btn--ghost" type="button" data-preview="">معاينة</button>
+          <details class="admin__more">
+            <summary>خيارات</summary>
+            <div class="admin__more-list">
+              <button class="btn btn--ghost" type="button" id="admin-export">تصدير JSON</button>
+              <button class="btn btn--ghost" type="button" id="admin-import-btn">استيراد JSON</button>
+              <button class="btn btn--ghost" type="button" id="admin-reset">رجوع لأصل الصفحة</button>
+            </div>
+          </details>
+          <input type="file" id="admin-import" accept="application/json,.json" hidden />
+          <label class="admin__pick admin__pick--search">
+            <span>دوّر على نص</span>
+            <input id="admin-search" type="search" placeholder="اكتب كلمة من النص…" autocomplete="off" />
+          </label>
+        </div>
+        <p class="admin__status" id="admin-status" role="status"></p>
+        <div class="admin__fields" id="admin-fields"></div>
+      </div>
+
+      <div class="admin__tab" id="tab-settings" hidden>
+        <div class="admin__grid">
+          <label class="admin__field"><span>المفتاح (token)</span><input id="set-token" type="text" dir="ltr" /></label>
+          <label class="admin__field"><span>مالك الريبو على GitHub</span><input id="set-owner" type="text" dir="ltr" placeholder="platofamily" /></label>
+          <label class="admin__field"><span>اسم الريبو</span><input id="set-repo" type="text" dir="ltr" placeholder="website" /></label>
+          <label class="admin__field"><span>الفرع (branch)</span><input id="set-branch" type="text" dir="ltr" placeholder="main" /></label>
+          <label class="admin__field"><span>لينك فورم التقديم</span><input id="set-form" type="url" dir="ltr" /></label>
+          <label class="admin__field"><span>تاريخ فتح التقديم</span><input id="set-open" type="date" dir="ltr" /></label>
+          <label class="admin__field"><span>تاريخ قفل التقديم</span><input id="set-close" type="date" dir="ltr" /></label>
+        </div>
+        <div class="admin__tools">
+          <button class="btn btn--solid" type="button" id="set-save">حفظ الإعدادات</button>
+        </div>
+        <p class="admin__status" id="set-status" role="status"></p>
+      </div>
+
+      <div class="admin__tab" id="tab-guide" hidden>
+        <ol class="admin__guide">
+          <li>غيّر كلمة المرور من تاب الإعدادات قبل أي حاجة، وبعدها متشاركهاش مع حد.</li>
+          <li>التوكن بيتعمل مرة واحدة من GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token. اختار الريبو <b dir="ltr">platofamily/website</b> بس، وصلاحية <b dir="ltr">Contents: Read and write</b>، وحدّد مدة صلاحية.</li>
+          <li>الصق التوكن في تاب المحتوى (أول مرة بس). بيتحفظ في المتصفح ده، ومش بيطلع في أي ملف ولا في الريبو.</li>
+          <li>اختار الصفحة، عدّل النص، واضغط «حفظ ونشر». لو نجح هتشوف رقم الكوميت، والموقع بيتحدّث خلال دقيقة تقريبًا.</li>
+          <li>لو النشر فشل، التعديل بيفضل محفوظ على جهازك. «خيارات» فيه «تصدير JSON» كطريقة بديلة لو احتجت ترفعه بإيدك.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { collectEditable, readLocal, writeLocal, fetchPublished, type Editable } from '../scripts/content-lib';
+  import { loadSite, publishSite, previewSite, endPreview, publishPages } from '../scripts/admin-store';
+  import type { SiteData } from '../scripts/site-data';
+
+  const RAW_BASE = document.documentElement.dataset.base || '/';
+  const BASE = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`;
+  const ADMIN_USER = 'nermeen';
+  const ADMIN_PASS_HASH = '2a1a85d3eca2587f0b93b6b755c0973f1542615798c40730a3b7df7782191419';
+  const TOKEN_KEY = 'plato-admin-token';
+  const TRIES_KEY = 'plato-admin-tries';
+  const LOCK_KEY = 'plato-admin-lock';
+  const SETTINGS_KEY = 'plato-apps';
+  const SESSION_MS = 15 * 60 * 1000;
+  const LOCK_MS = 15 * 60 * 1000;
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
+
+  const gate = $('admin-gate');
+  const panel = $('admin-panel');
+  const form = $('admin-form') as HTMLFormElement | null;
+  const userInput = $('admin-user') as HTMLInputElement | null;
+  const passInput = $('admin-pass') as HTMLInputElement | null;
+  const errorEl = $('admin-error');
+  const lockEl = $('admin-lock');
+  const submitBtn = $('admin-submit');
+  const fieldsEl = $('admin-fields');
+  const pageSelect = $('admin-page') as HTMLSelectElement | null;
+  const statusEl = $('admin-status');
+
+  const ls = {
+    get(key: string) {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    },
+    set(key: string, value: string) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        /* التخزين مقفول */
+      }
+    },
+  };
+
+  async function hash(text: string) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+
+  function lockLeft() {
+    const until = Number(ls.get(LOCK_KEY) || '0');
+    return Math.max(0, until - Date.now());
+  }
+
+  function paintLock() {
+    const left = lockLeft();
+    if (!lockEl || !submitBtn) return;
+    if (left > 0) {
+      const m = Math.floor(left / 60000);
+      const s = Math.floor((left % 60000) / 1000);
+      lockEl.hidden = false;
+      lockEl.textContent = `محاولات كتير. جرّب تاني بعد ${m}:${String(s).padStart(2, '0')}`;
+      submitBtn.setAttribute('disabled', 'true');
+    } else {
+      lockEl.hidden = true;
+      submitBtn.removeAttribute('disabled');
+    }
+  }
+
+  if (lockLeft() > 0) window.setInterval(paintLock, 1000);
+  paintLock();
+
+  let sessionEnd = 0;
+  let sessionTimer = 0;
+
+  function paintTimer() {
+    const left = Math.max(0, sessionEnd - Date.now());
+    const el = $('admin-timer');
+    const extend = $('admin-extend');
+    if (el) {
+      const m = Math.floor(left / 60000);
+      const s = Math.floor((left % 60000) / 1000);
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+    if (extend) extend.hidden = !(left > 0 && left <= 60000);
+    if (left <= 0) logout();
+  }
+
+  function startSession() {
+    sessionEnd = Date.now() + SESSION_MS;
+    window.clearInterval(sessionTimer);
+    sessionTimer = window.setInterval(paintTimer, 1000);
+    paintTimer();
+  }
+
+  function openPanel() {
+    gate?.setAttribute('hidden', 'true');
+    if (panel) panel.hidden = false;
+    startSession();
+    void loadSite().then((m) => { siteModel = m; });
+    void loadPage();
+    paintSettings();
+  }
+
+  function logout() {
+    window.clearInterval(sessionTimer);
+    if (panel) panel.hidden = true;
+    gate?.removeAttribute('hidden');
+    if (passInput) passInput.value = '';
+    if (fieldsEl) fieldsEl.innerHTML = '';
+    paintLock();
+  }
+
+  $('admin-extend')?.addEventListener('click', () => startSession());
+
+  const logoutDialog = $('admin-logout-dialog') as HTMLDialogElement | null;
+  $('admin-logout')?.addEventListener('click', () => logoutDialog?.showModal());
+  $('admin-logout-no')?.addEventListener('click', () => logoutDialog?.close());
+  $('admin-logout-yes')?.addEventListener('click', () => {
+    logoutDialog?.close();
+    logout();
+    window.location.href = BASE;
+  });
+
+  $('admin-theme')?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'night' ? 'day' : 'night';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('plato-theme', next);
+    } catch {
+      /* التخزين مقفول */
+    }
+  });
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (lockLeft() > 0) return;
+    const user = (userInput?.value || '').trim();
+    const pass = passInput?.value || '';
+
+    const okUser = user === ADMIN_USER;
+    const okPass = (await hash(pass)) === ADMIN_PASS_HASH;
+    if (okUser && okPass) {
+      ls.set(TRIES_KEY, '0');
+      if (errorEl) errorEl.hidden = true;
+      openPanel();
+      return;
+    }
+
+    const tries = Number(ls.get(TRIES_KEY) || '0') + 1;
+    ls.set(TRIES_KEY, String(tries));
+    if (errorEl) {
+      errorEl.hidden = false;
+      errorEl.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+    }
+    if (tries >= 3) {
+      ls.set(LOCK_KEY, String(Date.now() + LOCK_MS));
+      ls.set(TRIES_KEY, '0');
+      paintLock();
+      window.setInterval(paintLock, 1000);
+    }
+  });
+
+  let siteModel: SiteData | null = null;
+  let overrides: Record<string, string> = {};
+  let published: Record<string, string> = {};
+
+  async function loadPage() {
+    if (!fieldsEl || !pageSelect) return;
+    const path = pageSelect.value;
+    fieldsEl.innerHTML = '<p class="admin__status">جاري التحميل…</p>';
+    published = await fetchPublished();
+    overrides = readLocal();
+    try {
+      const url = path === '/' ? BASE : BASE + path.replace(/^\//, '') + '/';
+      const res = await fetch(url, { cache: 'no-cache' });
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const main = doc.getElementById('main');
+      const footer = doc.querySelector('footer');
+      const items: Editable[] = [];
+      if (main) items.push(...collectEditable(main, 'm:'));
+      if (footer) items.push(...collectEditable(footer, 'f:'));
+      fieldsEl.innerHTML = '';
+      const groups: { name: string; items: Editable[] }[] = [];
+      items.forEach((item) => {
+        const name = item.group || 'نصوص الصفحة';
+        const last = groups[groups.length - 1];
+        if (last && last.name === name) last.items.push(item);
+        else groups.push({ name, items: [item] });
+      });
+      groups.forEach((group, index) => {
+        const box = document.createElement('details');
+        box.className = 'admin__groupbox';
+        box.open = index === 0;
+        box.dataset.group = group.name;
+        box.dataset.count = String(group.items.length);
+        const sum = document.createElement('summary');
+        const title = document.createElement('span');
+        title.className = 'admin__groupname';
+        title.textContent = group.name;
+        const count = document.createElement('span');
+        count.className = 'admin__groupcount';
+        count.textContent = `${group.items.length} نص`;
+        sum.appendChild(title);
+        sum.appendChild(count);
+        box.appendChild(sum);
+        group.items.forEach((item) => {
+          const value = overrides[item.key] ?? published[item.key] ?? item.value;
+          const wrap = document.createElement('label');
+          wrap.className = 'admin__item';
+          wrap.dataset.label = item.label;
+          const cap = document.createElement('span');
+          cap.className = 'admin__itemlabel';
+          cap.textContent = item.label;
+          const area = document.createElement('textarea');
+          area.dir = 'auto';
+          area.rows = value.length > 90 ? 3 : 1;
+          area.value = value;
+          area.dataset.key = item.key;
+          area.addEventListener('input', () => {
+            area.rows = area.value.length > 90 ? 3 : 1;
+          });
+          wrap.appendChild(cap);
+          wrap.appendChild(area);
+          box.appendChild(wrap);
+        });
+        fieldsEl.appendChild(box);
+      });
+      if (!items.length) fieldsEl.innerHTML = '<p class="admin__status">مفيش نصوص في الصفحة دي.</p>';
+      if (searchEl) searchEl.value = '';
+      paintTokenState();
+    } catch {
+      fieldsEl.innerHTML = '<p class="admin__status">تعذّر تحميل الصفحة.</p>';
+    }
+  }
+
+  const searchEl = $('admin-search') as HTMLInputElement | null;
+  function filterFields() {
+    const q = (searchEl?.value || '').trim();
+    if (!fieldsEl) return;
+    const boxes = Array.from(fieldsEl.querySelectorAll<HTMLDetailsElement>('.admin__groupbox'));
+    if (!q) {
+      boxes.forEach((box, i) => {
+        box.hidden = false;
+        box.open = i === 0;
+        box.querySelectorAll<HTMLElement>('.admin__item').forEach((item) => (item.hidden = false));
+        const c = box.querySelector('.admin__groupcount');
+        if (c && box.dataset.count) c.textContent = `${box.dataset.count} نص`;
+      });
+      return;
+    }
+    const needle = q.toLowerCase();
+    boxes.forEach((box) => {
+      let shown = 0;
+      box.querySelectorAll<HTMLElement>('.admin__item').forEach((item) => {
+        const area = item.querySelector('textarea');
+        const hay = `${item.dataset.label || ''} ${area?.value || ''}`.toLowerCase();
+        const hit = hay.includes(needle);
+        item.hidden = !hit;
+        if (hit) shown += 1;
+      });
+      box.hidden = shown === 0;
+      box.open = shown > 0;
+      const c = box.querySelector('.admin__groupcount');
+      if (c) c.textContent = `${shown} نص`;
+    });
+  }
+  searchEl?.addEventListener('input', filterFields);
+
+  function collectFields(): Record<string, string> {
+    const map: Record<string, string> = {};
+    fieldsEl?.querySelectorAll('textarea').forEach((area) => {
+      const key = area.dataset.key;
+      if (key) map[key] = area.value;
+    });
+    return map;
+  }
+
+  pageSelect?.addEventListener('change', () => void loadPage());
+
+  // ---------- النشر على GitHub: التعديل بيتحفظ على الجهاز، والتوكن في المتصفح بس ----------
+  let lastSha = '';
+  const b64 = (text: string) => {
+    const bytes = new TextEncoder().encode(text);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  };
+  const say = (msg: string, state: '' | 'ok' | 'err' = '') => {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    if (state) statusEl.dataset.state = state;
+    else delete statusEl.dataset.state;
+  };
+  const readApps = (): Record<string, string> => {
+    try {
+      return JSON.parse(ls.get(SETTINGS_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  };
+  // أي مفتاح شبه سرّي بيتشال قبل أي كتابة أو تصدير
+  const SECRET_KEY = /(^|[:/_.-])(token|pass|password|secret|auth|authorization|apikey|api_key)([:/_.-]|$)/i;
+  const clean = (map: Record<string, unknown>): Record<string, string> => {
+    const out: Record<string, string> = {};
+    Object.keys(map).forEach((key) => {
+      const value = map[key];
+      if (typeof value === 'string' && !SECRET_KEY.test(key)) out[key] = value;
+    });
+    return out;
+  };
+
+  const setupCard = $('admin-token-setup');
+  const setupInput = $('setup-token') as HTMLInputElement | null;
+
+  function paintTokenState() {
+    const has = !!(ls.get(TOKEN_KEY) || '').trim();
+    if (setupCard) setupCard.hidden = has;
+    if (has && setupInput) setupInput.value = '';
+  }
+
+  $('setup-token-save')?.addEventListener('click', () => {
+    const value = (setupInput?.value || '').trim();
+    if (value.length < 20) {
+      say('التوكن قصير جدًا. انسخه كامل من GitHub (بيبدأ بـ github_pat_).', 'err');
+      setupInput?.focus();
+      return;
+    }
+    ls.set(TOKEN_KEY, value);
+    if (setupInput) setupInput.value = '';
+    paintTokenState();
+    say('اتحفظ التوكن في المتصفح ده. عدّل النص واضغط «حفظ ونشر».', 'ok');
+  });
+
+  function currentModel(): SiteData {
+    const ed = (window as any).__platoEditor;
+    const fromEd: SiteData | null = typeof ed === 'function' ? ed() : null;
+    const base: SiteData = fromEd || siteModel || { generations: [], members: [], text: {}, apply: { formUrl: '', opensAt: '', closesAt: '' }, albums: [], events: [] };
+    const text = { ...(base.text || {}), ...collectFields() };
+    return { ...base, text };
+  }
+
+  async function publish() {
+    const btn = $('admin-push') as HTMLButtonElement | null;
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'بننشر…';
+    }
+    say('بنرفع التعديلات على الموقع…');
+    const res = await publishSite(currentModel());
+    say(res.message, res.ok ? 'ok' : 'err');
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'تطبيق على الموقع';
+    }
+  }
+
+  $('admin-push')?.addEventListener('click', () => void publish());
+  document.querySelectorAll('[data-preview-pages]').forEach((b) => b.addEventListener('click', () => {
+    const ed = (window as any).__platoPages;
+    if (typeof ed !== 'function') return;
+    try { localStorage.setItem('plato-preview-pages', JSON.stringify(ed())); } catch {}
+    const rawBase = document.documentElement.dataset.base || '/';
+    const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+    const pageGetter = (window as any).__platoPage;
+    const page = typeof pageGetter === 'function' ? pageGetter() : 'home';
+    window.open(`${base}preview/?page=${encodeURIComponent(page)}`, '_blank', 'noopener');
+  }));
+
+  $('ed-push')?.addEventListener('click', async () => {
+    const btn = $('ed-push') as HTMLButtonElement | null;
+    const ed = (window as any).__platoPages;
+    if (typeof ed !== 'function') return;
+    if (btn) { btn.disabled = true; btn.textContent = 'بننشر…'; }
+    const res = await publishPages(ed());
+    if (btn) { btn.disabled = false; btn.textContent = 'تطبيق على الموقع'; }
+    const st = $('ed-status');
+    if (st) { st.textContent = res.message; st.dataset.state = res.ok ? 'ok' : 'err'; }
+  });
+  document.querySelectorAll('[data-preview]').forEach((b) => b.addEventListener('click', () => previewSite(currentModel(), (b as HTMLElement).dataset.preview || '')));
+  document.querySelectorAll('[data-end-preview]').forEach((b) => b.addEventListener('click', () => { endPreview(); say('اتقفلت المعاينة.', 'ok'); }));
+
+  $('admin-export')?.addEventListener('click', () => {
+    const all = clean({ ...published, ...readLocal(), ...collectFields() });
+    const blob = new Blob([JSON.stringify(all, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'content.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    if (statusEl) statusEl.textContent = 'اتنزّل content.json — ارفعه في public جوه الريبو.';
+  });
+
+  const importInput = $('admin-import') as HTMLInputElement | null;
+  $('admin-import-btn')?.addEventListener('click', () => importInput?.click());
+  importInput?.addEventListener('change', async () => {
+    const file = importInput.files?.[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (data && typeof data === 'object') {
+        writeLocal(clean(data as Record<string, unknown>));
+        await loadPage();
+        if (statusEl) statusEl.textContent = 'اتحمّل الملف واتطبق على الجهاز ده.';
+      }
+    } catch {
+      if (statusEl) statusEl.textContent = 'الملف مش JSON صالح.';
+    }
+  });
+
+  $('admin-reset')?.addEventListener('click', () => {
+    const keys = Object.keys(collectFields());
+    overrides = readLocal();
+    keys.forEach((key) => delete overrides[key]);
+    writeLocal(overrides);
+    void loadPage();
+    if (statusEl) statusEl.textContent = 'الصفحة رجعت للنص الأصلي.';
+  });
+
+  function paintSettings() {
+    const token = $('set-token') as HTMLInputElement | null;
+    const formLink = $('set-form') as HTMLInputElement | null;
+    const open = $('set-open') as HTMLInputElement | null;
+    const close = $('set-close') as HTMLInputElement | null;
+    if (token) token.value = ls.get(TOKEN_KEY) || '';
+    let apps: Record<string, string> = {};
+    try {
+      apps = JSON.parse(ls.get(SETTINGS_KEY) || '{}');
+    } catch {
+      apps = {};
+    }
+    const owner = $('set-owner') as HTMLInputElement | null;
+    const repo = $('set-repo') as HTMLInputElement | null;
+    const branch = $('set-branch') as HTMLInputElement | null;
+    if (owner) owner.value = apps.owner || 'platofamily';
+    if (repo) repo.value = apps.repo || 'website';
+    if (branch) branch.value = apps.branch || 'main';
+    if (formLink) formLink.value = apps.form || '';
+    if (open) open.value = apps.open || '';
+    if (close) close.value = apps.close || '';
+  }
+
+  $('set-save')?.addEventListener('click', async () => {
+    const token = ($('set-token') as HTMLInputElement | null)?.value.trim();
+    const apps = {
+      owner: ($('set-owner') as HTMLInputElement | null)?.value.trim() || 'platofamily',
+      repo: ($('set-repo') as HTMLInputElement | null)?.value.trim() || 'website',
+      branch: ($('set-branch') as HTMLInputElement | null)?.value.trim() || 'main',
+      form: ($('set-form') as HTMLInputElement | null)?.value || '',
+      open: ($('set-open') as HTMLInputElement | null)?.value || '',
+      close: ($('set-close') as HTMLInputElement | null)?.value || '',
+    };
+    if (token !== undefined) ls.set(TOKEN_KEY, token);
+    ls.set(SETTINGS_KEY, JSON.stringify(apps));
+    const st = $('set-status');
+    if (st) st.textContent = 'اتحفظت الإعدادات على الجهاز ده.';
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-tab]').forEach((b) => b.classList.remove('is-on'));
+      btn.classList.add('is-on');
+      const name = btn.dataset.tab || 'content';
+      ['sections', 'content', 'team', 'settings', 'guide'].forEach((tab) => {
+        const el = document.getElementById(`tab-${tab}`);
+        if (el) el.hidden = tab !== name;
+      });
+      if (name === 'settings') paintSettings();
+      if (name === 'team') window.dispatchEvent(new Event('plato:team-open'));
+      if (name === 'sections') window.dispatchEvent(new Event('plato:sections-open'));
+    });
+  });
+</script>
+
+<script>
+  import { teamEditor } from '../scripts/team-admin';
+  import { sectionsEditor } from '../scripts/sections-editor';
+  teamEditor();
+  sectionsEditor();
+</script>

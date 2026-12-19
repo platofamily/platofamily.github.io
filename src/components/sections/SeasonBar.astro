@@ -1,0 +1,24 @@
+---
+import { BASE, season } from '../../data/site';
+
+type Props = { href: string; label: string };
+const { href, label } = Astro.props;
+const u = (p: string) => BASE + p.replace(/^\//, '');
+const state = season.mode;
+const show = state !== 'quiet';
+const text = state === 'soon' ? 'فعالية قادمة' : 'التقديمات مفتوحة';
+---
+
+{
+  show && (
+    <div class="wrap season">
+      <div class={`season__bar season__bar--${state}`}>
+        <span class="season__dot" aria-hidden="true" />
+        <span>{text}</span>
+        <a class="season__link" href={u(href)}>
+          {label}
+        </a>
+      </div>
+    </div>
+  )
+}

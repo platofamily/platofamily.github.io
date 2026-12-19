@@ -1,0 +1,31 @@
+---
+import { BASE } from '../../data/site';
+
+type Item = { kind: string; title: string; count: string; href: string };
+type Props = { anchor?: string; heading: string; items: Item[] };
+const { anchor, heading, items } = Astro.props;
+const u = (p: string) => BASE + p.replace(/^\//, '');
+---
+
+<section class="sec" id={anchor}>
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="ring" aria-hidden="true" />
+      <h2>{heading}</h2>
+      <span class="rule" aria-hidden="true" />
+    </div>
+    <ul class="latest">
+      {
+        items.map((a) => (
+          <li class="latest__row">
+            <a class="latest__link" href={u(a.href)}>
+              <span class="latest__kind">{a.kind}</span>
+              <span class="latest__title">{a.title}</span>
+              <span class="latest__count">{a.count}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

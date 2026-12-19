@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import Lineage from '../components/Lineage.astro';
+import { MODEL } from '../data/model';
+import { archive } from '../data/archive';
+import type { Section as SectionDef } from '../data/sections';
+
+const sections: SectionDef[] = MODEL.archive;
+---
+
+<Base title="PLATO — أرشيف PLATO" description="أسرة PLATO تعتبر من أقدم الأسر الطلابية في كلية الآداب، وبدايتها كانت سنة 2015، ومن وقتها ولحد النهارده والأسرة مستمرة، وبيتعاقب عليها أجيال مختلفة.">
+  <PageHead title="أرشيف PLATO" kicker={archive.title} />
+  {sections.map((section) =>
+    section.type === 'generations'
+      ? <Lineage heading={section.heading} note={section.note} items={section.items} />
+      : <Section section={section} />
+  )}
+  <script>
+    import '../scripts/team-render';
+  </script>
+</Base>

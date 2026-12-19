@@ -1,0 +1,12 @@
+---
+import { slogans } from '../data/slogans';
+
+type Props = { id: keyof typeof slogans };
+const { id } = Astro.props;
+const s = slogans[id];
+---
+
+<figure class="slogan">
+  <blockquote class="slogan__text">{s.text}</blockquote>
+  <figcaption class="slogan__by">{s.by}</figcaption>
+</figure>

@@ -1,0 +1,29 @@
+---
+import Photo from '../Photo.astro';
+
+type Props = { anchor?: string; heading: string; photos: string[]; total?: number };
+const { anchor, heading, photos, total } = Astro.props;
+---
+
+<section class="sec exams" id={anchor}>
+  <div class="wrap">
+    <div class="sec__head sec__head--big">
+      <span class="ring" aria-hidden="true" />
+      <h2>{heading}</h2>
+      <span class="rule" aria-hidden="true" />
+    </div>
+    {photos.length > 1 ? (
+      <>
+        <p class="exams__count">{total ?? photos.length} صورة من شغل الأسرة في أيام الامتحانات</p>
+        <div class="exams__mosaic">
+          {photos.map((src, i) => <Photo src={src} class={`exams__ph exams__ph--${i % 5}`} alt="" />)}
+        </div>
+      </>
+    ) : (
+      <div class="exams__single">
+        <p class="exams__count">{total ?? photos.length} صورة من شغل الأسرة في أيام الامتحانات</p>
+        {photos.map((src) => <Photo src={src} class="exams__ph exams__ph--single" alt="" />)}
+      </div>
+    )}
+  </div>
+</section>

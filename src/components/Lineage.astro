@@ -1,0 +1,37 @@
+---
+import type { Generation } from '../data/content';
+
+type Props = { heading: string; note?: string; items: Generation[] };
+const { heading, note, items } = Astro.props;
+const rows = [...items].reverse();
+---
+
+<section class="sec" id="timeline">
+  <div class="wrap">
+    <div class="sec__head sec__head--big">
+      <h2>{heading}</h2>
+      <span class="rule" aria-hidden="true" />
+    </div>
+
+    <ol class="lin">
+      {
+        rows.map((g) => (
+          <li class={`lin__row${g.current ? ' is-current' : ''}`}>
+            <span class="lin__node" aria-hidden="true" />
+            <span class="lin__year">{g.yearTo ? <bdi dir="ltr">{g.yearFrom} و {g.yearTo}</bdi> : <bdi>{g.yearFrom}</bdi>}</span>
+            <span class="lin__person">
+              <b>{g.head}</b>
+              <small>مقرر الأسرة</small>
+            </span>
+            <span class="lin__person lin__person--vice">
+              <b>{g.vice}</b>
+              <small>نائب مقرر الأسرة</small>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+
+    {note && <p class="shelf__note">{note}</p>}
+  </div>
+</section>

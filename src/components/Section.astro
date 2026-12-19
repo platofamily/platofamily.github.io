@@ -1,0 +1,56 @@
+---
+import CardGrid from './sections/CardGrid.astro';
+import ContactList from './sections/ContactList.astro';
+import ApplyBlock from './sections/ApplyBlock.astro';
+import FarewellBlock from './sections/FarewellBlock.astro';
+import SloganBlock from './sections/SloganBlock.astro';
+import NatureBlock from './sections/NatureBlock.astro';
+import TextBlock from './sections/TextBlock.astro';
+import NumbersBlock from './sections/NumbersBlock.astro';
+import FinaleBlock from './sections/FinaleBlock.astro';
+import PosterGrid from './sections/PosterGrid.astro';
+import BranchMatcherBlock from './sections/BranchMatcherBlock.astro';
+import AlbumGrid from './sections/AlbumGrid.astro';
+import PhotoFlow from './sections/PhotoFlow.astro';
+import VideoBlock from './sections/VideoBlock.astro';
+import ExamMosaic from './sections/ExamMosaic.astro';
+import StageList from './sections/StageList.astro';
+import LatestList from './sections/LatestList.astro';
+import ShelfHero from './sections/ShelfHero.astro';
+import GenerationsTimeline from './sections/GenerationsTimeline.astro';
+import PullQuote from './sections/PullQuote.astro';
+import Mosaic from './sections/Mosaic.astro';
+import HeroBlock from './sections/HeroBlock.astro';
+import PullLines from './sections/PullLines.astro';
+import SeasonBar from './sections/SeasonBar.astro';
+import Doors from './sections/Doors.astro';
+
+type Props = { section: { type: string; [key: string]: unknown } };
+const { section } = Astro.props;
+---
+
+{section.type === 'cardGrid' && <CardGrid {...section} id={section.anchor} />}
+{section.type === 'contactList' && <ContactList {...section} id={section.anchor} />}
+{section.type === 'applyBlock' && <ApplyBlock {...section} />}
+{section.type === 'farewellBlock' && <FarewellBlock {...section} />}
+{section.type === 'slogan' && <SloganBlock {...section} />}
+{section.type === 'natureBlock' && <NatureBlock {...section} />}
+{section.type === 'textBlock' && <TextBlock {...section} />}
+{section.type === 'numbers' && <NumbersBlock {...section} />}
+{section.type === 'finale' && <FinaleBlock {...section} />}
+{section.type === 'posterGrid' && <PosterGrid {...section} />}
+{section.type === 'branchMatcher' && <BranchMatcherBlock />}
+{section.type === 'albumGrid' && <AlbumGrid {...section} />}
+{section.type === 'photoFlow' && <PhotoFlow {...section} />}
+{section.type === 'videoBlock' && <VideoBlock {...section} />}
+{section.type === 'examMosaic' && <ExamMosaic {...section} />}
+{section.type === 'stageList' && <StageList {...section} />}
+{section.type === 'latestList' && <LatestList {...section} />}
+{section.type === 'shelfHero' && <ShelfHero {...section} />}
+{section.type === 'generations' && <GenerationsTimeline {...section} />}
+{section.type === 'pullQuote' && <PullQuote {...section} />}
+{section.type === 'mosaic' && <Mosaic {...section} />}
+{section.type === 'hero' && <HeroBlock {...section} />}
+{section.type === 'pullLines' && <PullLines {...section} />}
+{section.type === 'seasonBar' && <SeasonBar {...section} />}
+{section.type === 'doors' && <Doors {...section} />}

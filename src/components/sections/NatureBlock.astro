@@ -1,0 +1,11 @@
+---
+type Props = { anchor?: string; label: string; line: string };
+const { anchor, label, line } = Astro.props;
+---
+
+<section class="sec sec--flush" id={anchor}>
+  <div class="wrap nature">
+    <h2 class="nature__label">{label}</h2>
+    <p class="nature__line">{line}</p>
+  </div>
+</section>

@@ -1,0 +1,129 @@
+---
+import '../styles/identity.css';
+import '../styles/site.css';
+import '../styles/preloader.css';
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import BottomBar from '../components/BottomBar.astro';
+import Footer from '../components/Footer.astro';
+import SearchPanel from '../components/SearchPanel.astro';
+import AdminDialog from '../components/AdminDialog.astro';
+import Preloader from '../components/Preloader.astro';
+import SiteNav from '../components/SiteNav.astro';
+import PageNav from '../components/PageNav.astro';
+import { BASE, site } from '../data/site';
+
+type Props = { title?: string; description?: string; footer?: boolean; preloader?: boolean; content?: boolean; dock?: boolean; nav?: boolean };
+const {
+  title = 'PLATO',
+  description = 'الموقع الرسمي لأسرة PLATO — قسم الفلسفة، كلية الآداب، جامعة الإسكندرية.',
+  footer = true,
+  preloader = false,
+  content = true,
+  dock = true,
+  nav = true,
+} = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/$/, '');
+const canonical = `${site}${path}/`;
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="day" data-base={BASE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f3eee4" />
+    <link rel="icon" href={`${BASE}favicon.svg`} type="image/svg+xml" />
+
+    {/* المشاركة: عنوان ووصف وصورة لكل صفحة */}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PLATO" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site}${BASE}og.jpg`} />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site}${BASE}og.jpg`} />
+
+    <link rel="sitemap" type="application/xml" href={`${BASE}sitemap.xml`} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${site}${BASE}#org`,
+          name: 'PLATO',
+          alternateName: 'أسرة PLATO',
+          url: `${site}${BASE}`,
+          logo: `${site}${BASE}assets/logo/plato-mark-2048.png`,
+          image: `${site}${BASE}og.jpg`,
+          description: 'أسرة طلابية في قسم الفلسفة، كلية الآداب، جامعة الإسكندرية.',
+          parentOrganization: { '@type': 'CollegeOrUniversity', name: 'جامعة الإسكندرية' },
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${site}${BASE}#site`,
+          url: `${site}${BASE}`,
+          name: 'PLATO',
+          inLanguage: 'ar',
+          publisher: { '@id': `${site}${BASE}#org` },
+        },
+      ],
+    })} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Color+Emoji&display=swap"
+    />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('plato-theme');
+          var mode = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+          document.documentElement.setAttribute('data-theme', mode);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'day');
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    {preloader && <Preloader />}
+    <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+    <Header />
+    <Sidebar />
+    <main id="main">
+      {nav && <SiteNav />}
+      <slot />
+      {nav && <PageNav />}
+    </main>
+    {footer && <Footer />}
+    {dock && <BottomBar />}
+    <SearchPanel />
+    <AdminDialog />
+    <div class="theme-toast" id="theme-toast" aria-hidden="true"><span></span></div>
+
+    <script>
+      import '../scripts/app';
+    </script>
+    {content && (
+      <script>
+        import '../scripts/content';
+      </script>
+    )}
+  </body>
+</html>

@@ -1,0 +1,47 @@
+---
+import { BASE } from '../data/site';
+import { cleanPath, crumbsFor, tabsFor } from '../data/nav';
+
+const path = cleanPath(Astro.url.pathname, BASE);
+const crumbs = crumbsFor(path);
+const tabs = tabsFor(path);
+// التابات تنقّل بس: مانعرضش تاب الصفحة الحالية لأنه مكرر مع h1.
+const navTabs = tabs.filter((t) => t.href !== path);
+const u = (p: string) => `${BASE}${p.replace(/^\//, '')}`;
+---
+
+{
+  (crumbs.length > 0 || tabs.length > 0) && (
+    <div class="navbar">
+      <div class="wrap">
+        {crumbs.length > 0 && (
+          <nav class="crumbs" aria-label="مسار الصفحة">
+            <ol>
+              {crumbs.map((c, i) => (
+                <li>
+                  {i === crumbs.length - 1 ? (
+                    <span aria-current="page">{c.label}</span>
+                  ) : (
+                    <>
+                      <a href={u(c.href)}>{c.label}</a>
+                      <span class="crumbs__sep" aria-hidden="true">/</span>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        {navTabs.length > 0 && (
+          <nav class="tabs" aria-label="صفحات القسم">
+            {navTabs.map((t) => (
+              <a href={u(t.href)} aria-current={t.href === path ? 'page' : undefined}>
+                {t.label}
+              </a>
+            ))}
+          </nav>
+        )}
+      </div>
+    </div>
+  )
+}

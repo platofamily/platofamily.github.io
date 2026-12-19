@@ -1,0 +1,53 @@
+---
+import ShareButton from '../ShareButton.astro';
+
+type Props = { title: string; line: string; shareTitle: string; open: boolean; closedText: string };
+const { title, line, shareTitle, open, closedText } = Astro.props;
+---
+
+<section class="apply">
+  <div class="wrap apply__inner">
+    <span class="ring" aria-hidden="true"></span>
+    <h1 class="apply__title">{title}</h1>
+    <p class="apply__line">{line}</p>
+    <ShareButton title={shareTitle} />
+    <div class="apply__slot" data-apply-slot hidden>
+      <iframe class="apply__frame" data-apply-frame title="فورم التقديم" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    </div>
+    <p class="apply__closed" data-apply-closed>{closedText}</p>
+  </div>
+</section>
+
+<script>
+  const slot = document.querySelector<HTMLElement>('[data-apply-slot]');
+  const frame = document.querySelector<HTMLIFrameElement>('[data-apply-frame]');
+  const closed = document.querySelector<HTMLElement>('[data-apply-closed]');
+  const readLocalForm = () => {
+    try {
+      const apps = JSON.parse(localStorage.getItem('plato-apps') || '{}');
+      return typeof apps.form === 'string' ? apps.form.trim() : '';
+    } catch {
+      return '';
+    }
+  };
+  const readPublishedForm = async () => {
+    const raw = document.documentElement.dataset.base || '/';
+    const base = raw.endsWith('/') ? raw : `${raw}/`;
+    try {
+      const res = await fetch(`${base}content.json`, { cache: 'no-cache' });
+      if (!res.ok) return '';
+      const data = await res.json();
+      const value = data?.['apply:form'];
+      return typeof value === 'string' ? value.trim() : '';
+    } catch {
+      return '';
+    }
+  };
+  void (async () => {
+    const url = readLocalForm() || (await readPublishedForm());
+    if (!url || !slot || !frame) return;
+    frame.src = url;
+    slot.hidden = false;
+    if (closed) closed.hidden = true;
+  })();
+</script>

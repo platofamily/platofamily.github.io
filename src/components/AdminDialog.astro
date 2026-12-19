@@ -1,0 +1,11 @@
+---
+import { BASE } from '../data/site';
+---
+
+<dialog class="dialog" id="admin-dialog" aria-labelledby="admin-dialog-text">
+  <p id="admin-dialog-text">القسم ده للمشرفين بس. لو مش من فريق الإدارة، اقفل النافذة وكمّل تصفّح الموقع.</p>
+  <div class="dialog__actions">
+    <a class="btn btn--solid" href={`${BASE}admin`}>أنا مشرف</a>
+    <button class="btn btn--ghost" type="button" data-admin-close>إلغاء</button>
+  </div>
+</dialog>

@@ -1,0 +1,69 @@
+---
+type Para = { text: string; q?: boolean; link?: { phrase: string; href: string } };
+type Props = {
+  anchor?: string;
+  heading?: string;
+  paragraphs: Para[];
+  sectionClass?: string;
+  proseClass?: string;
+  wrapClass?: string;
+  q?: string;
+  single?: boolean;
+  firstClass?: string;
+};
+const {
+  anchor,
+  heading,
+  paragraphs,
+  sectionClass = 'sec',
+  proseClass = 'prose',
+  wrapClass = 'wrap',
+  q,
+  single = false,
+  firstClass,
+} = Astro.props;
+
+function para(p: Para, i: number) {
+  const cls = i === 0 ? firstClass : undefined;
+  if (p.q) return { cls: 'about__q', text: p.text, link: undefined };
+  const at = p.link ? p.text.indexOf(p.link.phrase) : -1;
+  return { cls, text: p.text, link: at >= 0 ? { ...p.link!, at } : undefined };
+}
+---
+
+<section class={sectionClass} id={anchor}>
+  <div class={wrapClass}>
+    {q && <p class="about__q">{q}</p>}
+    {
+      heading && (
+        <div class="sec__head">
+          <span class="ring" aria-hidden="true" />
+          <h2>{heading}</h2>
+          <span class="rule" aria-hidden="true" />
+        </div>
+      )
+    }
+    {
+      single ? (
+        <p class={proseClass}>{paragraphs[0]?.text}</p>
+      ) : (
+        <div class={proseClass}>
+          {paragraphs.map((p, i) => {
+            const r = para(p, i);
+            return r.link ? (
+              <p class={r.cls}>
+                {r.text.slice(0, r.link.at)}
+                <a class="prose__link" href={r.link.href} target="_blank" rel="noopener">
+                  {r.link.phrase}
+                </a>
+                {r.text.slice(r.link.at + r.link.phrase.length)}
+              </p>
+            ) : (
+              <p class={r.cls}>{r.text}</p>
+            );
+          })}
+        </div>
+      )
+    }
+  </div>
+</section>

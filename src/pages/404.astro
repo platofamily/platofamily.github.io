@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { BASE } from '../data/site';
+---
+
+<Base title="PLATO — الصفحة مش موجودة">
+  <section class="notfound">
+    <div class="wrap notfound__inner">
+      <span class="notfound__ring" aria-hidden="true"></span>
+      <h1 class="notfound__title">الصفحة مش موجودة</h1>
+      <div class="notfound__cta">
+        <a class="btn btn--solid" href={BASE}>الرئيسية</a>
+        <a class="btn btn--ghost" href={`${BASE}archive`}>الأرشيف</a>
+      </div>
+      <a class="notfound__hint" href={`${BASE}philosophy`}>
+        <span>قسم الفلسفة</span>
+        <Icon name="arrow" size={15} />
+      </a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { covers } from '../data/media';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import { followCards } from '../data/content';
+import type { Section as SectionDef } from '../data/sections';
+import { MODEL } from '../data/model';
+
+const photos = [covers.page, ...covers.levels];
+
+const sections: SectionDef[] = MODEL.join;
+---
+
+<Base title="PLATO — خليك معانا" description="الصفحة الرسمية للأسرة، جروب المستوى الأول، جروب المستوى الثاني، جروب المستوى الثالث، جروب المستوى الرابع.">
+  <PageHead title="خليك معانا" />
+  {sections.map((section) => <Section section={section} />)}
+</Base>

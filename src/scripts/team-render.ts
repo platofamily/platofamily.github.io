@@ -1,0 +1,57 @@
+/* يرسم «لمحة الأجيال» و«الأجيال والقيادات» من ملف البيانات المنشور أو من المعاينة. */
+import { resolveSiteData, type Generation } from './site-data';
+
+const yearHtml = (g: any) =>
+  g.yearTo ? `<bdi dir="ltr">${esc(g.yearFrom)} و ${esc(g.yearTo)}</bdi>` : `<bdi>${esc(g.yearFrom || '')}</bdi>`;
+
+const esc = (s: string) =>
+  (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+export async function renderGenerations() {
+  const strip = document.querySelector('.hthread__list');
+  const list = document.querySelector('#timeline .lin');
+  const headYear = document.querySelector('.shelf-hero__year');
+  const headNames = document.querySelector('.shelf-hero__names');
+  if (!strip && !list) return;
+
+  const { data, preview } = await resolveSiteData();
+  const gens: Generation[] = (data.generations || []).filter((g) => g && (g.yearFrom || g.head));
+  if (!gens.length) return;
+  const rows = [...gens].reverse();
+
+  if (strip) {
+    strip.innerHTML = rows
+      .map(
+        (g) =>
+          `<li class="hthread__item${g.current ? ' is-current' : ''}"><span class="hthread__node">${yearHtml(g)}</span><span class="hthread__name">${esc(g.head)}</span></li>`
+      )
+      .join('');
+  }
+
+  if (list) {
+    list.innerHTML = rows
+      .map(
+        (g) =>
+          `<li class="lin__row${g.current ? ' is-current' : ''}"><span class="lin__node" aria-hidden="true"></span><span class="lin__year">${yearHtml(g)}</span><span class="lin__person"><b>${esc(g.head)}</b><small>مقرر الأسرة</small></span><span class="lin__person lin__person--vice"><b>${esc(
+            g.vice
+          )}</b><small>نائب مقرر الأسرة</small></span></li>`
+      )
+      .join('');
+  }
+
+  const current = gens.find((g) => g.current) || gens[gens.length - 1];
+  if (current && headYear && headNames) {
+    headYear.innerHTML = yearHtml(current);
+    headNames.textContent = `${current.head} — ${current.vice}`;
+  }
+
+  if (preview) {
+    const bar = document.createElement('div');
+    bar.className = 'preview-bar';
+    bar.textContent = 'معاينة — التعديلات دي لسه مش منشورة';
+    document.body.appendChild(bar);
+    document.body.classList.add('is-preview');
+  }
+}
+
+void renderGenerations();

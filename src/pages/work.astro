@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import { exams } from '../data/media';
+import { work } from '../data/work';
+import { activities } from '../data/content';
+import type { Section as SectionDef } from '../data/sections';
+import { MODEL } from '../data/model';
+
+const sections: SectionDef[] = MODEL.work;
+---
+
+<Base title="PLATO — بنعمل ايه" description="إحنا مسؤولين عن تنظيم وإقامة الإيفنتات والندوات والورش المختلفة، وبنحب دايمًا نقدم أفكار جديدة ومختلفة تخلي كل فعالية ليها طابعها الخاص.">
+  <PageHead title="بنعمل ايه" />
+  {sections.map((section) => <Section section={section} />)}
+</Base>

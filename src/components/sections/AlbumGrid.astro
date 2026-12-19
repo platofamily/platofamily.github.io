@@ -1,0 +1,37 @@
+---
+import Photo from '../Photo.astro';
+
+type Props = { id?: string; anchor?: string; flush?: boolean; heading?: string; items: { title: string; count: string | number; cover: string; href?: string }[] };
+const { id: secId, anchor, flush, heading, items } = Astro.props;
+const sid = anchor ?? secId;
+---
+
+<section class={`sec${flush ? ' sec--flush' : ''}`} id={sid}>
+  <div class="wrap">
+    {heading && (
+      <div class="sec__head">
+        <span class="ring" aria-hidden="true" />
+        <h2>{heading}</h2>
+        <span class="rule" aria-hidden="true" />
+      </div>
+    )}
+    <div class="albums">
+      {
+        items.map((a) => {
+          const inner = (
+            <>
+              <Photo src={a.cover} class="album-card__cover" alt={a.title} />
+              <div class="album-card__body">
+                <h3 class="album-card__title">{a.title}</h3>
+                <span class="album-card__count">{a.count}</span>
+              </div>
+            </>
+          );
+          return a.href
+            ? <a class="album-card album-card--link" href={a.href}>{inner}</a>
+            : <article class="album-card">{inner}</article>;
+        })
+      }
+    </div>
+  </div>
+</section>

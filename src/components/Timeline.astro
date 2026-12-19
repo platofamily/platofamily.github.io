@@ -1,0 +1,21 @@
+---
+import type { Generation } from '../data/content';
+
+type Props = { items: Generation[] };
+const { items } = Astro.props;
+---
+
+<ol class="tl">
+  {
+    items.map((g) => (
+      <li class={`tl__item${g.current ? ' tl__item--current' : ''}`}>
+        <span class="tl__dot" aria-hidden="true" />
+        <span class="tl__year">{g.year}</span>
+        <div class="tl__card">
+          <div class="tl__row"><span>مقرر الأسرة</span><b>{g.head}</b></div>
+          <div class="tl__row"><span>نائب مقرر الأسرة</span><b>{g.vice}</b></div>
+        </div>
+      </li>
+    ))
+  }
+</ol>

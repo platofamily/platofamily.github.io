@@ -1,0 +1,18 @@
+---
+import { BASE } from '../data/site';
+
+type Props = {
+  src: string;
+  alt?: string;
+  class?: string;
+  ratio?: string;
+  eager?: boolean;
+};
+
+const { src, alt = '', class: cls = '', ratio, eager = false } = Astro.props;
+const url = /^https?:/.test(src) ? src : `${BASE}assets/${src}`;
+---
+
+<div class:list={['photo', cls]} style={ratio ? `aspect-ratio:${ratio}` : undefined}>
+  <img src={url} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</div>

@@ -1,0 +1,37 @@
+---
+import { BASE } from '../../data/site';
+
+type Props = { id?: string; anchor?: string; heading: string; videos: { src: string; poster: string; title: string; note: string }[] };
+const { id: secId, anchor, heading, videos } = Astro.props;
+const sid = anchor ?? secId;
+---
+
+<section class="sec" id={sid}>
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="ring" aria-hidden="true" />
+      <h2>{heading}</h2>
+      <span class="rule" aria-hidden="true" />
+    </div>
+    <div class="videos">
+      {
+        videos.map((v) => (
+          <figure class="video">
+            <video
+              class="video__el"
+              controls
+              playsinline
+              preload="none"
+              poster={`${BASE}assets/${v.poster}`}
+              src={`${BASE}assets/${v.src}`}
+            />
+            <figcaption class="video__cap">
+              <span class="video__title">{v.title}</span>
+              <span class="video__note">{v.note}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

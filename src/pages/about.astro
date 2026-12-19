@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import { about } from '../data/about';
+import { foundingYear, iftarCount, shubabCount, studyYears } from '../data/content';
+import { buildDate } from '../data/site';
+import type { Section as SectionDef } from '../data/sections';
+import { MODEL } from '../data/model';
+
+const yearsServing = buildDate.getFullYear() - foundingYear;
+
+const sections: SectionDef[] = MODEL.about;
+---
+
+<Base title="PLATO — احنا مين" description="إحنا مجموعة من طلاب قسم الفلسفة من جميع الفرق الدراسية، جمعنا حبنا للنشاط ورغبتنا إننا نعمل حاجة مختلفة ومميزة.">
+  <PageHead title="احنا مين" kicker={about.title} />
+  {sections.map((section) => <Section section={section} />)}
+</Base>

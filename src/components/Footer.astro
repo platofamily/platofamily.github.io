@@ -1,0 +1,59 @@
+---
+import LogoMark from './LogoMark.astro';
+import { sections, BASE, buildDate } from '../data/site';
+import { footer } from '../data/content';
+
+const u = (p: string) => BASE + p.replace(/^\//, '');
+const updated = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(buildDate);
+const year = buildDate.getFullYear();
+// خانة شهد وليد: الاسم دايمًا، والسطر التاني اختياري (تصميم/إشراف…) لحد ما يتأكد.
+const sign = { name: 'شهد وليد', label: '', facebook: 'https://facebook.com/shahd.walid.911062', whatsapp: 'https://wa.me/201274574555' };
+---
+
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="footer__gold-line"></div>
+
+    <div class="footer__inner">
+      <div>
+        <div class="footer__brand">
+          <LogoMark size={32} cls="site-header__mark" />
+          <span class="wordmark">PLATO</span>
+        </div>
+        <p class="footer__line">{footer.line1}</p>
+        <p class="footer__line">{footer.line2}</p>
+        <p class="footer__line">{footer.line3}</p>
+        <p class="footer__rights">
+          {footer.rightsBefore}<span class="footer__name">{footer.rightsName}</span>
+        </p>
+        <p class="footer__current">{footer.current}</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="روابط سريعة">
+        <h2 class="footer__nav-h">روابط سريعة</h2>
+        {
+          sections.map((s) => (
+            <a href={u(s.href)}>{s.label}</a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="footer__sign">
+      <p class="footer__sign-name">{sign.name}</p>
+      {sign.label && <p class="footer__sign-label">{sign.label}</p>}
+      <p class="footer__sign-links">
+        <a href={sign.facebook} target="_blank" rel="noopener">فيسبوك</a>
+        <a href={sign.whatsapp} target="_blank" rel="noopener">واتساب</a>
+      </p>
+    </div>
+
+    <div class="footer__bottom">
+      <span dir="ltr">© {year} PLATO</span>
+    </div>
+  </div>
+</footer>

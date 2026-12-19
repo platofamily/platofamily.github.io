@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="PLATO — معاينة" description="معاينة التعديلات قبل النشر" dock={false} nav={false}>
+  <div class="preview-bar preview-bar--static">معاينة — التعديلات دي لسه مش منشورة</div>
+  <div class="navbar">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="مسار الصفحة">
+        <ol>
+          <li><a href="/website/">الرئيسية</a><span class="crumbs__sep" aria-hidden="true">/</span></li>
+          <li><span aria-current="page" id="pv-crumb">معاينة</span></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+        <div class="page-head__row">
+          <h1 class="page-head__title" id="pv-title">معاينة</h1>
+        </div>
+      </div>
+    </header>
+    <div class="wrap pv" id="pv-root"></div>
+  </main>
+  <script>
+    import '../scripts/preview-render';
+  </script>
+</Base>

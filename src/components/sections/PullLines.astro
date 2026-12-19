@@ -1,0 +1,12 @@
+---
+type Props = { label: string; lines: string[]; hero?: boolean };
+const { label, lines, hero = false } = Astro.props;
+---
+
+<section class={`pull${hero ? ' pull--hero' : ''}`} aria-label={label}>
+  <div class="wrap">
+    <p class="pull__text">
+      {lines.map((line) => <span class="pull__line">{line}</span>)}
+    </p>
+  </div>
+</section>

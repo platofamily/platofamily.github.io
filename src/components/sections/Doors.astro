@@ -1,0 +1,24 @@
+---
+import Icon from '../Icon.astro';
+import { BASE } from '../../data/site';
+
+type Door = { title: string; href: string; join?: boolean };
+type Props = { label: string; doors: Door[] };
+const { label, doors } = Astro.props;
+const u = (p: string) => BASE + p.replace(/^\//, '');
+---
+
+<section class="doors" aria-label={label}>
+  <div class="wrap">
+    <nav class="doors__list">
+      {
+        doors.map((d) => (
+          <a class={`door${d.join ? ' door--join' : ''}`} href={u(d.href)}>
+            <span class="door__title">{d.title}</span>
+            <span class="door__go" aria-hidden="true"><Icon name="arrow" size={22} /></span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</section>
