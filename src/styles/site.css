@@ -55,7 +55,8 @@
   font-size: var(--t-5);
   letter-spacing: .34em;
   padding-inline-start: .34em;
-  color: var(--logo);
+  /* PLATO في الهيدر: أسود في النهاري، فاتح في الليلي. الشعار نفسه فضل أحمر. */
+  color: var(--ink);
 }
 
 .site-header__actions {
@@ -3372,3 +3373,29 @@ body.is-preview { padding-block-start: 34px; }
   cursor: pointer;
 }
 .bye__back:hover { border-block-end-color: var(--gold); }
+
+/* نتائج البحث: صف لكل مطابقة، وتحته مسار المكان */
+.search__row { display: grid; gap: 4px; padding: 12px 2px; border-block-start: 1px solid var(--rule-soft); }
+.search__results li:first-child .search__row { border-block-start: 0; }
+.search__hit { font-family: var(--font-head); font-size: var(--t-5); color: var(--ink); line-height: 1.5; }
+.search__hit mark { background: color-mix(in srgb, var(--gold) 34%, transparent); color: inherit; padding: 0 1px; border-radius: 2px; }
+.search__where { font-size: var(--t-7); color: var(--muted); }
+.search__results { overflow-y: auto; max-height: 60vh; }
+.is-search-hit { animation: searchHit 1.8s var(--ease); }
+@keyframes searchHit {
+  0%, 60% { box-shadow: inset 3px 0 0 var(--gold); background: color-mix(in srgb, var(--gold) 8%, transparent); }
+  100% { box-shadow: inset 3px 0 0 transparent; background: transparent; }
+}
+
+/* رجوع للموقع من شاشة دخول الإدارة */
+.admin__back {
+  display: inline-block; margin-block-start: 14px;
+  font-size: var(--t-7); color: var(--muted); text-decoration: none;
+  border-block-end: 1px solid color-mix(in srgb, var(--muted) 40%, transparent);
+  padding-block-end: 1px;
+}
+.admin__back:hover, .admin__back:focus-visible { color: var(--ink); border-block-end-color: var(--gold); }
+
+/* الهيدر في الليلي: PLATO والشعار أبيض ناصع، مش كريمي */
+html[data-theme="night"] .site-header__brand { color: #ffffff; }
+html[data-theme="night"] .site-header .site-header__mark { color: #ffffff; }

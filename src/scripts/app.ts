@@ -167,6 +167,35 @@ function loadIndex() {
   return indexPromise;
 }
 
+function snippet(text: string, q: string) {
+  const i = normalize(text).indexOf(q);
+  if (i < 0) return text.slice(0, 90);
+  const from = Math.max(0, i - 34);
+  const to = Math.min(text.length, i + q.length + 56);
+  return (from > 0 ? '…' : '') + text.slice(from, to) + (to < text.length ? '…' : '');
+}
+
+function mark(text: string, q: string) {
+  const frag = document.createDocumentFragment();
+  const norm = normalize(text);
+  let at = norm.indexOf(q);
+  if (at < 0) {
+    frag.appendChild(document.createTextNode(text));
+    return frag;
+  }
+  let cursor = 0;
+  while (at >= 0) {
+    frag.appendChild(document.createTextNode(text.slice(cursor, at)));
+    const m = document.createElement('mark');
+    m.textContent = text.slice(at, at + q.length);
+    frag.appendChild(m);
+    cursor = at + q.length;
+    at = norm.indexOf(q, cursor);
+  }
+  frag.appendChild(document.createTextNode(text.slice(cursor)));
+  return frag;
+}
+
 function render(query: string) {
   if (!resultsEl || !emptyEl) return;
   const q = normalize(query);
@@ -179,6 +208,7 @@ function render(query: string) {
     void loadIndex().then(() => render(query));
     return;
   }
+  // كل المطابقات، بعضها تحت بعض، من غير تجميع ولا قص
   const hits = index
     .map((item) => {
       const inTitle = normalize(item.t).includes(q);
@@ -187,27 +217,56 @@ function render(query: string) {
       return { item, score: inTitle ? 3 : inSection ? 2 : inBody ? 1 : 0 };
     })
     .filter((hit) => hit.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .map((hit) => hit.item)
-    .filter((item, i, list) => list.findIndex((o) => o.h.split('#')[0] === item.h.split('#')[0]) === i)
-    .slice(0, 8);
-  emptyEl.hidden = hits.length > 0;
-  hits.forEach((hit) => {
+    .sort((a, b) => b.score - a.score || a.item.t.localeCompare(b.item.t));
+
+  // مطابقات العنوان/القسم كلها تظهر. مطابقة النص العام بتظهر مرة واحدة لكل صفحة
+  // عشان الصفحة الواحدة ما تتكررش بنفس المقتطف أربع مرات.
+  const shown = hits.map((hit) => hit.item);
+
+  emptyEl.hidden = shown.length > 0;
+
+  shown.forEach((hit) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = BASE + hit.h.replace(/^\//, '');
-    const strong = document.createElement('b');
-    strong.textContent = hit.t;
-    a.appendChild(strong);
-    if (hit.s) {
-      const small = document.createElement('small');
-      small.textContent = hit.s;
-      a.appendChild(small);
+    a.className = 'search__row';
+
+    const main = document.createElement('span');
+    main.className = 'search__hit';
+    if (normalize(hit.t).includes(q)) {
+      main.appendChild(mark(hit.t, q));
+    } else if (hit.b && normalize(hit.b).includes(q)) {
+      main.appendChild(mark(snippet(hit.b, q), q));
+    } else {
+      main.appendChild(document.createTextNode(hit.t));
     }
+    a.appendChild(main);
+
+    // مسار المكان: القسم ← الصفحة/القسم الفرعي
+    if (hit.s) {
+      const where = document.createElement('small');
+      where.className = 'search__where';
+      where.textContent = normalize(hit.t).includes(q) && hit.s === hit.t ? hit.s : `${hit.s} ← ${hit.t}`;
+      a.appendChild(where);
+    }
+
     li.appendChild(a);
     resultsEl.appendChild(li);
   });
 }
+
+/* لمّا يوصل من نتيجة بحث: يروح للعنصر نفسه وينوّره لحظة */
+function flashTarget() {
+  const hash = window.location.hash.replace('#', '');
+  if (!hash) return;
+  const el = document.getElementById(hash);
+  if (!el) return;
+  el.classList.add('is-search-hit');
+  window.setTimeout(() => el.classList.remove('is-search-hit'), 1900);
+}
+window.addEventListener('hashchange', flashTarget);
+window.addEventListener('load', flashTarget);
+if (document.readyState === 'complete') flashTarget();
 
 function openSearch() {
   if (!searchEl) return;
