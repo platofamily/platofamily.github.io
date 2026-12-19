@@ -3171,6 +3171,10 @@ h1:not(.wordmark), h2, h3, h4, .gt__node, .num__label { letter-spacing: normal !
   background: var(--gold); border-color: var(--gold); color: #221b10;
   font-size: .92rem; padding: 7px 14px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 18%, transparent);
 }
+/* سنتان مدمجتان في شيب واحد: الواو بينهما، بخط عربي، واتجاه ثابت لا يتأثر بالـRTL */
+.yrs { display: inline-flex; align-items: baseline; gap: .3em; direction: ltr; unicode-bidi: isolate; }
+.yrs__waw { font-family: var(--font-body); font-weight: 500; }
+
 .hthread__name { font-size: .72rem; color: var(--muted); white-space: nowrap; }
 .hthread__item.is-current .hthread__name { color: var(--ink); font-size: .8rem; }
 @media (max-width: 759px) {

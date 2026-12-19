@@ -2,7 +2,9 @@
 import { resolveSiteData, type Generation } from './site-data';
 
 const yearHtml = (g: any) =>
-  g.yearTo ? `<bdi dir="ltr">${esc(g.yearFrom)} و ${esc(g.yearTo)}</bdi>` : `<bdi>${esc(g.yearFrom || '')}</bdi>`;
+  g.yearTo
+    ? `<span class="yrs" dir="ltr"><bdi>${esc(g.yearFrom)}</bdi><span class="yrs__waw">و</span><bdi>${esc(g.yearTo)}</bdi></span>`
+    : `<bdi>${esc(g.yearFrom || '')}</bdi>`;
 
 const esc = (s: string) =>
   (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

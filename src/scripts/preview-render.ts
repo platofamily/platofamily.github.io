@@ -62,7 +62,7 @@ function renderSection(s: Sec): string {
     case 'shelfHero': {
       const items = (s.items || []).slice().reverse();
       const yearHtml = (g: any) =>
-        g.yearTo ? `<bdi>${esc(g.yearFrom)}</bdi> و <bdi>${esc(g.yearTo)}</bdi>` : `<bdi>${esc(g.yearFrom || g.year || '')}</bdi>`;
+        g.yearTo ? `<span class="yrs" dir="ltr"><bdi>${esc(g.yearFrom)}</bdi><span class="yrs__waw">و</span><bdi>${esc(g.yearTo)}</bdi></span>` : `<bdi>${esc(g.yearFrom || g.year || '')}</bdi>`;
       return `<section class="gen-thread"><div class="wrap">${head(s.heading)}<ol class="gt">${items
         .map(
           (g: any) =>

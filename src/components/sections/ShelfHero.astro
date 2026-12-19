@@ -24,7 +24,7 @@ const rows = [...items].reverse();
         {
           rows.map((g) => (
             <li class={`hthread__item${g.current ? ' is-current' : ''}`}>
-              <span class="hthread__node">{g.yearTo ? <bdi dir="ltr">{g.yearFrom} و {g.yearTo}</bdi> : <bdi>{g.yearFrom}</bdi>}</span>
+              <span class="hthread__node">{g.yearTo ? <span class="yrs" dir="ltr"><bdi>{g.yearFrom}</bdi><span class="yrs__waw">و</span><bdi>{g.yearTo}</bdi></span> : <bdi>{g.yearFrom}</bdi>}</span>
               <span class="hthread__name">{g.head}</span>
             </li>
           ))
