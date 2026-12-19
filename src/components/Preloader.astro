@@ -49,61 +49,112 @@ const pre = loadPreload();
     <div class="pl__glass" aria-hidden="true">
       <svg viewBox="0 0 64 100" role="img" aria-hidden="true" focusable="false">
         <defs>
-          <linearGradient id="pl-glass" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#fff" stop-opacity=".34" />
-            <stop offset=".26" stop-color="#fff" stop-opacity=".07" />
-            <stop offset=".74" stop-color="#fff" stop-opacity=".04" />
-            <stop offset="1" stop-color="#fff" stop-opacity=".20" />
+          <linearGradient id="pl-glassFill" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#e8eef0" stop-opacity=".22" />
+            <stop offset=".28" stop-color="#f4f7f6" stop-opacity=".08" />
+            <stop offset=".7" stop-color="#cfd8d6" stop-opacity=".07" />
+            <stop offset="1" stop-color="#b9c6c4" stop-opacity=".18" />
+          </linearGradient>
+          <linearGradient id="pl-glassEdge" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#c3cfcc" stop-opacity=".8" />
+            <stop offset=".4" stop-color="#9dadaa" stop-opacity=".42" />
+            <stop offset=".74" stop-color="#8d9d9a" stop-opacity=".38" />
+            <stop offset="1" stop-color="#c6d1ce" stop-opacity=".7" />
           </linearGradient>
           <linearGradient id="pl-copper" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e3c584" />
-            <stop offset=".42" stop-color="#ab852c" />
-            <stop offset="1" stop-color="#775a1d" />
+            <stop offset="0" stop-color="#5f4a1c" />
+            <stop offset=".2" stop-color="#a68a4a" />
+            <stop offset=".42" stop-color="#7d6528" />
+            <stop offset=".66" stop-color="#b1954f" />
+            <stop offset=".86" stop-color="#79611f" />
+            <stop offset="1" stop-color="#4f3d15" />
+          </linearGradient>
+          <linearGradient id="pl-copperPost" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5f4a1c" />
+            <stop offset=".38" stop-color="#b09450" />
+            <stop offset=".66" stop-color="#86702c" />
+            <stop offset="1" stop-color="#4c3b13" />
           </linearGradient>
           <linearGradient id="pl-sand" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#eed9a8" />
-            <stop offset="1" stop-color="#bd9448" />
+            <stop offset="0" stop-color="#e9d6a6" />
+            <stop offset=".55" stop-color="#d3b782" />
+            <stop offset="1" stop-color="#ab8544" />
           </linearGradient>
           <pattern id="pl-meander" width="8" height="5" patternUnits="userSpaceOnUse">
-            <path d="M0 4.1 H1.7 V1.1 H5.3 V3.1 H3.2 V2.1 H4.2" fill="none" stroke="#f7e8c6" stroke-opacity=".9" stroke-width=".55" stroke-linecap="square" />
+            <path d="M0 4.1 H1.7 V1.1 H5.3 V3.1 H3.2 V2.1 H4.2" fill="none" stroke="#f0e2bd" stroke-opacity=".6" stroke-width=".5" stroke-linecap="square" />
           </pattern>
+          <filter id="pl-grain" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" seed="11" result="n" />
+            <feColorMatrix in="n" type="saturate" values="0" result="m" />
+            <feComponentTransfer in="m" result="g"><feFuncA type="linear" slope=".34" /></feComponentTransfer>
+            <feBlend in="SourceGraphic" in2="g" mode="multiply" />
+          </filter>
+          <filter id="pl-patina" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="n" />
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 .18  0 0 0 0 .30  0 0 0 0 .20  0 0 0 .9 0" />
+          </filter>
+          <filter id="pl-soft" x="-40%" y="-140%" width="180%" height="380%">
+            <feGaussianBlur stdDeviation="2.6" />
+          </filter>
+          <filter id="pl-blurS" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation=".55" />
+          </filter>
           <clipPath id="pl-up"><path d="M12 14 H52 L32 50 Z" /></clipPath>
           <clipPath id="pl-down"><path d="M12 86 H52 L32 50 Z" /></clipPath>
           <clipPath id="pl-up-in"><path d="M14.4 15.4 H49.6 L32 48.4 Z" /></clipPath>
           <clipPath id="pl-down-in"><path d="M14.4 84.6 H49.6 L32 51.6 Z" /></clipPath>
+          <clipPath id="pl-capTop"><rect x="8" y="5.6" width="48" height="8" rx="1.7" /></clipPath>
+          <clipPath id="pl-capBot"><rect x="8" y="86.4" width="48" height="8" rx="1.7" /></clipPath>
         </defs>
 
-        <path d="M12 14 H52 L32 50 Z" fill="url(#pl-glass)" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" />
-        <path d="M12 86 H52 L32 50 Z" fill="url(#pl-glass)" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" />
-        <path d="M17.4 18.6 L31.4 46.6" stroke="#fff" stroke-opacity=".30" stroke-width="1" stroke-linecap="round" />
-        <path d="M17.4 81.4 L31.4 53.4" stroke="#fff" stroke-opacity=".14" stroke-width="1" stroke-linecap="round" />
+        <ellipse cx="32" cy="95.4" rx="22" ry="2.8" fill="#18120c" opacity=".16" filter="url(#pl-soft)" />
+
+        <path d="M12.4 14 H51.6 L32 50 Z" fill="url(#pl-glassFill)" stroke="url(#pl-glassEdge)" stroke-width=".7" stroke-linejoin="round" />
+        <path d="M12.4 86 H51.6 L32 50 Z" fill="url(#pl-glassFill)" stroke="url(#pl-glassEdge)" stroke-width=".7" stroke-linejoin="round" />
+        <circle cx="21.4" cy="26.4" r=".55" fill="#fff" opacity=".22" />
+        <circle cx="24.8" cy="34.6" r=".38" fill="#fff" opacity=".18" />
+        <circle cx="41.2" cy="70.4" r=".5" fill="#fff" opacity=".14" />
+        <circle cx="37.6" cy="62.2" r=".34" fill="#fff" opacity=".12" />
 
         <g clip-path="url(#pl-up-in)">
-          <rect id="pl-sand-up" x="10" y="14" width="44" height="36" fill="url(#pl-sand)" />
+          <rect id="pl-sand-up" x="10" y="14" width="44" height="36" fill="url(#pl-sand)" filter="url(#pl-grain)" />
         </g>
         <g clip-path="url(#pl-down-in)">
-          <rect id="pl-sand-down" x="10" y="86" width="44" height="0" fill="url(#pl-sand)" />
-          <ellipse id="pl-mound" cx="32" cy="86" rx="0" ry="0" fill="#e2c98f" opacity=".92" />
+          <rect id="pl-sand-down" x="10" y="86" width="44" height="0" fill="url(#pl-sand)" filter="url(#pl-grain)" />
+          <ellipse id="pl-mound" cx="32" cy="86" rx="0" ry="0" fill="#dcc38d" opacity=".9" />
         </g>
-        <line id="pl-stream" x1="32" y1="50" x2="32" y2="50" stroke="#eed9a8" stroke-width=".65" stroke-linecap="round" opacity="0" />
+        <line id="pl-stream" x1="32" y1="50" x2="32" y2="50" stroke="#e6d3a6" stroke-width=".55" stroke-linecap="round" opacity="0" />
 
-        <g id="pl-crack" class="pl__crack" fill="none" stroke="#5c451a" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M32 50 L30.6 44.6 L33.2 39.4 L30.2 34.2 L31.6 29.4" stroke-width=".95" pathLength="1" />
-          <path d="M32 50 L26.8 45.4 L21.6 43.6 L16.4 40.2" stroke-width=".8" pathLength="1" />
-          <path d="M32 50 L37.4 45.2 L42.6 43.2 L47.8 39.8" stroke-width=".8" pathLength="1" />
-          <path d="M32 50 L30.2 54.2 L31 58.6" stroke-width=".62" pathLength="1" />
-          <path d="M32 50 L35 52.2 L37.4 56.4" stroke-width=".62" pathLength="1" />
-          <path d="M30.6 44.6 L26.4 42.8 M33.2 39.4 L37 37.6 M26.8 45.4 L25 49" stroke-width=".5" pathLength="1" />
+        <path d="M15.6 18 L30.2 46.4" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".2" filter="url(#pl-blurS)" />
+        <path d="M48.2 17 L34.4 45.6" stroke="#ffffff" stroke-width=".6" stroke-linecap="round" opacity=".09" filter="url(#pl-blurS)" />
+
+        <g id="pl-crack" class="pl__crack" fill="none" stroke="#4a3a12" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M32 50 L30.6 44.6 L33.2 39.4 L30.2 34.2 L31.6 29.4" stroke-width=".44" pathLength="1" />
+          <path d="M32 50 L26.8 45.4 L21.6 43.6 L16.4 40.2" stroke-width=".38" pathLength="1" />
+          <path d="M32 50 L37.4 45.2 L42.6 43.2 L47.8 39.8" stroke-width=".38" pathLength="1" />
+          <path d="M32 50 L30.2 54.2 L31 58.6" stroke-width=".32" pathLength="1" />
+          <path d="M32 50 L35 52.2 L37.4 56.4" stroke-width=".32" pathLength="1" />
+          <path d="M30.6 44.6 L26.4 42.8 M33.2 39.4 L37 37.6 M26.8 45.4 L25 49" stroke-width=".24" pathLength="1" />
         </g>
 
         <rect x="8" y="5.6" width="48" height="8" rx="1.7" fill="url(#pl-copper)" />
+        <g clip-path="url(#pl-capTop)">
+          <rect x="8" y="5.6" width="48" height="8" filter="url(#pl-patina)" opacity=".22" />
+          <path d="M8 12.6 H56" stroke="#33260a" stroke-width="1.2" opacity=".3" filter="url(#pl-blurS)" />
+          <path d="M13 8.6 L20 9.2 M36 10.6 L45 10.2" stroke="#f6ecd2" stroke-width=".22" opacity=".22" />
+          <rect x="9.4" y="7.7" width="45.2" height="3" fill="url(#pl-meander)" opacity=".55" />
+        </g>
+
         <rect x="8" y="86.4" width="48" height="8" rx="1.7" fill="url(#pl-copper)" />
-        <rect x="8.7" y="6.2" width="46.6" height="1.1" rx=".55" fill="#fff" opacity=".22" />
-        <rect x="8.7" y="87" width="46.6" height="1.1" rx=".55" fill="#fff" opacity=".14" />
-        <rect x="9.4" y="7.4" width="45.2" height="3.1" fill="url(#pl-meander)" />
-        <rect x="9.4" y="88.2" width="45.2" height="3.1" fill="url(#pl-meander)" />
-        <path d="M10 13.4 V86.6 M54 13.4 V86.6" stroke="url(#pl-copper)" stroke-width="1.05" stroke-linecap="round" />
-        <path d="M29.4 47.2 H34.6" stroke="url(#pl-copper)" stroke-width="1.3" stroke-linecap="round" />
+        <g clip-path="url(#pl-capBot)">
+          <rect x="8" y="86.4" width="48" height="8" filter="url(#pl-patina)" opacity=".26" />
+          <path d="M8 86.8 H56" stroke="#33260a" stroke-width="1" opacity=".26" filter="url(#pl-blurS)" />
+          <path d="M16 91.4 L24 90.8 M38 92 L46 92.4" stroke="#f6ecd2" stroke-width=".22" opacity=".18" />
+          <rect x="9.4" y="88.5" width="45.2" height="3" fill="url(#pl-meander)" opacity=".5" />
+        </g>
+
+        <path d="M10 13.6 V86.4 M54 13.6 V86.4" stroke="url(#pl-copperPost)" stroke-width="1.1" stroke-linecap="round" />
+        <path d="M29.2 47.4 H34.8" stroke="url(#pl-copperPost)" stroke-width="1.45" stroke-linecap="round" />
       </svg>
     </div>
     <p class="pl__count" aria-hidden="true"><span id="pl-count">10</span></p>
@@ -211,8 +262,6 @@ const pre = loadPreload();
     const still = () => {
       setCount(1);
       sand(1);
-      root.style.setProperty('--blur', '0px');
-      root.style.setProperty('--op', '1');
       root.classList.add('is-ready');
     };
 
@@ -227,9 +276,6 @@ const pre = loadPreload();
       const frame = (now: number) => {
         if (leaving) return;
         const p = Math.min(1, (now - start) / duration);
-        const e = 1 - Math.pow(1 - p, 1.7);
-        root.style.setProperty('--blur', `${(14 * (1 - e)).toFixed(2)}px`);
-        root.style.setProperty('--op', `${(0.42 + 0.58 * e).toFixed(3)}`);
         sand(p);
         const value = Math.max(1, Math.ceil(10 * (1 - p)));
         if (value !== last) {
@@ -275,6 +321,7 @@ const pre = loadPreload();
         window.setTimeout(leave, 900);
         return;
       }
+      root.classList.add('is-focus');
       crack();
       window.setTimeout(() => {
         root.classList.add('is-counting');
