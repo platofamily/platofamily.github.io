@@ -3387,9 +3387,9 @@ body.is-preview { padding-block-start: 34px; }
 .search__hit mark { background: color-mix(in srgb, var(--gold) 34%, transparent); color: inherit; padding: 0 1px; border-radius: 2px; }
 .search__where { font-size: var(--t-7); color: var(--muted); }
 .search__results { overflow-y: auto; max-height: 60vh; }
-.is-search-hit { animation: searchHit 1.8s var(--ease); }
+.is-search-hit { animation: searchHit 2.6s var(--ease); }
 @keyframes searchHit {
-  0%, 60% { box-shadow: inset 3px 0 0 var(--gold); background: color-mix(in srgb, var(--gold) 8%, transparent); }
+  0%, 62% { box-shadow: inset 3px 0 0 var(--gold); background: color-mix(in srgb, var(--gold) 8%, transparent); }
   100% { box-shadow: inset 3px 0 0 transparent; background: transparent; }
 }
 

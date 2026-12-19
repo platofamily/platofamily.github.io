@@ -262,7 +262,7 @@ function flashTarget() {
   const el = document.getElementById(hash);
   if (!el) return;
   el.classList.add('is-search-hit');
-  window.setTimeout(() => el.classList.remove('is-search-hit'), 1900);
+  window.setTimeout(() => el.classList.remove('is-search-hit'), 2700);
 }
 window.addEventListener('hashchange', flashTarget);
 window.addEventListener('load', flashTarget);
