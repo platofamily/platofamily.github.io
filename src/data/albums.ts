@@ -14,6 +14,8 @@ export type Album = {
   photos?: string[];
   videos?: AlbumVideo[];
   href?: string;
+  photosHeading?: string;
+  videosHeading?: string;
 };
 
 const FILE = path.join(process.cwd(), 'public', 'data', 'albums.json');

@@ -3314,3 +3314,7 @@ body.is-preview { padding-block-start: 34px; }
   .albe__head { grid-template-columns: 72px minmax(0, 1fr); }
   .albe__ord { grid-column: 1 / -1; flex-direction: row; }
 }
+
+/* سطر التاريخ والوصف تحت عنوان القسم (الألبومات) */
+.sec__date { margin: -6px 0 0; font-size: .74rem; letter-spacing: .02em; color: var(--muted); }
+.sec__desc { margin: 10px 0 0; max-width: 62ch; font-size: clamp(.95rem, 1.5vw, 1.02rem); line-height: 1.9; color: var(--ink-2); }

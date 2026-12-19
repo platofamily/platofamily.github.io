@@ -1,8 +1,8 @@
 ---
 import Photo from '../Photo.astro';
 
-type Props = { id?: string; anchor?: string; heading: string; photos: string[] };
-const { id: secId, anchor, heading, photos } = Astro.props;
+type Props = { id?: string; anchor?: string; heading: string; photos: string[]; date?: string; description?: string };
+const { id: secId, anchor, heading, photos, date, description } = Astro.props;
 const sid = anchor ?? secId;
 ---
 
@@ -13,6 +13,8 @@ const sid = anchor ?? secId;
       <h2>{heading}</h2>
       <span class="rule" aria-hidden="true" />
     </div>
+    {date && <p class="sec__date">{date}</p>}
+    {description && <p class="sec__desc">{description}</p>}
     <div class="flow">
       {photos.map((src) => <Photo src={src} class="flow__ph" alt="" />)}
     </div>

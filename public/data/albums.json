@@ -51,9 +51,57 @@
       "description": "",
       "cover": "videos/iftar-4-2.jpg",
       "count": "١٤ صورة و٥ فيديوهات",
-      "photos": [],
-      "videos": [],
-      "href": ""
+      "photos": [
+        "ramadan/1.webp",
+        "ramadan/2.webp",
+        "ramadan/3.webp",
+        "ramadan/4.webp",
+        "ramadan/5.webp",
+        "ramadan/6.webp",
+        "ramadan/7.webp",
+        "ramadan/8.webp",
+        "ramadan/9.webp",
+        "ramadan/10.webp",
+        "ramadan/11.webp",
+        "ramadan/12.webp",
+        "ramadan/13.webp",
+        "ramadan/14.webp"
+      ],
+      "videos": [
+        {
+          "src": "videos/iftar-4-1.mp4",
+          "poster": "videos/iftar-4-1.jpg",
+          "title": "إفطار الفلاسفة الرابع الجزء الأول",
+          "note": "٢:٢٢"
+        },
+        {
+          "src": "videos/iftar-4-2.mp4",
+          "poster": "videos/iftar-4-2.jpg",
+          "title": "إفطار الفلاسفة الرابع الجزء الثاني",
+          "note": "٢:٢٨"
+        },
+        {
+          "src": "videos/iftar-5.mp4",
+          "poster": "videos/iftar-5.jpg",
+          "title": "إفطار الفلاسفة الخامس",
+          "note": "٢:١٩"
+        },
+        {
+          "src": "videos/iftar-6.mp4",
+          "poster": "videos/iftar-6.jpg",
+          "title": "إفطار الفلاسفة السادس",
+          "note": "٥:١٠"
+        },
+        {
+          "src": "videos/iftar-7.mp4",
+          "poster": "videos/iftar-7.jpg",
+          "title": "إفطار الفلاسفة السابع",
+          "note": "٣:١١"
+        }
+      ],
+      "href": "",
+      "photosHeading": "صور",
+      "videosHeading": "فيديوهات"
     },
     {
       "id": "laqatat",
@@ -63,8 +111,16 @@
       "cover": "videos/laqatat-1.jpg",
       "count": "فيديو واحد",
       "photos": [],
-      "videos": [],
-      "href": ""
+      "videos": [
+        {
+          "src": "videos/laqatat-1.mp4",
+          "poster": "videos/laqatat-1.jpg",
+          "title": "تجديد القسم 2025",
+          "note": "٠:٥٦"
+        }
+      ],
+      "href": "",
+      "videosHeading": "لقطات PLATO"
     }
   ]
 }

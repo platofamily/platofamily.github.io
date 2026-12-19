@@ -1,8 +1,8 @@
 ---
 import { BASE } from '../../data/site';
 
-type Props = { id?: string; anchor?: string; heading: string; videos: { src: string; poster: string; title: string; note: string }[] };
-const { id: secId, anchor, heading, videos } = Astro.props;
+type Props = { id?: string; anchor?: string; heading: string; videos: { src: string; poster: string; title: string; note: string }[]; date?: string; description?: string };
+const { id: secId, anchor, heading, videos, date, description } = Astro.props;
 const sid = anchor ?? secId;
 ---
 
@@ -13,6 +13,8 @@ const sid = anchor ?? secId;
       <h2>{heading}</h2>
       <span class="rule" aria-hidden="true" />
     </div>
+    {date && <p class="sec__date">{date}</p>}
+    {description && <p class="sec__desc">{description}</p>}
     <div class="videos">
       {
         videos.map((v) => (

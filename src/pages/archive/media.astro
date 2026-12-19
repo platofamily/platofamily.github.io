@@ -13,6 +13,12 @@ const sections: SectionDef[] = MODEL.media;
 const albums = loadAlbums();
 const hasAlbums = albums.length > 0;
 
+const LEGACY = new Set(['philosophers-photos', 'philosophers-videos', 'laqatat']);
+const HREF: Record<string, string> = {
+  '#philosophers-photos': '#album-philosophers',
+  '#philosophers-videos': '#album-philosophers-videos',
+};
+
 const gridItems = albums.map((a) => {
   const hasMedia = (a.photos || []).length > 0 || (a.videos || []).length > 0;
   return {
@@ -22,24 +28,43 @@ const gridItems = albums.map((a) => {
     href: a.href || (hasMedia ? `#album-${a.id}` : undefined),
   };
 });
+
+const visible = sections
+  .filter((s) => !LEGACY.has(s.id))
+  .map((s) => {
+    if (s.type !== 'albumGrid' || s.id !== 'philosophers') return s;
+    return { ...s, items: s.items.map((it) => ({ ...it, href: HREF[it.href || ''] || it.href })) };
+  });
+
+const withMedia = albums.filter((a) => (a.photos || []).length > 0 || (a.videos || []).length > 0);
 ---
 
 <Base title="PLATO — ميديا PLATO" description="الإيفنتات، تنظيم الامتحانات، الخروجات، رحلة الفيوم، إفطار الفلاسفة السنوي، لقطات PLATO.">
   <PageHead title="ميديا PLATO" />
-  {sections.map((section) => (
-    <>
-      {section.type === 'albumGrid' && section.id === 'albums' && hasAlbums
-        ? <AlbumGrid id={section.id} anchor={section.anchor} flush={section.flush} heading={section.heading} items={gridItems} />
-        : <Section section={section} />}
-    </>
+  {visible.map((section) => (
+    section.type === 'albumGrid' && section.id === 'albums' && hasAlbums
+      ? <AlbumGrid id={section.id} anchor={section.anchor} flush={section.flush} heading={section.heading} items={gridItems} />
+      : <Section section={section} />
   ))}
-  {hasAlbums && albums.map((a) => (
+  {withMedia.map((a) => (
     <>
       {(a.photos || []).length > 0 && (
-        <PhotoFlow anchor={`album-${a.id}`} heading={a.title} photos={a.photos as string[]} />
+        <PhotoFlow
+          anchor={`album-${a.id}`}
+          heading={a.photosHeading || a.title}
+          photos={a.photos as string[]}
+          date={a.date}
+          description={a.description}
+        />
       )}
       {(a.videos || []).length > 0 && (
-        <VideoBlock anchor={`album-${a.id}-videos`} heading={a.title} videos={a.videos as any} />
+        <VideoBlock
+          anchor={`album-${a.id}-videos`}
+          heading={a.videosHeading || a.title}
+          videos={a.videos as any}
+          date={(a.photos || []).length ? undefined : a.date}
+          description={(a.photos || []).length ? undefined : a.description}
+        />
       )}
     </>
   ))}
