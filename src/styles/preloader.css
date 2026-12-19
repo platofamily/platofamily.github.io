@@ -195,6 +195,7 @@ html[data-theme="night"] .pl__word { color: var(--ink); }
   place-items: center;
   flex: 0 0 auto;
   color: var(--gold);
+  --cd-size: clamp(1.6rem, 2.9vw, 2.15rem);
 }
 .pl__cd-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pl__cd-arc circle {
@@ -211,7 +212,7 @@ html[data-theme="night"] .pl__word { color: var(--ink); }
 }
 .pl__cd-win {
   position: relative;
-  height: 1.2em;
+  height: calc(var(--cd-size) * 1.15);
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -221,7 +222,7 @@ html[data-theme="night"] .pl__word { color: var(--ink); }
   display: block;
   font-family: var(--font-head);
   font-weight: 300;
-  font-size: clamp(1.6rem, 2.9vw, 2.15rem);
+  font-size: var(--cd-size);
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
   letter-spacing: .01em;
