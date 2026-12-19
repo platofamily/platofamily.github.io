@@ -49,8 +49,8 @@
       "title": "إفطار الفلاسفة السنوي",
       "date": "",
       "description": "",
-      "cover": "videos/iftar-4-2.jpg",
-      "count": "١٤ صورة و٥ فيديوهات",
+      "cover": "ramadan/1.webp",
+      "count": "",
       "photos": [
         "ramadan/1.webp",
         "ramadan/2.webp",
@@ -65,7 +65,8 @@
         "ramadan/11.webp",
         "ramadan/12.webp",
         "ramadan/13.webp",
-        "ramadan/14.webp"
+        "ramadan/14.webp",
+        "albums/philosophers/mxuuh7v6-1.jpg"
       ],
       "videos": [
         {
@@ -99,9 +100,7 @@
           "note": "٣:١١"
         }
       ],
-      "href": "",
-      "photosHeading": "صور",
-      "videosHeading": "فيديوهات"
+      "href": ""
     },
     {
       "id": "laqatat",
@@ -109,7 +108,7 @@
       "date": "",
       "description": "",
       "cover": "videos/laqatat-1.jpg",
-      "count": "فيديو واحد",
+      "count": "",
       "photos": [],
       "videos": [
         {
@@ -119,8 +118,7 @@
           "note": "٠:٥٦"
         }
       ],
-      "href": "",
-      "videosHeading": "لقطات PLATO"
+      "href": ""
     }
   ]
 }
