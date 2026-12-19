@@ -183,10 +183,104 @@ html[data-theme="night"] .pl__word { color: var(--ink); }
   gap: clamp(6px, 1.2vh, 12px);
   padding: clamp(20px, 4vh, 44px) clamp(16px, 5vw, 56px) clamp(26px, 5vh, 50px);
 }
-.pl__glass { color: var(--gold); line-height: 0; flex: 0 0 auto; }
-.pl__glass svg { width: clamp(64px, 8vw, 104px); height: auto; display: block; filter: drop-shadow(0 6px 12px rgba(24, 18, 12, .18)); }
 
 /* العدّاد جنب الساعة، بيقرأ كإنه عدّادها */
+
+/* ---------- العدّ التايبوغرافي: رقم + قوس شعري + χρόνος ---------- */
+.pl__cd {
+  position: relative;
+  width: clamp(76px, 8vw, 92px);
+  height: clamp(76px, 8vw, 92px);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: var(--gold);
+}
+.pl__cd-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pl__cd-arc circle {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  opacity: .85;
+  transition: stroke-dashoffset .22s linear;
+}
+.pl__cd-win {
+  position: relative;
+  height: 1.2em;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  perspective: 220px;
+}
+.pl__cd-num {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: clamp(1.6rem, 2.9vw, 2.15rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+  color: var(--gold);
+  position: relative;
+}
+/* اللمعة: طبقة فوق الرقم نفسه، مخفية في الحالة الساكنة */
+.pl__cd-num::after {
+  content: attr(data-n);
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: linear-gradient(103deg,
+    rgba(255,249,232,0) 41%, rgba(255,249,232,.95) 50%, rgba(255,249,232,0) 59%);
+  background-size: 260% 100%;
+  background-position: -140% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+.pl__cd-num--next { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; }
+.pl__cd-win.is-flip .pl__cd-num:not(.pl__cd-num--next) { animation: pl-flip-out 180ms cubic-bezier(.4,0,.7,1) forwards; }
+.pl__cd-win.is-flip .pl__cd-num--next { animation: pl-flip-in 180ms cubic-bezier(.2,.6,.3,1) forwards; }
+@keyframes pl-flip-out {
+  from { transform: translateY(0) rotateX(0deg); opacity: 1; }
+  to { transform: translateY(56%) rotateX(-5deg); opacity: 0; }
+}
+@keyframes pl-flip-in {
+  from { transform: translateY(-56%) rotateX(5deg); opacity: 0; }
+  to { transform: translateY(0) rotateX(0deg); opacity: 1; }
+}
+/* اللمعة: شريط ١٨٪ بيقطع الرقم في ٢٠٠ مللي، مرة كل ثانية */
+.pl__cd-win.is-sweep .pl__cd-num::after { animation: pl-sweep 200ms linear; }
+@keyframes pl-sweep {
+  0% { opacity: 1; background-position: -140% 0; }
+  99% { opacity: 1; background-position: 140% 0; }
+  100% { opacity: 0; background-position: 140% 0; }
+}
+.pl__cd-grk {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -13px;
+  text-align: center;
+  font-family: var(--font-quote);
+  font-size: 8px;
+  letter-spacing: .08em;
+  line-height: 1;
+  color: color-mix(in srgb, var(--gold) 78%, transparent);
+}
+.pl__dial { align-items: center; }
+@media (prefers-reduced-motion: reduce) {
+  .pl__cd-win.is-flip .pl__cd-num,
+  .pl__cd-win.is-flip .pl__cd-num--next { animation: none; }
+  .pl__cd-win.is-sweep .pl__cd-num::after { animation: none; }
+  .pl__cd-arc circle { transition: none; }
+}
+
 .pl__dial {
   display: flex;
   align-items: center;
@@ -207,8 +301,7 @@ html[data-theme="night"] .pl__word { color: var(--ink); }
 @media (max-width: 600px) {
   .pl__lockup { --fig-h: min(50vh, 480px, 58vw); gap: calc(var(--fig-h) * 0.10); }
   .pl__count { font-size: 1rem; }
-  .pl__glass svg { width: clamp(56px, 15vw, 78px); }
-}
+  }
 
 @media (prefers-reduced-motion: reduce) {
   .pl { transition: none; }
