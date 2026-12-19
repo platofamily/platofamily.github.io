@@ -189,21 +189,25 @@ html[data-theme="night"] .dock.is-on-dark .dock__inner {
 .dock--compact .dock__item { padding: 7px 11px 6px; }
 
 @media (max-width: 520px) {
-  .dock { inset-block-end: 12px; }
-  .dock__inner { padding: 4px 6px; border-radius: 14px; }
-  .dock__item { font-size: var(--t-7); padding: 9px 11px; gap: 0; }
-  .dock__item svg { width: 20px; height: 20px; }
-  .dock__sep { height: 18px; margin-inline: 3px; }
-  /* الستة مش بيسعوا مع النص على الموبايل: الأيقونات بتحمل الشريط،
-     والنص بيفضل موجود لقارئ الشاشة */
+  .dock { inset-block-end: 12px; padding-inline: 8px; }
+  .dock__inner { padding: 5px 4px; border-radius: 14px; gap: 0; width: 100%; }
+  /* الستة مع أسمائهم: كل عنصر بياخد سُدس الشريط، والاسم بيلف على سطرين
+     لو محتاج، عشان ما يتقصّش ولا يخرج عن الشاشة */
+  .dock__item {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 1px 5px;
+    gap: 3px;
+  }
+  .dock__item svg { width: 18px; height: 18px; }
+  .dock__sep { height: 20px; margin-inline: 2px; flex: none; }
   .dock__label {
-    position: absolute;
-    width: 1px; height: 1px;
-    padding: 0; margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    max-height: none; opacity: 1;
+    font-size: 9.5px;
+    line-height: 1.15;
+    max-height: none;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 }
 

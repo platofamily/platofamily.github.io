@@ -77,6 +77,24 @@ window.addEventListener(
   { passive: true }
 );
 
+/* هابتيك قصير عند لمس عناصر الشريط السفلي (لو الجهاز والمتصفح بيدعموه) */
+const dockEl = document.getElementById('dock');
+if (dockEl) {
+  dockEl.addEventListener(
+    'pointerdown',
+    (e) => {
+      const target = e.target as HTMLElement | null;
+      if (!target?.closest('.dock__item')) return;
+      try {
+        if (typeof navigator.vibrate === 'function') navigator.vibrate(8);
+      } catch {
+        /* المتصفح رافض أو مش مدعوم */
+      }
+    },
+    { passive: true },
+  );
+}
+
 /* --------------------------- القائمة الجانبية --------------------------- */
 const sidebar = document.getElementById('sidebar');
 const scrim = document.querySelector('.sidebar-scrim');
