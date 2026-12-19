@@ -110,7 +110,7 @@ async function addPhotos(i: number, files: FileList) {
     list.push(rel);
   }
   album.photos = list;
-  if (!album.cover || !album.photos.includes(album.cover)) album.cover = album.photos[0] || '';
+  if (!album.cover) album.cover = album.photos[0] || '';
   album.count = '';
   setStatus(`اتضاف ${n} صورة. اضغط «تطبيق على الموقع» عشان تظهر.`);
   render();
