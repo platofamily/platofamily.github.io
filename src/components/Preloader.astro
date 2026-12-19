@@ -268,7 +268,6 @@ const pre = loadPreload();
     /* ---------- العد التنازلي: بيبدأ بعد الشرخ بس ---------- */
     const startSequence = (duration: number) => {
       sand(0);
-      root.style.setProperty('--blur', '14px');
       root.style.setProperty('--op', '.42');
       let last = -1;
       let raf = 0;
@@ -316,6 +315,7 @@ const pre = loadPreload();
       pressed = true;
       if (enterBtn) enterBtn.hidden = true;
       if (reduce) {
+        root.classList.add('is-focus');
         play(crackAudio);
         still();
         window.setTimeout(leave, 900);
@@ -329,6 +329,10 @@ const pre = loadPreload();
       }, 440);
     };
     enterBtn?.addEventListener('click', onEnter);
+    if (!enterBtn) {
+      root.classList.add('is-focus');
+      startSequence(DURATION);
+    }
 
     /* ---------- قياس الإطارات ---------- */
     const frames = w.__plFrames as number[];
