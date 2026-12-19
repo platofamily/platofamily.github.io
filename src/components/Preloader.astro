@@ -214,8 +214,8 @@ const pre = loadPreload();
     /* ---------- العد التنازلي: بيبدأ بعد الشرخ بس ---------- */
     const startSequence = (duration: number) => {
       sand(0);
-      root.style.setProperty('--blur', '7px');
-      root.style.setProperty('--op', '.58');
+      root.style.setProperty('--blur', '14px');
+      root.style.setProperty('--op', '.42');
       let last = -1;
       let raf = 0;
       const start = performance.now();
@@ -223,8 +223,8 @@ const pre = loadPreload();
         if (leaving) return;
         const p = Math.min(1, (now - start) / duration);
         const e = 1 - Math.pow(1 - p, 1.7);
-        root.style.setProperty('--blur', `${(7 * (1 - e)).toFixed(2)}px`);
-        root.style.setProperty('--op', `${(0.58 + 0.42 * e).toFixed(3)}`);
+        root.style.setProperty('--blur', `${(14 * (1 - e)).toFixed(2)}px`);
+        root.style.setProperty('--op', `${(0.42 + 0.58 * e).toFixed(3)}`);
         sand(p);
         const value = Math.max(1, Math.ceil(10 * (1 - p)));
         if (value !== last) {

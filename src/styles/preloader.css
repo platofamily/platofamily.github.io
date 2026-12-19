@@ -238,11 +238,6 @@ html[data-theme="night"] .pl__word { color: var(--ink); }
 .pl__enter:active { transform: translateY(0); }
 .pl__enter:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-/* شاشة الدخول: اللوجو والتمثال يقربوا من الساعة الرملية، والساعة تكبر شوية */
-.pl.is-gate .pl__stage { align-items: end; padding-block-end: 0; }
-.pl.is-gate .pl__hud { padding-block-start: clamp(20px, 3.4vh, 38px); }
-.pl.is-gate .pl__glass svg { width: clamp(44px, 4vw, 60px); }
-
 /* العدّاد مخفي لحد ما الزائر يدوس «ادخل» */
 .pl:not(.is-counting) .pl__count { visibility: hidden; opacity: 0; }
 
