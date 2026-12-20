@@ -1706,6 +1706,8 @@ main { padding-block-start: var(--header-h); }
 .admin__hint { margin: 0; color: var(--muted); font-size: var(--t-7); line-height: 1.7; text-align: center; }
 
 .admin__panel { padding-block: clamp(18px, 4vw, 34px); display: grid; gap: 16px; }
+/* أبناء اللوحة يقبلوا يتقلّصوا بدل ما يدفعوا الصفحة لبرّه على الموبايل */
+.admin__panel > * { min-width: 0; }
 .admin__bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .admin__badge {
   font-family: var(--font-head);
