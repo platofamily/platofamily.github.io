@@ -424,7 +424,11 @@ if (matcher) {
       const best = Object.entries(scores).sort((a, b) => b[1] - a[1])[0]?.[0] || 'general';
       steps.forEach((el) => (el.hidden = true));
       if (title) title.textContent = names[best] || '';
-      if (link) link.setAttribute('href', `#${best}`);
+      if (link) {
+        link.setAttribute('href', `#${best}`);
+        link.textContent = names[best] || '';
+        link.setAttribute('aria-label', `افتح صفحة ${names[best] || ''}`);
+      }
       if (result) {
         result.hidden = false;
         result.setAttribute('data-best', best);

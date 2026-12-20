@@ -1,5 +1,6 @@
 // خريطة التنقل: عناوين الصفحات، مسار كل صفحة، تابات القسم، وترتيب «الصفحة اللي بعدها».
-import { pageName } from './copy';
+import { pageName, sectionMenuLabel } from './copy';
+import { navSections } from './site';
 export type PageInfo = { title: string; section?: string; sectionHref?: string };
 
 export const pages: Record<string, PageInfo> = {
@@ -82,4 +83,52 @@ export function prevFor(path: string): Tab | null {
   const info = pages[prev];
   if (!info) return null;
   return { label: pageName(prev, info.title), href: prev };
+}
+
+/* ------------------------------------------------------------------
+   ترتيب واحد للتنقل: نفس ترتيب القائمة الجانبية بالحرف.
+   جذر كل قسم بييجي الأول، وبعده أجزاؤه بترتيب القائمة، والروابط
+   اللي بتطلع بره الموقع مش داخلة في الترتيب.
+   ------------------------------------------------------------------ */
+export type SeqEntry = { key: string; href: string; label: string; path: string; hash: string };
+
+const buildSequence = (): SeqEntry[] => {
+  const raw: { href: string; label: string }[] = [{ href: '/', label: pageName('/', 'الرئيسية') }];
+  for (const section of navSections) {
+    if (!section.href.includes('#')) raw.push({ href: section.href, label: pageName(section.href, section.label) });
+    for (const child of section.children) {
+      if (child.href.startsWith('http')) continue;
+      raw.push({ href: child.href, label: sectionMenuLabel(child.href, child.label) });
+    }
+  }
+  const byPath = new Map<string, { href: string; label: string }[]>();
+  const pathOrder: string[] = [];
+  const seen = new Set<string>();
+  for (const entry of raw) {
+    const path = entry.href.split('#')[0] || '/';
+    if (!byPath.has(path)) {
+      byPath.set(path, []);
+      pathOrder.push(path);
+    }
+    if (seen.has(entry.href)) continue;
+    seen.add(entry.href);
+    byPath.get(path)!.push(entry);
+  }
+  const out: SeqEntry[] = [];
+  for (const path of pathOrder) {
+    const list = byPath.get(path)!;
+    /* جذر الصفحة قبل مراسيها، والمراسي بترتيب القائمة */
+    list.sort((a, b) => Number(a.href.includes('#')) - Number(b.href.includes('#')));
+    for (const entry of list) {
+      const [, hash = ''] = entry.href.split('#');
+      out.push({ key: entry.href, href: entry.href, label: entry.label, path, hash: hash ? `#${hash}` : '' });
+    }
+  }
+  return out;
+};
+
+export const sequence: SeqEntry[] = buildSequence();
+
+export function partsFor(path: string): SeqEntry[] {
+  return sequence.filter((entry) => entry.path === path);
 }

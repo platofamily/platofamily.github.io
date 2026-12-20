@@ -1921,6 +1921,8 @@ main { padding-block-start: var(--header-h); }
 .pagenav__item:hover .pagenav__title { color: var(--gold); }
 .pagenav__item--next { text-align: start; }
 .pagenav__item--empty { }
+/* عنصر مخفي لما مفيش صفحة قبله أو بعده في الترتيب */
+.pagenav__item[hidden] { display: none; }
 .pagenav__label { display: inline-flex; align-items: center; gap: 7px; font-size: var(--t-7); color: var(--muted); }
 .pagenav__title { font-family: var(--font-head); font-weight: 600; font-size: var(--t-3); }
 .pagenav__item--prev svg { transform: scaleX(-1); }

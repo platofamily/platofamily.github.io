@@ -21,6 +21,7 @@ export const sections: NavSection[] = [
     label: 'قسم الفلسفة',
     href: '/philosophy',
     children: [
+      { label: 'اعرف القسم اللي يناسبك', href: '/philosophy#matcher' },
       { label: 'طبيعة الدراسة', href: '/philosophy#nature' },
       { label: 'نظام الدراسة والتشعب', href: '/philosophy#system' },
       { label: 'الشُّعبة العامة', href: '/philosophy#general' },

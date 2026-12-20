@@ -69,6 +69,7 @@ const workSections: SectionDef[] = [
 
 const philosophySections: SectionDef[] = [
   { id: 'slogan', type: 'slogan', sloganId: 'philosophy' },
+  { id: 'matcher', type: 'branchMatcher' },
   { id: 'nature', type: 'natureBlock', anchor: 'nature', label: 'طبيعة الدراسة', line: philosophy.introLine },
   {
     id: 'system',
@@ -79,7 +80,6 @@ const philosophySections: SectionDef[] = [
     proseClass: 'prose prose--note',
     single: true,
   },
-  { id: 'matcher', type: 'branchMatcher' },
   {
     id: 'shubab',
     type: 'posterGrid',
