@@ -3,7 +3,7 @@ import { sections } from './site';
 export type SearchEntry = { t: string; s: string; h: string };
 
 // فهرس البحث يُبنى وقت البناء، ويُحمَّل عند أول بحث.
-export const searchIndex: SearchEntry[] = [
+const rawIndex: SearchEntry[] = [
   { t: 'الرئيسية', s: 'PLATO', h: '/' },
   { t: 'قسم الفلسفة', s: 'أقسام الموقع', h: '/philosophy' },
   { t: 'الشُّعبة العامة', s: 'قسم الفلسفة', h: '/philosophy#general' },
@@ -30,3 +30,9 @@ export const searchIndex: SearchEntry[] = [
   { t: 'أرقام', s: 'الرئيسية', h: '/#numbers' },
   ...sections.flatMap((s) => s.children.map((c) => ({ t: c.label, s: s.label, h: c.href }))),
 ];
+
+/* فهرس الموقع بيضم صفحات الموقع بس: اللينكات الخارجية مش صفحات،
+   وصفحة 404 مش وجهة تتنقر من البحث. */
+export const searchIndex: SearchEntry[] = rawIndex.filter(
+  (entry) => !/^https?:/i.test(entry.h) && entry.h !== '/404',
+);
