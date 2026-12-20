@@ -51,7 +51,7 @@ const pre = preloadCopy();
         <circle id="pl-arc" cx="50" cy="50" r="46" pathLength="100" />
       </svg>
       <div class="pl__cd-win">
-        <span class="pl__cd-num" id="pl-count" data-n="10" lang="ar-EG" dir="ltr">١٠</span>
+        <span class="pl__cd-num" id="pl-count" data-n="5" lang="ar-EG" dir="ltr">٥</span>
         <span class="pl__cd-num pl__cd-num--next" id="pl-next" data-n="" lang="ar-EG" dir="ltr"></span>
       </div>
       <span class="pl__cd-grk" lang="el" dir="ltr">χρόνος</span>
@@ -99,7 +99,7 @@ const pre = preloadCopy();
   const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
   const arNum = (n: number | string) => String(n).replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
   const BLUR_MAX = 14;
-  const DURATION = 10000;
+  const DURATION = 5000;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const w = window as unknown as { __plFrames?: number[]; __plCls?: number };
@@ -146,7 +146,7 @@ const pre = preloadCopy();
     let sweepTimer = 0;
     const setCount = (n: number) => {
       const text = arNum(n);
-      if (arcEl) arcEl.style.strokeDashoffset = String(Math.min(100, Math.max(0, ((10 - n) / 9) * 100)));
+      if (arcEl) arcEl.style.strokeDashoffset = String(Math.min(100, Math.max(0, ((5 - n) / 4) * 100)));
       if (!countEl || countEl.textContent === text) return;
       if (reduce || !nextEl || !cdWin) {
         countEl.textContent = text;
@@ -215,7 +215,7 @@ const pre = preloadCopy();
       sand(0);
       root.style.setProperty('--op', '.42');
       /* الرقم بيبدأ من ١٠ وهو ثابت: أول نقرة بتحصل مع أول نقص، مش مع بداية العد */
-      let last = 10;
+      let last = 5;
       let raf = 0;
       const start = performance.now();
       const frame = (now: number) => {
@@ -224,8 +224,8 @@ const pre = preloadCopy();
         sand(p);
         /* التشويش بيخف مع نفس النسبة اللي بيخف بيها الرقم: أقصى تشويش في الأول، ووضوح كامل عند الصفر */
         root.style.setProperty('--blur', `${(BLUR_MAX * (1 - p)).toFixed(2)}px`);
-        /* ١٠ ← ١: مفيش ١١ في الأول ولا ٠ في الآخر */
-        const value = Math.max(1, Math.ceil(10 - 9 * p));
+        /* ٥ ← ١: مفيش ٦ في الأول ولا ٠ في الآخر */
+        const value = Math.max(1, Math.ceil(5 - 4 * p));
         if (value !== last) {
           last = value;
           setCount(value);
@@ -236,7 +236,7 @@ const pre = preloadCopy();
         else {
           root.classList.add('is-ready');
           play(tockAudio ?? finalAudio);
-          window.setTimeout(leave, 1200);
+          window.setTimeout(leave, 800);
         }
       };
       raf = window.requestAnimationFrame(frame);
@@ -256,7 +256,7 @@ const pre = preloadCopy();
 
     /* الحالة الساكنة قبل الضغط: الرمل كله فوق، العد مخفي، مفيش صوت */
     root.classList.add('is-ready', 'is-gate');
-    setCount(10);
+    setCount(5);
     sand(0);
 
     let pressed = false;
@@ -276,7 +276,7 @@ const pre = preloadCopy();
       window.setTimeout(() => {
         root.classList.add('is-counting');
         startSequence(DURATION);
-      }, 440);
+      }, 320);
     };
     enterBtn?.addEventListener('click', onEnter);
     if (!enterBtn) {
