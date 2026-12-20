@@ -3,11 +3,15 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Section from '../components/Section.astro';
 import Lineage from '../components/Lineage.astro';
+import MediaBrowser from '../components/MediaBrowser.astro';
+import { loadAlbums } from '../data/albums';
 import { MODEL } from '../data/model';
 import { archive } from '../data/archive';
 import type { Section as SectionDef } from '../data/sections';
 
 const sections: SectionDef[] = MODEL.archive;
+/* ميديا PLATO: الأغلفة بتفتح الألبوم في مكانه جوه الأرشيف، مش بتودّي لصفحة تانية */
+const albums = loadAlbums().filter((a) => (a.photos || []).length > 0 || (a.videos || []).length > 0);
 ---
 
 <Base title="PLATO — أرشيف PLATO" description="أسرة PLATO تعتبر من أقدم الأسر الطلابية في كلية الآداب، وبدايتها كانت سنة 2015، ومن وقتها ولحد النهارده والأسرة مستمرة، وبيتعاقب عليها أجيال مختلفة.">
@@ -15,7 +19,9 @@ const sections: SectionDef[] = MODEL.archive;
   {sections.map((section) =>
     section.type === 'generations'
       ? <Lineage heading={section.heading} note={section.note} items={section.items} />
-      : <Section section={section} />
+      : section.type === 'mosaic'
+        ? <MediaBrowser albums={albums} heading={section.heading} />
+        : <Section section={section} />
   )}
   <script>
     import '../scripts/team-render';
