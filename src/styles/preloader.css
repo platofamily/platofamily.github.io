@@ -190,7 +190,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   place-items: center;
   flex: 0 0 auto;
   color: var(--gold);
-  --cd-size: clamp(2.05rem, 3.6vw, 2.75rem);
+  --cd-size: clamp(2.2rem, 3.6vw, 2.75rem);
 }
 .pl__cd-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pl__cd-arc circle {
@@ -220,7 +220,9 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   font-size: var(--cd-size);
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
-  letter-spacing: .01em;
+  letter-spacing: .02em;
+  /* ضبط بصري: النقطة في ٠ بتنزل تحت، فالزوج بيتزح شوية لفوق عشان يبان في نص الحلقة */
+  transform: translateY(.045em);
   color: var(--gold);
   position: relative;
 }
