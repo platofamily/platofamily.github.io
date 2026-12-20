@@ -13,6 +13,8 @@ const boot = () => {
   const base = document.documentElement.getAttribute('data-base') || '/';
   const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
   const ar = (n: number) => String(n).split('').map((d) => AR[Number(d)] ?? d).join('');
+  /* أرقام عربي-هندي في أي عنوان جاي من البيانات، زي باقي الموقع */
+  const arText = (t: string) => t.replace(/[0-9]/g, (d) => AR[Number(d)] ?? d);
   const grid = root.querySelector('[data-mb-grid]') as HTMLElement;
   const stage = root.querySelector('[data-mb-stage]') as HTMLElement;
   const bar = root.querySelector('[data-mb-bar]') as HTMLElement;
@@ -59,8 +61,8 @@ const boot = () => {
 
   const paintCrumb = () => {
     const parts = ['كل الألبومات'];
-    if (album) parts.push(album.title);
-    if (group && level === 'items' && group.title !== album?.title) parts.push(group.title);
+    if (album) parts.push(arText(album.title));
+    if (group && level === 'items' && group.title !== album?.title) parts.push(arText(group.title));
     crumb.textContent = parts.join(' / ');
     backLabel.textContent = 'رجوع';
   };
@@ -79,7 +81,7 @@ const boot = () => {
     img.decoding = 'async';
     cover.appendChild(img);
     const body = el('span', 'album-card__body');
-    body.appendChild(el('span', 'album-card__title', g.title));
+    body.appendChild(el('span', 'album-card__title', arText(g.title)));
     body.appendChild(el('span', 'album-card__count', g.count));
     b.append(cover, body);
     b.addEventListener('click', () => openGroup(g));
@@ -104,7 +106,7 @@ const boot = () => {
       b.appendChild(play);
       if (it.note) b.appendChild(el('span', 'mb__note', it.note));
     }
-    b.setAttribute('aria-label', it.title || (g.kind === 'video' ? 'تشغيل الفيديو' : 'فتح الصورة'));
+    b.setAttribute('aria-label', it.title ? arText(it.title) : g.kind === 'video' ? 'تشغيل الفيديو' : 'فتح الصورة');
     b.addEventListener('click', () => (g.kind === 'video' ? playVideo(it) : openViewer(g, i)));
     return b;
   };
@@ -180,7 +182,7 @@ const boot = () => {
     if (!media.contains(vImg)) media.replaceChildren(vImg);
     const it = g.items[i];
     vImg.src = `${base}assets/${it.src}`;
-    vImg.alt = it.title || '';
+    vImg.alt = it.title ? arText(it.title) : '';
     vCap.textContent = `${ar(i + 1)} من ${ar(g.items.length)}`;
     vPrev.hidden = vNext.hidden = g.items.length < 2;
     if (!viewer.open) viewer.showModal();
@@ -206,7 +208,7 @@ const boot = () => {
     v.poster = `${base}assets/${it.poster || it.thumb}`;
     v.src = `${base}assets/${it.src}`;
     wrap.appendChild(v);
-    vCap.textContent = it.title || '';
+    vCap.textContent = it.title ? arText(it.title) : '';
     vPrev.hidden = vNext.hidden = true;
     media.replaceChildren(wrap);
     if (!viewer.open) viewer.showModal();

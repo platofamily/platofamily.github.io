@@ -45,6 +45,10 @@ const data = albums.map((a) => {
   return { id: a.id, title: a.title, count: albumCount(a), cover: a.cover, coverSmall, coverTiny, coverDims, groups };
 });
 
+/* أرقام عربي-هندي في العناوين، زي باقي الموقع */
+const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+const arText = (t: string) => t.replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)] ?? d);
+
 const payload = JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 
@@ -75,7 +79,7 @@ const payload = JSON.stringify(data).replace(/</g, '\\u003c');
                 src={`${BASE}assets/${a.coverSmall}`}
                 srcset={a.coverTiny ? `${BASE}assets/${a.coverTiny} 480w, ${BASE}assets/${a.coverSmall} 820w` : undefined}
                 sizes={a.coverTiny ? '(max-width: 640px) 46vw, 22vw' : undefined}
-                alt={a.title}
+                alt={arText(a.title)}
                 width={a.coverDims[0]}
                 height={a.coverDims[1]}
                 loading={i < 2 ? 'eager' : 'lazy'}
@@ -84,7 +88,7 @@ const payload = JSON.stringify(data).replace(/</g, '\\u003c');
               />
             </span>
             <span class="album-card__body">
-              <span class="album-card__title">{a.title}</span>
+              <span class="album-card__title">{arText(a.title)}</span>
               <span class="album-card__count">{a.count}</span>
             </span>
           </button>
