@@ -3365,6 +3365,7 @@ body.is-preview { padding-block-start: 34px; }
 .bye__mark { color: var(--logo); display: block; }
 .bye__vale {
   margin: clamp(4px, 1.4vh, 12px) 0 0;
+  direction: ltr;
   font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
   font-size: var(--t-1);
   font-weight: 400;

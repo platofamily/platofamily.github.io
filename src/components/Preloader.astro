@@ -51,8 +51,8 @@ const pre = preloadCopy();
         <circle id="pl-arc" cx="50" cy="50" r="46" pathLength="100" />
       </svg>
       <div class="pl__cd-win">
-        <span class="pl__cd-num" id="pl-count" data-n="10" lang="en" dir="ltr">10</span>
-        <span class="pl__cd-num pl__cd-num--next" id="pl-next" data-n="" lang="en" dir="ltr"></span>
+        <span class="pl__cd-num" id="pl-count" data-n="10" lang="ar-EG" dir="ltr">١٠</span>
+        <span class="pl__cd-num pl__cd-num--next" id="pl-next" data-n="" lang="ar-EG" dir="ltr"></span>
       </div>
       <span class="pl__cd-grk" lang="el" dir="ltr">χρόνος</span>
     </div>
@@ -95,6 +95,10 @@ const pre = preloadCopy();
 
   /* علامة الزيارة: localStorage عشان شاشة الدخول متتكررش في نفس المتصفح */
   const KEY = 'plato-entered-v1';
+  /* أرقام عربي-هندي: نفس نظام الترقيم في الموقع كله */
+  const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  const arNum = (n: number | string) => String(n).replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
+  const BLUR_MAX = 14;
   const DURATION = 10000;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -134,7 +138,7 @@ const pre = preloadCopy();
     let flipTimer = 0;
     let sweepTimer = 0;
     const setCount = (n: number) => {
-      const text = String(n);
+      const text = arNum(n);
       if (arcEl) arcEl.style.strokeDashoffset = String(Math.max(0, 10 - n) * 10);
       if (!countEl || countEl.textContent === text) return;
       if (reduce || !nextEl || !cdWin) {
@@ -193,6 +197,7 @@ const pre = preloadCopy();
     };
 
     const still = () => {
+      root.style.setProperty('--blur', '0px');
       setCount(1);
       sand(1);
       root.classList.add('is-ready');
@@ -210,6 +215,8 @@ const pre = preloadCopy();
         if (leaving) return;
         const p = Math.min(1, (now - start) / duration);
         sand(p);
+        /* التشويش بيخف مع نفس النسبة اللي بيخف بيها الرقم: أقصى تشويش في الأول، ووضوح كامل عند الصفر */
+        root.style.setProperty('--blur', `${(BLUR_MAX * (1 - p)).toFixed(2)}px`);
         const value = Math.max(0, Math.ceil(10 * (1 - p)));
         if (value !== last) {
           last = value;
