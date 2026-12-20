@@ -80,7 +80,7 @@ const show = !!(initial.prev || initial.next);
   type Sub = { href: string; hash: string; label: string };
   type Sec = { r: string; l: string; subs: Sub[] };
   type Model = { top: { href: string; label: string }[]; sections: Sec[] };
-  type Step = { kind: 'page' | 'section'; href: string; title: string } | null;
+  type Step = { kind: 'page' | 'section' | 'up'; href: string; title: string } | null;
 
   const nav = document.querySelector<HTMLElement>('[data-pager]');
 
@@ -94,6 +94,7 @@ const show = !!(initial.prev || initial.next);
     const LABELS = {
       page: { prev: 'الصفحة اللي قبلها', next: 'الصفحة اللي بعدها' },
       section: { prev: 'القسم اللي قبله', next: 'القسم اللي بعده' },
+      up: { prev: 'القسم', next: 'القسم' },
     };
     const AR = '٠١٢٣٤٥٦٧٨٩';
     const ar = (value: number) =>
@@ -136,7 +137,7 @@ const show = !!(initial.prev || initial.next);
         meta: `${section.l} · ${ar(index + 1)} من ${ar(subs.length)}`,
         prev: (index > 0
           ? { kind: 'page' as const, href: subs[index - 1].href, title: subs[index - 1].label }
-          : { kind: 'section' as const, href: section.r, title: section.l }) as Step,
+          : { kind: 'up' as const, href: section.r, title: section.l }) as Step,
         next: (index < subs.length - 1
           ? { kind: 'page' as const, href: subs[index + 1].href, title: subs[index + 1].label }
           : nextTop

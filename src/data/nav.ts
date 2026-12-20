@@ -164,6 +164,7 @@ export const topLevels: { href: string; label: string }[] = [
 export const pagerLabels = {
   page: { prev: 'الصفحة اللي قبلها', next: 'الصفحة اللي بعدها' },
   section: { prev: 'القسم اللي قبله', next: 'القسم اللي بعده' },
+  up: { prev: 'القسم', next: 'القسم' },
 };
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
@@ -188,7 +189,7 @@ export function fixedIndexFor(path: string): number {
   return section.subs.findIndex((sub) => !sub.hash && sub.href.split('#')[0] === path);
 }
 
-export type PagerItem = { kind: 'page' | 'section'; href: string; title: string };
+export type PagerItem = { kind: 'page' | 'section' | 'up'; href: string; title: string };
 export type PagerState = { level: 'top' | 'sub'; meta: string; prev: PagerItem | null; next: PagerItem | null };
 
 export function pagerState(path: string, activeIndex: number): PagerState {
@@ -219,7 +220,7 @@ export function pagerState(path: string, activeIndex: number): PagerState {
     prev:
       i > 0
         ? { kind: 'page', href: subs[i - 1].href, title: subs[i - 1].label }
-        : { kind: 'section', href: section.root, title: section.label },
+        : { kind: 'up', href: section.root, title: section.label },
     next:
       i < subs.length - 1
         ? { kind: 'page', href: subs[i + 1].href, title: subs[i + 1].label }
