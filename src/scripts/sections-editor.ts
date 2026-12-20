@@ -35,8 +35,8 @@ const TYPE_LABEL: Record<string, string> = {
   examMosaic: 'موزاييك امتحانات',
   natureBlock: 'بلوك طبيعة الدراسة',
   branchMatcher: 'محدد الشُّعبة',
-  shelfHero: 'لمحة الأجيال',
-  generations: 'الأجيال والقيادات',
+  shelfHero: 'القيادة الحالية',
+  generations: 'قيادات الأجيال',
   contactList: 'بيانات تواصل',
   applyBlock: 'بلوك التقديم',
 };

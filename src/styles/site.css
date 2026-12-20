@@ -1690,6 +1690,53 @@ main { padding-block-start: var(--header-h); }
 .admin__title { font-size: var(--t-2); margin: 0; }
 .admin__quote { margin: 0; color: var(--muted); font-size: var(--t-6); text-align: center; }
 
+/* شاشة الدخول: الصورة في إطار، الاسم تحتها، والنموذج قطعة واحدة */
+.admin__portrait {
+  position: relative;
+  width: clamp(132px, 34vw, 156px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 7px;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--gold) 58%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 0 0 7px var(--surface),
+    0 0 0 8px color-mix(in srgb, var(--gold) 24%, transparent),
+    0 16px 30px rgba(24, 18, 12, .16);
+}
+.admin__portrait .admin__avatar { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: block; }
+.admin__portrait .admin__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.admin__name {
+  margin: 8px 0 0;
+  font-family: 'Cinzel', var(--font-head);
+  font-weight: 500;
+  font-size: clamp(1.02rem, 2.6vw, 1.18rem);
+  letter-spacing: .16em;
+  text-indent: .16em;
+  color: var(--ink);
+}
+.admin__hair {
+  display: block;
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.admin__gate .admin__fields {
+  width: 100%;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.admin__gate .admin__field { padding: 11px 14px 12px; gap: 3px; }
+.admin__gate .admin__field + .admin__field { border-block-start: 1px solid var(--rule); }
+.admin__gate .admin__field input { border: 0; background: transparent; padding: 2px 0 0; }
+.admin__gate .admin__field input:focus-visible { outline: 0; }
+.admin__gate .admin__fields:focus-within {
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 30%, transparent);
+}
+
 .admin__field { display: grid; gap: 6px; width: 100%; }
 .admin__field span { font-size: var(--t-7); color: var(--muted); }
 .admin__field input {

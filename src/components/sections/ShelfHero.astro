@@ -13,7 +13,7 @@ const { anchor, heading, label, year, head, vice } = Astro.props;
     </div>
 
     <div class="shelf-hero__head">
-      <span class="shelf-hero__label">{label}</span>
+      {label !== heading && <span class="shelf-hero__label">{label}</span>}
       <span class="shelf-hero__year">{year}</span>
       <span class="shelf-hero__names">{head} — {vice}</span>
     </div>

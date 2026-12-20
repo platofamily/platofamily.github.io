@@ -12,18 +12,24 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
   <section class="admin" id="admin">
     <div class="admin__gate" id="admin-gate">
       <div class="admin__card">
-        <Photo src={brand.avatar} class="admin__avatar" alt="صورة إدارة PLATO" />
+        <div class="admin__portrait">
+          <Photo src={brand.avatar} class="admin__avatar" alt="صورة إدارة PLATO" />
+        </div>
+        <p class="admin__name" dir="ltr" lang="en">Shahd Walid</p>
+        <span class="admin__hair" aria-hidden="true"></span>
         <h1 class="admin__title">الإدارة</h1>
         <p class="admin__quote">من يحرس حكاية، لا يحرس ملفات.</p>
         <form id="admin-form" novalidate>
-          <label class="admin__field">
-            <span>اسم المستخدم</span>
-            <input id="admin-user" type="text" dir="ltr" autocomplete="username" spellcheck="false" />
-          </label>
-          <label class="admin__field">
-            <span>كلمة المرور</span>
-            <input id="admin-pass" type="password" dir="ltr" autocomplete="current-password" />
-          </label>
+          <div class="admin__fields">
+            <label class="admin__field">
+              <span>اسم المستخدم</span>
+              <input id="admin-user" type="text" dir="ltr" autocomplete="username" spellcheck="false" />
+            </label>
+            <label class="admin__field">
+              <span>كلمة المرور</span>
+              <input id="admin-pass" type="password" dir="ltr" autocomplete="current-password" />
+            </label>
+          </div>
           <p class="admin__error" id="admin-error" hidden>اسم المستخدم أو كلمة المرور غير صحيحة</p>
           <p class="admin__lock" id="admin-lock" hidden></p>
           <button class="btn btn--solid admin__submit" type="submit" id="admin-submit">دخول</button>

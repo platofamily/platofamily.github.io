@@ -488,7 +488,7 @@
       "id": "shelf",
       "type": "shelfHero",
       "anchor": "shelf",
-      "heading": "لمحة الأجيال",
+      "heading": "القيادة الحالية",
       "label": "القيادة الحالية",
       "year": "2026/2027",
       "head": "شروق طارق",
@@ -586,7 +586,7 @@
       "id": "timeline",
       "type": "generations",
       "anchor": "timeline",
-      "heading": "الأجيال والقيادات",
+      "heading": "قيادات الأجيال",
       "items": [
         {
           "id": "g2015",

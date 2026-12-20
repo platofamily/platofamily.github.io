@@ -19,7 +19,7 @@ export const searchIndex: SearchEntry[] = [
   { t: 'إفطار الفلاسفة السنوي', s: 'بنعمل ايه', h: '/work#iftar' },
   { t: 'أرشيف PLATO', s: 'أقسام الموقع', h: '/archive' },
   { t: 'القيادة الحالية', s: 'أرشيف PLATO', h: '/archive#shelf' },
-  { t: 'الأجيال والقيادات', s: 'أرشيف PLATO', h: '/archive#timeline' },
+  { t: 'قيادات الأجيال', s: 'أرشيف PLATO', h: '/archive#timeline' },
   { t: 'هويتنا', s: 'أرشيف PLATO', h: '/archive#identity' },
   { t: 'أثرنا في القسم', s: 'أرشيف PLATO', h: '/archive#impact' },
   { t: 'ميديا PLATO', s: 'أرشيف PLATO', h: '/archive/media' },

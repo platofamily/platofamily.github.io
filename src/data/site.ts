@@ -60,9 +60,8 @@ export const sections: NavSection[] = [
       { label: 'ميديا PLATO', href: '/archive/media' },
     ],
   },
-  { label: 'التقديمات', href: '/apply', children: [] },
   {
-    label: 'خليك معانا',
+    label: 'خليك جزء من أسرتنا',
     href: '/join',
     children: [
       { label: 'الصفحة الرسمية للأسرة', href: links.facebookPage },
@@ -70,6 +69,7 @@ export const sections: NavSection[] = [
       { label: 'جروب المستوى الثاني', href: links.group2 },
       { label: 'جروب المستوى الثالث', href: links.group3 },
       { label: 'جروب المستوى الرابع', href: links.group4 },
+      { label: 'التقديمات', href: '/apply' },
       { label: 'تواصل مع مقرر الأسرة', href: '/join/contact' },
     ],
   },
@@ -82,7 +82,7 @@ export const leadershipNav: NavSection = {
   href: '/archive#shelf',
   children: [
     { label: 'القيادة الحالية', href: '/archive#shelf' },
-    { label: 'الأجيال والقيادات', href: '/archive#timeline' },
+    { label: 'قيادات الأجيال', href: '/archive#timeline' },
   ],
 };
 export const leadershipHashes = ['#shelf', '#timeline'];
