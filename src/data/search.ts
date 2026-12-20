@@ -25,7 +25,6 @@ export const searchIndex: SearchEntry[] = [
   { t: 'ميديا PLATO', s: 'أرشيف PLATO', h: '/archive/media' },
   { t: 'خليك معانا', s: 'أقسام الموقع', h: '/join' },
   { t: 'تواصل مع مقرر الأسرة', s: 'خليك معانا', h: '/join/contact' },
-  { t: 'التقديمات', s: 'أقسام الموقع', h: '/apply' },
   { t: 'الصفحة مش موجودة', s: 'PLATO', h: '/404' },
   { t: 'آخر الأنشطة', s: 'بنعمل ايه', h: '/work#activities' },
   { t: 'أرقام', s: 'الرئيسية', h: '/#numbers' },
