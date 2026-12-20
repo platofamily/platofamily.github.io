@@ -2,7 +2,7 @@
    مفيش تحميل لأي صورة إلا لما المستوى بتاعها يفتح. */
 
 type Item = { src: string; thumb: string; w: number; h: number; title?: string; note?: string; poster?: string };
-type Group = { id: string; title: string; kind: 'photo' | 'video'; items: Item[] };
+type Group = { id: string; title: string; kind: 'photo' | 'video'; count: string; items: Item[] };
 type Album = { id: string; title: string; count: string; cover: string; groups: Group[] };
 
 const root = document.querySelector('[data-media-browser]') as HTMLElement | null;
@@ -10,6 +10,8 @@ const raw = document.getElementById('mb-data');
 if (root && raw) {
   const albums: Album[] = JSON.parse(raw.textContent || '[]');
   const base = document.documentElement.getAttribute('data-base') || '/';
+  const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  const ar = (n: number) => String(n).split('').map((d) => AR[Number(d)] ?? d).join('');
   const grid = root.querySelector('[data-mb-grid]') as HTMLElement;
   const stage = root.querySelector('[data-mb-stage]') as HTMLElement;
   const bar = root.querySelector('[data-mb-bar]') as HTMLElement;
@@ -46,7 +48,7 @@ if (root && raw) {
     if (album) parts.push(album.title);
     if (group && level === 'items' && group.title !== album?.title) parts.push(group.title);
     crumb.textContent = parts.join(' / ');
-    backLabel.textContent = level === 'items' && album && album.groups.length > 1 ? album.title : 'كل الألبومات';
+    backLabel.textContent = 'رجوع';
   };
 
   const folderCard = (g: Group) => {
@@ -64,7 +66,7 @@ if (root && raw) {
     cover.appendChild(img);
     const body = el('span', 'album-card__body');
     body.appendChild(el('span', 'album-card__title', g.title));
-    body.appendChild(el('span', 'album-card__count', g.kind === 'video' ? `${g.items.length} فيديو` : `${g.items.length} صورة`));
+    body.appendChild(el('span', 'album-card__count', g.count));
     b.append(cover, body);
     b.addEventListener('click', () => openGroup(g));
     return b;
@@ -162,7 +164,7 @@ if (root && raw) {
     const it = g.items[i];
     vImg.src = `${base}assets/${it.src}`;
     vImg.alt = it.title || '';
-    vCap.textContent = `${i + 1} / ${g.items.length}`;
+    vCap.textContent = `${ar(i + 1)} من ${ar(g.items.length)}`;
     vPrev.hidden = vNext.hidden = g.items.length < 2;
     if (!viewer.open) viewer.showModal();
     document.documentElement.style.overflow = 'hidden';
@@ -174,7 +176,7 @@ if (root && raw) {
     vi = (vi + d + group.items.length) % group.items.length;
     const it = group.items[vi];
     vImg.src = `${base}assets/${it.src}`;
-    vCap.textContent = `${vi + 1} / ${group.items.length}`;
+    vCap.textContent = `${ar(vi + 1)} من ${ar(group.items.length)}`;
   };
 
   const playVideo = (it: Item) => {

@@ -3511,6 +3511,8 @@ html[data-theme="night"] .site-header .site-header__mark { color: #ffffff; }
 }
 .mb__player { display: grid; place-items: center; width: 100%; }
 .mb__cap { color: #f0e7d6; font-size: var(--t-6); text-align: center; }
+.mb__nav { display: grid; place-items: center; }
+.mb__nav svg { display: block; }
 .mb__nav, .mb__close {
   position: absolute;
   z-index: 2;
@@ -3524,8 +3526,8 @@ html[data-theme="night"] .site-header .site-header__mark { color: #ffffff; }
   line-height: 1;
   cursor: pointer;
 }
-.mb__nav--prev { inset: 50% auto auto 12px; translate: 0 -50%; }
-.mb__nav--next { inset: 50% 12px auto auto; translate: 0 -50%; }
+.mb__nav--next { inset: 50% auto auto 12px; translate: 0 -50%; }
+.mb__nav--prev { inset: 50% 12px auto auto; translate: 0 -50%; }
 .mb__close { inset: 12px 12px auto auto; }
 .mb__nav:focus-visible, .mb__close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 520px) {
@@ -3549,8 +3551,8 @@ button.album-card:hover, button.album-card:focus-visible { border-color: color-m
 button.album-card:focus-visible { outline: 2px solid color-mix(in srgb, var(--ink) 45%, transparent); outline-offset: 2px; }
 .albums.albums--folders {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  max-width: 760px;
 }
+@media (min-width: 900px) { .albums.albums--folders { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* العارض: الهيدر والدوك يختفوا وقت العرض */
 html.mb-viewing .site-header,
 html.mb-viewing .dock,

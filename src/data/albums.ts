@@ -33,12 +33,26 @@ export function loadAlbums(): Album[] {
 const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 export const arNum = (n: number): string => String(n).split('').map((d) => AR_DIGITS[Number(d)] ?? d).join('');
 
+/** عدّ صحيح بالعربي: مفرد ومثنى وجمع (٣–١٠ جمع، ١١+ مفرد). */
+export function countLabel(kind: 'photo' | 'video', n: number): string {
+  if (kind === 'photo') {
+    if (n === 1) return 'صورة واحدة';
+    if (n === 2) return 'صورتان';
+    if (n >= 3 && n <= 10) return `${arNum(n)} صور`;
+    return `${arNum(n)} صورة`;
+  }
+  if (n === 1) return 'فيديو واحد';
+  if (n === 2) return 'فيديوهان';
+  if (n >= 3 && n <= 10) return `${arNum(n)} فيديوهات`;
+  return `${arNum(n)} فيديو`;
+}
+
 /** نص العدّاد: صور وفيديوهات، أو الصور بس، أو الفيديوهات بس. */
 export function albumCount(a: Album): string {
   const photos = (a.photos || []).length;
   const videos = (a.videos || []).length;
-  if (photos && videos) return `${arNum(photos)} صورة و${arNum(videos)} فيديوهات`;
-  if (photos) return `${arNum(photos)} صورة`;
-  if (videos) return videos === 1 ? 'فيديو واحد' : `${arNum(videos)} فيديوهات`;
+  if (photos && videos) return `${countLabel('photo', photos)} و${countLabel('video', videos)}`;
+  if (photos) return countLabel('photo', photos);
+  if (videos) return countLabel('video', videos);
   return a.count || '';
 }
