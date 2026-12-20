@@ -33,6 +33,11 @@ const rawIndex: SearchEntry[] = [
 
 /* فهرس الموقع بيضم صفحات الموقع بس: اللينكات الخارجية مش صفحات،
    وصفحة 404 مش وجهة تتنقر من البحث. */
-export const searchIndex: SearchEntry[] = rawIndex.filter(
-  (entry) => !/^https?:/i.test(entry.h) && entry.h !== '/404',
-);
+const seen = new Set<string>();
+export const searchIndex: SearchEntry[] = rawIndex.filter((entry) => {
+  if (/^https?:/i.test(entry.h) || entry.h === '/404') return false;
+  /* وجهة واحدة بمدخل واحد: المدخل المكتوب فوق هو اللي بيفضل */
+  if (seen.has(entry.h)) return false;
+  seen.add(entry.h);
+  return true;
+});

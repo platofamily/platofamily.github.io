@@ -225,7 +225,11 @@ function render(query: string) {
 
   // مطابقات العنوان/القسم كلها تظهر. مطابقة النص العام بتظهر مرة واحدة لكل صفحة
   // عشان الصفحة الواحدة ما تتكررش بنفس المقتطف أربع مرات.
-  const shown = hits.map((hit) => hit.item);
+  /* وجهة واحدة مرة واحدة، حتى لو أكتر من مدخل طابق */
+  const seenHref = new Set<string>();
+  const shown = hits
+    .map((hit) => hit.item)
+    .filter((item) => (seenHref.has(item.h) ? false : (seenHref.add(item.h), true)));
 
   emptyEl.hidden = shown.length > 0;
 
