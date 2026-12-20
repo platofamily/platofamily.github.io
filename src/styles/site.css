@@ -3578,3 +3578,51 @@ html.mb-viewing .site-footer { visibility: hidden; }
 .stage.stage--imaged .stage__inner { grid-template-columns: minmax(0, 1fr); }
 .stage.stage--imaged .stage__media { aspect-ratio: 16 / 9; order: 0; }
 .stage.stage--imaged .stage__text { order: 1; }
+
+/* ---------------------- دعوة التقديم: تظهر لما يكون فيه لينك فورم ---------------------- */
+.invite {
+  display: grid;
+  justify-self: center;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  width: min(100%, 620px);
+  margin-block: clamp(6px, 1.6vw, 14px) clamp(14px, 3vw, 26px);
+}
+.invite__rule {
+  width: min(120px, 34vw);
+  height: 1px;
+  background: var(--gold);
+  transform-origin: right center;
+}
+html.js .invite__rule { transform: scaleX(0); transition: transform 1.15s var(--ease); }
+html.js .invite.is-in .invite__rule { transform: scaleX(1); }
+.invite__title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: var(--t-3);
+  font-weight: 700;
+  color: var(--ink);
+}
+.invite__line {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-5);
+  line-height: 1.85;
+}
+html.js .invite__line {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .85s var(--ease), transform .85s var(--ease);
+}
+html.js .invite.is-in .invite__line { opacity: 1; transform: none; }
+html.js .invite.is-in .invite__line--2 { transition-delay: .16s; }
+.invite__btn { opacity: 1; }
+.apply__slot { justify-self: center; }
+.invite__btn { margin-block-start: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .invite__rule, .invite__line { transition: none; }
+  .invite__rule { transform: scaleX(1); }
+  .invite__line { opacity: 1; transform: none; }
+}

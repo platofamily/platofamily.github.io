@@ -28,6 +28,15 @@ const chip = state === 'closed' ? closedText : state === 'soon' ? soonText : ope
     <p class="apply__line">{line}</p>
     <ShareButton title={shareTitle} />
     {showForm && (
+      <div class="invite" data-invite>
+        <span class="invite__rule" aria-hidden="true"></span>
+        <h2 class="invite__title">الانضمام إلى PLATO</h2>
+        <p class="invite__line">لا نطلب منك أن تكون قد وصلت. نطلب أن تكون مستعدًا للسير.</p>
+        <p class="invite__line invite__line--2">هنا من يسأل معك، لا من يجيب عنك.</p>
+        <a class="btn btn--solid invite__btn" href={formUrl} target="_blank" rel="noopener">املأ الفورم</a>
+      </div>
+    )}
+    {showForm && (
       <div class="apply__slot" data-apply-slot>
         <iframe class="apply__frame" data-apply-frame src={formUrl} title="فورم التقديم" loading="lazy" referrerpolicy="no-referrer"></iframe>
       </div>
@@ -35,3 +44,26 @@ const chip = state === 'closed' ? closedText : state === 'soon' ? soonText : ope
     {chip && <p class="apply__closed" data-apply-closed>{chip}</p>}
   </div>
 </section>
+
+<script>
+  const invites = document.querySelectorAll<HTMLElement>('[data-invite]');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  invites.forEach((el) => {
+    if (still || !('IntersectionObserver' in window)) {
+      el.classList.add('is-in');
+      return;
+    }
+    const io = new IntersectionObserver(
+      (rows) => {
+        rows.forEach((row) => {
+          if (row.isIntersecting) {
+            el.classList.add('is-in');
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+  });
+</script>
