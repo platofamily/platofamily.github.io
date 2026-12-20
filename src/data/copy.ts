@@ -104,6 +104,21 @@ function loadPages(): Record<string, any[]> {
   return pagesCache as Record<string, any[]>;
 }
 
+function findById(nodes: any[], id: string): any | null {
+  for (const node of nodes) {
+    if (!node || typeof node !== 'object') continue;
+    if (node.id === id && (node.title || node.heading || node.label)) return node;
+    for (const key of Object.keys(node)) {
+      const value = (node as any)[key];
+      if (Array.isArray(value)) {
+        const hit = findById(value, id);
+        if (hit) return hit;
+      }
+    }
+  }
+  return null;
+}
+
 /** اسم القسم كما يظهر في القائمة الجانبية: الاسم القصير، وإلا عنوان القسم. */
 export function sectionMenuLabel(href: string, fallback: string): string {
   const [pathPart, hash] = href.split('#');
@@ -111,8 +126,13 @@ export function sectionMenuLabel(href: string, fallback: string): string {
   const key = PAGE_KEY[pathPart] || '';
   const list = loadPages()[key] || [];
   const sec = list.find((s: any) => s && s.anchor === hash);
-  if (!sec) return fallback;
-  return clean(sec.menuLabel) || clean(sec.heading) || clean(sec.title) || clean(sec.label) || fallback;
+  if (sec) {
+    return clean(sec.menuLabel) || clean(sec.heading) || clean(sec.title) || clean(sec.label) || fallback;
+  }
+  /* بعض المراسي جوه عناصر متداخلة (مراحل «بنعمل ايه»): بندوّر عليها بالمعرّف */
+  const nested = findById(list, hash);
+  if (nested) return clean(nested.menuLabel) || clean(nested.title) || clean(nested.heading) || fallback;
+  return fallback;
 }
 
 /** سطور اقتباس القائمة الجانبية. */
