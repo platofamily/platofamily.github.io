@@ -51,9 +51,11 @@
 
 .site-header__brand {
   justify-self: center;
-  text-decoration: none;
   display: inline-flex;
   align-items: center;
+  cursor: default;
+  user-select: none;
+  pointer-events: none;
 }
 /* PLATO في الهيدر: نفس حروف اللوجو الأصلي، مش خط شبيه.
    أسود في النهاري، أبيض في الليلي. */
