@@ -192,7 +192,7 @@ html[data-theme="night"] .dock.is-on-dark .dock__inner {
 /* الشريط ما بيصغرش وقت السكرول: نفس المقاس دايماً */
 .dock--compact .dock__item { padding: 7px 11px 6px; }
 
-@media (max-width: 520px) {
+@media (max-width: 760px) {
   .dock { inset-block-end: 12px; padding-inline: 8px; }
   .dock__inner { padding: 5px 4px; border-radius: 14px; gap: 0; width: 100%; }
   /* الستة مع أسمائهم: كل عنصر بياخد سُدس الشريط، والاسم بيلف على سطرين

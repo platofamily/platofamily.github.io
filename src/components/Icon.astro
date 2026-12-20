@@ -4,6 +4,9 @@ const { name, size = 22, cls = '' } = Astro.props;
 
 const icons: Record<string, string> = {
   menu: '<path d="M4 7h16"/><path d="M4 12h11"/><path d="M4 17h16"/>',
+  home: '<path d="M4 10.6L12 4l8 6.6"/><path d="M6.2 9.4v9.8h11.6V9.4"/><path d="M10.2 19.2v-5.4h3.6v5.4"/>',
+  media: '<rect x="3.6" y="5.2" width="16.8" height="13.6" rx="1.6"/><circle cx="9" cy="10" r="1.5"/><path d="M4.4 16.4l4.4-4.2 3.2 3 2.4-2.2 4.8 4.4"/>',
+  chat: '<path d="M4.4 6.2h15.2v9.2H12l-4.6 3.4v-3.4H4.4z"/><path d="M8.2 10.8h7.6"/>',
   who: '<circle cx="12" cy="8.6" r="3.2"/><path d="M4.9 19.6c.7-3.4 3.5-5.4 7.1-5.4s6.4 2 7.1 5.4"/>',
   work: '<path d="M12 3.6c.7 3.7 2.7 5.7 6.4 6.4-3.7.7-5.7 2.7-6.4 6.4-.7-3.7-2.7-5.7-6.4-6.4 3.7-.7 5.7-2.7 6.4-6.4z"/><path d="M18.6 16.4v3.6"/><path d="M16.8 18.2h3.6"/>',
   archive: '<path d="M4.5 5.6v13"/><path d="M9 5.6v13"/><path d="M13.5 5.6v13"/><path d="M18.4 6.1l1.9 12.4"/><path d="M3 19.4h17.6"/>',

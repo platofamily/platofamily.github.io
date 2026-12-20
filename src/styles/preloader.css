@@ -127,7 +127,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   --fig-h: min(56vh, 600px, 62vw);
   direction: ltr;
   display: grid;
-  grid-template-columns: auto auto;
+  grid-template-columns: auto auto auto;
   align-items: center;
   gap: calc(var(--fig-h) * 0.13);
 }
@@ -158,7 +158,8 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   position: relative;
   height: var(--fig-h);
   aspect-ratio: 480 / 1080;
-  filter: blur(var(--blur, 0px)) drop-shadow(0 16px 26px rgba(24, 18, 12, .34));
+  /* التمثال حاد: التشويش للخلفية بس */
+  filter: drop-shadow(0 16px 26px rgba(24, 18, 12, .34));
 }
 .pl__statue {
   display: block;

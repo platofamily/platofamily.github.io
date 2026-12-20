@@ -122,7 +122,7 @@ const archiveSections: SectionDef[] = [
   { id: 'identity', type: 'textBlock', anchor: 'identity', heading: 'هويتنا', paragraphs: archive.identity.map((t) => ({ text: t })) },
   { id: 'thanks', type: 'pullQuote', anchor: 'thanks', text: archive.thanks, mark: true },
   { id: 'impact', type: 'textBlock', anchor: 'impact', heading: 'أثرنا في القسم', paragraphs: archive.impact.map((t) => ({ text: t })) },
-  { id: 'media', type: 'mosaic', anchor: 'media', heading: 'الصور والفيديو', items: archive.albums.filter((a) => !('mediaOnly' in a)) },
+  { id: 'media', type: 'mosaic', anchor: 'media', heading: 'ميديا PLATO', items: archive.albums.filter((a) => !('mediaOnly' in a)) },
   { id: 'closing', type: 'textBlock', anchor: 'closing', paragraphs: archive.closing.map((t) => ({ text: t })) },
 ];
 

@@ -22,7 +22,7 @@ export const searchIndex: SearchEntry[] = [
   { t: 'الأجيال والقيادات', s: 'أرشيف PLATO', h: '/archive#timeline' },
   { t: 'هويتنا', s: 'أرشيف PLATO', h: '/archive#identity' },
   { t: 'أثرنا في القسم', s: 'أرشيف PLATO', h: '/archive#impact' },
-  { t: 'الصور والفيديو', s: 'أرشيف PLATO', h: '/archive/media' },
+  { t: 'ميديا PLATO', s: 'أرشيف PLATO', h: '/archive/media' },
   { t: 'خليك معانا', s: 'أقسام الموقع', h: '/join' },
   { t: 'تواصل مع مقرر الأسرة', s: 'خليك معانا', h: '/join/contact' },
   { t: 'التقديمات', s: 'أقسام الموقع', h: '/apply' },

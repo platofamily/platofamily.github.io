@@ -20,7 +20,7 @@ export type Tab = { label: string; href: string };
 export const sectionTabs: Record<string, Tab[]> = {
   '/archive': [
     { label: pageName('/archive', 'أرشيف PLATO'), href: '/archive' },
-    { label: pageName('/archive/media', 'الصور والفيديو'), href: '/archive/media' },
+    { label: pageName('/archive/media', 'ميديا PLATO'), href: '/archive/media' },
   ],
   '/join': [
     { label: pageName('/join', 'خليك معانا'), href: '/join' },

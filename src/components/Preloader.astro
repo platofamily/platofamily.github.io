@@ -33,6 +33,10 @@ const pre = preloadCopy();
 
   <div class="pl__stage">
     <div class="pl__lockup">
+      <div class="pl__brand">
+        <LogoMark size={190} cls="pl__mark" />
+        <span class="pl__word wordmark">PLATO</span>
+      </div>
       <span class="pl__rule" aria-hidden="true"></span>
       <div class="pl__figure">
         <img class="pl__statue" id="pl-statue" src={statue} alt="" width="480" height="1080" loading="eager" decoding="sync" fetchpriority="high" />
@@ -142,7 +146,7 @@ const pre = preloadCopy();
     let sweepTimer = 0;
     const setCount = (n: number) => {
       const text = arNum(n);
-      if (arcEl) arcEl.style.strokeDashoffset = String(Math.max(0, 10 - n) * 10);
+      if (arcEl) arcEl.style.strokeDashoffset = String(Math.min(100, Math.max(0, ((10 - n) / 9) * 100)));
       if (!countEl || countEl.textContent === text) return;
       if (reduce || !nextEl || !cdWin) {
         countEl.textContent = text;
@@ -216,11 +220,12 @@ const pre = preloadCopy();
       const start = performance.now();
       const frame = (now: number) => {
         if (leaving) return;
-        const p = Math.min(1, (now - start) / duration);
+        const p = Math.min(1, Math.max(0, (now - start) / duration));
         sand(p);
         /* التشويش بيخف مع نفس النسبة اللي بيخف بيها الرقم: أقصى تشويش في الأول، ووضوح كامل عند الصفر */
         root.style.setProperty('--blur', `${(BLUR_MAX * (1 - p)).toFixed(2)}px`);
-        const value = Math.max(0, Math.ceil(10 * (1 - p)));
+        /* ١٠ ← ١: مفيش ١١ في الأول ولا ٠ في الآخر */
+        const value = Math.max(1, Math.ceil(10 - 9 * p));
         if (value !== last) {
           last = value;
           setCount(value);
