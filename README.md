@@ -15,10 +15,13 @@ npm run build    # static output in dist/
 
 ## Editing content
 
-Content lives in `public/content.json` and is edited through `/admin/` on the
-live site. The admin page pushes `content.json` (and any uploaded media) to this
-repository with a fine-grained token that has `Contents: Read and write` on this
-repository only. The token is stored in the editor's own browser.
+Content lives in `public/data/site.json` and is edited through `/admin/` on the
+live site. That file is the only place text lives: the admin page pushes
+`site.json` (and any uploaded media) to this repository with a fine-grained token
+that has `Contents: Read and write` on this repository only, and the site rebuilds
+from it. The token is stored in the editor's own browser. The admin's export
+button saves a backup of what it publishes (`plato-content-backup.json`), and the
+import button reads that same file back as a preview.
 
 ## Layout
 
@@ -26,4 +29,4 @@ repository only. The token is stored in the editor's own browser.
 - `src/components` — shared UI
 - `src/data` — page content and media manifests
 - `public/assets` — images, video, fonts, logo
-- `public/content.json` — editable text overrides
+- `public/data/site.json` — the one place the site's text lives

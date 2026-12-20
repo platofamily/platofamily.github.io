@@ -97,19 +97,6 @@ export function writeLocal(map: Record<string, string>) {
   }
 }
 
-export async function fetchPublished(): Promise<Record<string, string>> {
-  const raw = document.documentElement.dataset.base || '/';
-  const base = raw.endsWith('/') ? raw : `${raw}/`;
-  try {
-    const res = await fetch(`${base}content.json`, { cache: 'no-cache' });
-    if (!res.ok) return {};
-    const data = await res.json();
-    return data && typeof data === 'object' ? (data as Record<string, string>) : {};
-  } catch {
-    return {};
-  }
-}
-
 function applyMap(map: Record<string, string>) {
   if (!Object.keys(map).length) return;
   const main = document.getElementById('main');
@@ -126,7 +113,7 @@ function applyMap(map: Record<string, string>) {
 }
 
 export async function applyContent() {
-  const published = await fetchPublished();
-  applyMap({ ...published, ...readLocal() });
+  /* مصدر واحد للنص: site.json وقت البناء. اللي هنا معاينة محلية بس، مش نشر. */
+  applyMap(readLocal());
 }
 

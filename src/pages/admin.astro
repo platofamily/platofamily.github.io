@@ -194,7 +194,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
 </Base>
 
 <script>
-  import { collectEditable, readLocal, writeLocal, fetchPublished, type Editable } from '../scripts/content-lib';
+  import { collectEditable, readLocal, writeLocal, type Editable } from '../scripts/content-lib';
   import { loadSite, publishSite, previewSite, endPreview, publishPages, fetchApply, publishApply, publishSitePatch, fetchPassHash, publishPassHash } from '../scripts/admin-store';
   import type { SiteData } from '../scripts/site-data';
 
@@ -376,7 +376,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
     if (!fieldsEl || !pageSelect) return;
     const path = pageSelect.value;
     fieldsEl.innerHTML = '<p class="admin__status">جاري التحميل…</p>';
-    published = await fetchPublished();
+    published = {};
     overrides = readLocal();
     try {
       const url = path === '/' ? BASE : BASE + path.replace(/^\//, '') + '/';
@@ -589,15 +589,16 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
   document.querySelectorAll('[data-end-preview]').forEach((b) => b.addEventListener('click', () => { endPreview(); say('اتقفلت المعاينة.', 'ok'); }));
 
   $('admin-export')?.addEventListener('click', () => {
-    const all = clean({ ...published, ...readLocal(), ...collectFields() });
+    /* نسخة احتياطية من اللي اللوحة بتنشره: نفس شكل site.json */
+    const all = currentModel();
     const blob = new Blob([JSON.stringify(all, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'content.json';
+    a.download = 'plato-content-backup.json';
     a.click();
     URL.revokeObjectURL(url);
-    if (statusEl) statusEl.textContent = 'اتنزّل content.json — ارفعه في public جوه الريبو.';
+    if (statusEl) statusEl.textContent = 'اتنزّلت نسخة احتياطية: plato-content-backup.json — ده اللي اللوحة بتنشره.';
   });
 
   const importInput = $('admin-import') as HTMLInputElement | null;
@@ -608,9 +609,16 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
     try {
       const data = JSON.parse(await file.text());
       if (data && typeof data === 'object') {
-        writeLocal(clean(data as Record<string, unknown>));
-        await loadPage();
-        if (statusEl) statusEl.textContent = 'اتحمّل الملف واتطبق على الجهاز ده.';
+        const obj = data as Record<string, unknown>;
+        if (obj.text || obj.generations || obj.members) {
+          /* ملف النسخة الاحتياطية: بيتحمّل كمعاينة، والنشر لسه من زرار النشر */
+          previewSite(obj as unknown as SiteData, '');
+          if (statusEl) statusEl.textContent = 'اتحمّلت النسخة الاحتياطية كمعاينة — راجعها وانشرها لو صح.';
+        } else {
+          writeLocal(clean(obj));
+          await loadPage();
+          if (statusEl) statusEl.textContent = 'اتحمّل الملف واتطبق على الجهاز ده.';
+        }
       }
     } catch {
       if (statusEl) statusEl.textContent = 'الملف مش JSON صالح.';
