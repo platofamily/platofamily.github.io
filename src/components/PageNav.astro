@@ -54,7 +54,7 @@ const slots = [
           {initial.meta}
         </p>
         <div class="pagenav__axes">
-          <div class="pagenav__group pagenav__group--page" data-pager-group="page">
+          <div class:list={['pagenav__group', 'pagenav__group--page', (!!initial.pagePrev !== !!initial.pageNext) && 'is-single']} data-pager-group="page">
             {slots
               .filter((s) => s.axis === 'page')
               .map((s) => (
@@ -75,7 +75,7 @@ const slots = [
               ))}
           </div>
           <span class="pagenav__axis" aria-hidden="true" />
-          <div class:list={['pagenav__group', 'pagenav__group--section', secOff && 'is-off']} data-pager-group="section">
+          <div class:list={['pagenav__group', 'pagenav__group--section', secOff && 'is-off', (!!initial.secPrev !== !!initial.secNext) && 'is-single']} data-pager-group="section">
             {slots
               .filter((s) => s.axis === 'section')
               .map((s) => (
@@ -129,6 +129,7 @@ const slots = [
 
     const metaEl = nav.querySelector<HTMLElement>('[data-pager-meta]');
     const secGroup = nav.querySelector<HTMLElement>('[data-pager-group="section"]');
+    const pageGroup = nav.querySelector<HTMLElement>('[data-pager-group="page"]');
     const slotEl = (key: string) => {
       const el = nav.querySelector<HTMLAnchorElement>(`[data-pager-slot="${key}"]`);
       return {
@@ -195,7 +196,11 @@ const slots = [
       setSlot(slots.pageNext, state.pageNext);
       setSlot(slots.secPrev, state.secPrev);
       setSlot(slots.secNext, state.secNext);
-      if (secGroup) secGroup.classList.toggle('is-off', !state.secPrev && !state.secNext);
+      if (secGroup) {
+        secGroup.classList.toggle('is-off', !state.secPrev && !state.secNext);
+        secGroup.classList.toggle('is-single', !!state.secPrev !== !!state.secNext);
+      }
+      if (pageGroup) pageGroup.classList.toggle('is-single', !!state.pagePrev !== !!state.pageNext);
       if (metaEl) {
         metaEl.hidden = !state.meta;
         metaEl.textContent = state.meta;

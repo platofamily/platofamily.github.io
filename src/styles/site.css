@@ -1956,6 +1956,10 @@ main { padding-block-start: var(--header-h); }
   min-width: 0;
 }
 .pagenav__group--section.is-off { display: none; }
+/* خانة واحدة بس في الجوز: بتاخد عرض الجوز كله وبتتوسّط، فمفيش فراغ بيقري كإنه ناقص */
+.pagenav__group.is-single { grid-template-columns: 1fr; }
+.pagenav__group.is-single .pagenav__item { justify-items: center; text-align: center; }
+.pagenav__group.is-single .pagenav__item.is-empty { display: none; }
 .pagenav__item {
   display: grid;
   gap: 6px;
