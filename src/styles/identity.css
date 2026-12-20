@@ -33,11 +33,9 @@
   /* أسماء قديمة مربوطة بالسلم */
   --fs-body: var(--t-5);
   --fs-small: var(--t-6);
-  --fs-h2: var(--t-2);
-  --fs-h3: var(--t-3);
 }
 
-/* «أنوار أثينا» — نهاري: ورق دافئ، أحمر عميق، رمادي حجري، ذهب مطفي */
+/* «أنوار أثينا» — نهاري: ورق دافئ، أحمر عميق، رمادي حجري */
 [data-theme="day"] {
   color-scheme: light;
   --paper: #f3eee4;
@@ -50,19 +48,12 @@
   --rule: rgba(23, 20, 15, .14);
   --rule-soft: rgba(23, 20, 15, .07);
   --red: #a31d2b;
-  --red-deep: #74111d;
-  --red-tint: rgba(163, 29, 43, .08);
-  --gray: #6c665c;
   --accent: #17140f;
   --accent-tint: rgba(23, 20, 15, .06);
   --gold: #ab852c;
-  --gold-2: #d5b25f;
-  --gold-tint: rgba(171, 133, 44, .12);
   /* لون العلامة والوورد مارك: أحمر في النهاري، أبيض دافي في الليلي */
   --logo: var(--red);
   --logo-on-dark: #f0e7d6;
-  --glass: rgba(251, 248, 241, .62);
-  --glass-line: rgba(23, 20, 15, .12);
   --shadow-1: 0 18px 44px -30px rgba(23, 20, 15, .55);
   --shadow-2: 0 26px 70px -34px rgba(23, 20, 15, .6);
   --btn-bg: #a31d2b;
@@ -74,7 +65,7 @@
   --focus: #17140f;
 }
 
-/* «ليالي روما» — ليلي: أسود دافئ، أحمر مرفوع الدرجة، ذهب مضيء، خطوط شعرية ذهبية */
+/* «ليالي روما» — ليلي: أسود دافئ، أحمر مرفوع الدرجة، خطوط شعرية */
 [data-theme="night"] {
   color-scheme: dark;
   --paper: #1b1714;
@@ -87,17 +78,10 @@
   --rule: rgba(247, 241, 230, .17);
   --rule-soft: rgba(247, 241, 230, .08);
   --red: #e2605c;
-  --red-deep: #b23c3d;
-  --red-tint: rgba(226, 96, 92, .12);
-  --gray: #948b7b;
   --accent: #f7f1e6;
   --accent-tint: rgba(247, 241, 230, .08);
   --gold: #d9b45c;
-  --gold-2: #f0d08a;
-  --gold-tint: rgba(217, 180, 92, .14);
   --logo: #f0e7d6;
-  --glass: rgba(37, 31, 26, .60);
-  --glass-line: rgba(247, 241, 230, .18);
   --shadow-1: 0 20px 50px -30px rgba(0, 0, 0, .62);
   --shadow-2: 0 30px 80px -34px rgba(0, 0, 0, .70);
   --btn-bg: #c9453f;
