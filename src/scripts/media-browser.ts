@@ -5,9 +5,10 @@ type Item = { src: string; thumb: string; w: number; h: number; title?: string; 
 type Group = { id: string; title: string; kind: 'photo' | 'video'; count: string; items: Item[] };
 type Album = { id: string; title: string; count: string; cover: string; groups: Group[] };
 
-const root = document.querySelector('[data-media-browser]') as HTMLElement | null;
-const raw = document.getElementById('mb-data');
-if (root && raw) {
+const boot = () => {
+  const root = document.querySelector('[data-media-browser]') as HTMLElement | null;
+  const raw = document.getElementById('mb-data');
+  if (!root || !raw) return;
   const albums: Album[] = JSON.parse(raw.textContent || '[]');
   const base = document.documentElement.getAttribute('data-base') || '/';
   const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -30,6 +31,18 @@ if (root && raw) {
   let album: Album | null = null;
   let group: Group | null = null;
   let lastFocus: HTMLElement | null = null;
+
+  /* العنوان بيفضل مكتوب فيه الألبوم المفتوح، عشان اللينك يوصّل لنفس المكان */
+  const setHash = (id: string | null) => {
+    try {
+      const next = id ? `#album-${id}` : `${location.pathname}${location.search}`;
+      if (id && location.hash === next) return;
+      if (!id && !location.hash) return;
+      history.replaceState(null, '', next);
+    } catch {
+      /* المتصفح رافض */
+    }
+  };
 
   const el = (tag: string, cls?: string, text?: string) => {
     const n = document.createElement(tag);
@@ -113,6 +126,7 @@ if (root && raw) {
     }
     setStage(true);
     paintCrumb();
+    setHash(a.id);
     scrollToTop();
     backBtn.focus({ preventScroll: true });
   };
@@ -154,6 +168,7 @@ if (root && raw) {
     stage.replaceChildren();
     setStage(false);
     paintCrumb();
+    setHash(null);
     (lastFocus || (grid.querySelector('button') as HTMLElement | null))?.focus({ preventScroll: true });
   };
 
@@ -234,11 +249,12 @@ if (root && raw) {
     if (e.key === 'Escape' && !viewer.open && level !== 'albums') { e.preventDefault(); back(); }
   });
 
-  grid.querySelectorAll('[data-mb-album]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const a = albums.find((x) => x.id === (btn as HTMLElement).dataset.mbAlbum);
-      if (a && a.groups.length) openAlbum(a);
-    });
+  /* أي كارت غلاف بيفتح ألبومه، حتى لو الكارت نفسه اتستبدل بعد التحميل */
+  root.addEventListener('click', (e) => {
+    const card = (e.target as Element | null)?.closest?.('[data-mb-album]') as HTMLElement | null;
+    if (!card || !root.contains(card)) return;
+    const a = albums.find((x) => x.id === card.dataset.mbAlbum);
+    if (a && a.groups.length) openAlbum(a);
   });
 
   /* لينك قديم على ألبوم: /archive/media/#album-philosophers يفتح المستوى بتاعه */
@@ -250,4 +266,8 @@ if (root && raw) {
   };
   window.addEventListener('hashchange', fromHash);
   fromHash();
-}
+};
+
+/* الموديول بيشتغل بعد ما الصفحة تكون جاهزة، ولو اتأخر بيستنى */
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+else boot();

@@ -30,6 +30,15 @@ export function loadAlbums(): Album[] {
   }
 }
 
+let titleToId: Map<string, string> | null = null;
+
+/** لينك غلاف الألبوم: يفتح الألبوم نفسه جوه صفحة الميديا. */
+export function albumHrefByTitle(title: string): string | null {
+  if (!titleToId) titleToId = new Map(loadAlbums().map((a) => [a.title, a.id]));
+  const id = titleToId.get(title);
+  return id ? `/archive/media/#album-${id}` : null;
+}
+
 const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 export const arNum = (n: number): string => String(n).split('').map((d) => AR_DIGITS[Number(d)] ?? d).join('');
 

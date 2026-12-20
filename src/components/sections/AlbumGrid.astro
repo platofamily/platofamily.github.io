@@ -1,5 +1,6 @@
 ---
 import Photo from '../Photo.astro';
+import { albumHrefByTitle } from '../../data/albums';
 
 type Props = { id?: string; anchor?: string; flush?: boolean; heading?: string; items: { title: string; count: string | number; cover: string; href?: string }[] };
 const { id: secId, anchor, flush, heading, items } = Astro.props;
@@ -27,8 +28,9 @@ const sid = anchor ?? secId;
               </div>
             </>
           );
-          return a.href
-            ? <a class="album-card album-card--link" href={a.href}>{inner}</a>
+          const href = a.href ?? albumHrefByTitle(a.title);
+          return href
+            ? <a class="album-card album-card--link" href={href}>{inner}</a>
             : <article class="album-card">{inner}</article>;
         })
       }

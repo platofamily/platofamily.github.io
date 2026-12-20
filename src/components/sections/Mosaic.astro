@@ -1,8 +1,9 @@
 ---
 import Photo from '../Photo.astro';
 import { events, outings, fayoum, ramadan, exams } from '../../data/media';
+import { albumHrefByTitle } from '../../data/albums';
 
-type Props = { anchor?: string; heading: string; items: { title: string; count: string; cover?: string }[] };
+type Props = { anchor?: string; heading: string; items: { title: string; count: string; cover?: string; href?: string }[] };
 const { anchor, heading, items } = Astro.props;
 const albumImg = (t: string) =>
   /إيفنت|فعال/.test(t) ? events.cover : /خروج/.test(t) ? outings.cover : /فيوم/.test(t) ? fayoum.cover : /رمضان|إفطار/.test(t) ? ramadan.cover : exams.cover;
@@ -23,15 +24,22 @@ const shape = (i: number, n: number) => {
     </div>
     <div class="mosaic">
       {
-        items.map((a, i) => (
-          <article class={`mosaic__card mosaic__card--${shape(i, items.length)}`}>
-            <Photo src={a.cover ?? albumImg(a.title)} class="mosaic__cover" alt={a.title} />
-            <div class="mosaic__body">
-              <h3 class="mosaic__title">{a.title}</h3>
-              <span class="mosaic__count">{a.count}</span>
-            </div>
-          </article>
-        ))
+        items.map((a, i) => {
+          const inner = (
+            <>
+              <Photo src={a.cover ?? albumImg(a.title)} class="mosaic__cover" alt={a.title} />
+              <div class="mosaic__body">
+                <h3 class="mosaic__title">{a.title}</h3>
+                <span class="mosaic__count">{a.count}</span>
+              </div>
+            </>
+          );
+          const cls = `mosaic__card mosaic__card--${shape(i, items.length)}`;
+          const href = a.href ?? albumHrefByTitle(a.title);
+          return href
+            ? <a class={`${cls} mosaic__card--link`} href={href}>{inner}</a>
+            : <article class={cls}>{inner}</article>;
+        })
       }
     </div>
   </div>

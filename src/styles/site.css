@@ -1973,6 +1973,9 @@ main { padding-block-start: var(--header-h); }
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .mosaic__card { display: grid; border: 1px solid var(--rule); background: var(--surface); overflow: hidden; }
+a.mosaic__card--link { color: inherit; text-decoration: none; cursor: pointer; transition: border-color .18s ease; }
+a.mosaic__card--link:hover, a.mosaic__card--link:focus-visible { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+a.mosaic__card--link:focus-visible { outline: 2px solid color-mix(in srgb, var(--ink) 45%, transparent); outline-offset: 2px; }
 .mosaic__cover { aspect-ratio: 4 / 3; border-block-end: 1px solid var(--rule); }
 .mosaic__card--wide { grid-column: 1 / -1; }
 .mosaic__card--wide .mosaic__cover { aspect-ratio: 16 / 7; }
