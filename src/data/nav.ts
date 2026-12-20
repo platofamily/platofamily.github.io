@@ -37,8 +37,8 @@ export const order: string[] = [
   '/archive',
   '/archive/media',
   '/join',
-  '/join/contact',
   '/apply',
+  '/join/contact',
 ];
 
 export function cleanPath(pathname: string, base: string) {
