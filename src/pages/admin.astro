@@ -143,6 +143,19 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
         </div>
         <p class="admin__status" id="set-apply-status" role="status"></p>
         <p class="admin__status" id="set-status" role="status"></p>
+
+        <div class="admin__pass">
+          <h3 class="admin__pass-title">تغيير كلمة المرور</h3>
+          <form class="admin__grid" id="pass-form" autocomplete="off">
+            <label class="admin__field"><span>كلمة المرور الحالية</span><input id="pass-current" type="password" dir="ltr" autocomplete="current-password" /></label>
+            <label class="admin__field"><span>كلمة المرور الجديدة</span><input id="pass-new" type="password" dir="ltr" autocomplete="new-password" /></label>
+            <label class="admin__field"><span>تأكيد كلمة المرور الجديدة</span><input id="pass-confirm" type="password" dir="ltr" autocomplete="new-password" /></label>
+          </form>
+          <div class="admin__tools">
+            <button class="btn btn--solid" type="button" id="pass-save">حفظ كلمة المرور</button>
+          </div>
+          <p class="admin__status" id="pass-status" role="status"></p>
+        </div>
       </div>
 
       <div class="admin__tab" id="tab-guide" hidden>
@@ -160,13 +173,15 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
 
 <script>
   import { collectEditable, readLocal, writeLocal, fetchPublished, type Editable } from '../scripts/content-lib';
-  import { loadSite, publishSite, previewSite, endPreview, publishPages, fetchApply, publishApply } from '../scripts/admin-store';
+  import { loadSite, publishSite, previewSite, endPreview, publishPages, fetchApply, publishApply, fetchPassHash, publishPassHash } from '../scripts/admin-store';
   import type { SiteData } from '../scripts/site-data';
 
   const RAW_BASE = document.documentElement.dataset.base || '/';
   const BASE = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`;
   const ADMIN_USER = 'nermeen';
+  // الهاش المدمج: بيستخدم لو ملف public/data/admin-auth.json لسه مش موجود.
   const ADMIN_PASS_HASH = '2a1a85d3eca2587f0b93b6b755c0973f1542615798c40730a3b7df7782191419';
+  let passHash = ADMIN_PASS_HASH;
   const TOKEN_KEY = 'plato-admin-token';
   const TRIES_KEY = 'plato-admin-tries';
   const LOCK_KEY = 'plato-admin-lock';
@@ -304,7 +319,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
     const pass = passInput?.value || '';
 
     const okUser = user === ADMIN_USER;
-    const okPass = (await hash(pass)) === ADMIN_PASS_HASH;
+    const okPass = (await hash(pass)) === passHash;
     if (okUser && okPass) {
       ls.set(TRIES_KEY, '0');
       if (errorEl) errorEl.hidden = true;
@@ -324,6 +339,11 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
       paintLock();
       window.setInterval(paintLock, 1000);
     }
+  });
+
+  // هاش كلمة المرور المنشور (لو موجود) بياخد الأولوية على المدمج
+  void fetchPassHash().then((h) => {
+    if (h) passHash = h;
   });
 
   let siteModel: SiteData | null = null;
@@ -644,6 +664,38 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
     const current = await fetchApply();
     const res = await publishApply({ ...current, state, formUrl, opensAt, closesAt });
     if (st) st.textContent = res.message;
+  });
+
+  /* تغيير كلمة المرور: بيتحقق من الحالية، وبعدين بينشر الهاش الجديد بنفس مسار النشر. */
+  $('pass-save')?.addEventListener('click', async () => {
+    const btn = $('pass-save') as HTMLButtonElement | null;
+    const status = $('pass-status');
+    const cur = ($('pass-current') as HTMLInputElement | null)?.value || '';
+    const next = ($('pass-new') as HTMLInputElement | null)?.value || '';
+    const conf = ($('pass-confirm') as HTMLInputElement | null)?.value || '';
+    const say2 = (text: string, state: 'ok' | 'err') => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.state = state;
+    };
+    if (!cur) return say2('اكتب كلمة المرور الحالية الأول.', 'err');
+    if (next.length < 8) return say2('كلمة المرور الجديدة لازم ٨ حروف أو أكتر.', 'err');
+    if (next !== conf) return say2('التأكيد مش مطابق لكلمة المرور الجديدة.', 'err');
+    const fresh = await fetchPassHash();
+    const known = fresh || passHash;
+    if ((await hash(cur)) !== known) return say2('كلمة المرور الحالية غلط.', 'err');
+    const nextHash = await hash(next);
+    if (nextHash === known) return say2('كلمة المرور الجديدة هي هي الحالية. اختار واحدة تانية.', 'err');
+    if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
+    const res = await publishPassHash(nextHash);
+    if (btn) { btn.disabled = false; btn.textContent = 'حفظ كلمة المرور'; }
+    if (!res.ok) return say2(res.message, 'err');
+    passHash = nextHash;
+    (['pass-current', 'pass-new', 'pass-confirm'] as const).forEach((id) => {
+      const el = $<HTMLInputElement>(id);
+      if (el) el.value = '';
+    });
+    say2(res.message, 'ok');
   });
 
   document.querySelectorAll<HTMLElement>('[data-tab]').forEach((btn) => {

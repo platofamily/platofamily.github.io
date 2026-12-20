@@ -303,3 +303,28 @@ export async function publishApply(values: ApplySettings): Promise<PublishResult
     return { ok: false, message: 'مش قادر أوصل GitHub من المتصفح ده.' };
   }
 }
+
+/* ---------- كلمة مرور اللوحة ---------- */
+const AUTH_PATH = 'public/data/admin-auth.json';
+
+/** يقرا هاش كلمة المرور المنشور. لو الملف مش موجود بيرجع null والبوابة بتستخدم الهاش المدمج. */
+export async function fetchPassHash(): Promise<string | null> {
+  try {
+    const raw = document.documentElement.dataset.base || '/';
+    const base = raw.endsWith('/') ? raw : `${raw}/`;
+    const res = await fetch(`${base}data/admin-auth.json`, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return typeof data?.hash === 'string' && /^[0-9a-f]{64}$/.test(data.hash) ? data.hash : null;
+  } catch {
+    return null;
+  }
+}
+
+/** بينشر هاش جديد لكلمة المرور بنفس التوكن وبنفس مسار النشر. */
+export async function publishPassHash(hash: string): Promise<PublishResult> {
+  if (!/^[0-9a-f]{64}$/.test(hash)) return { ok: false, message: 'الهاش مش صالح.' };
+  const res = await ghPut(AUTH_PATH, toBase64(JSON.stringify({ hash }, null, 2)), 'تغيير كلمة مرور لوحة الإدارة');
+  if (!res.ok) return res;
+  return { ok: true, message: 'اتغيرت كلمة المرور. هتشتغل من أول دخول جاي بعد ما الموقع يتبني (دقيقة تقريبًا).' };
+}
