@@ -159,7 +159,7 @@ export function teamEditor() {
   async function push() {
     const token = lsGet(TOKEN_KEY).trim();
     if (!token) {
-      say('محتاج التوكن الأول من تاب «المحتوى».', 'err');
+      say('محتاج التوكن الأول من تاب «النصوص».', 'err');
       return;
     }
     let apps: Record<string, string> = {};
