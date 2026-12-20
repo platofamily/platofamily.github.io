@@ -6,19 +6,25 @@ type Props = {
   line: string;
   shareTitle: string;
   open?: boolean;
-  closedText: string;
+  closedText?: string;
   state?: 'open' | 'closed' | 'soon';
   soonText?: string;
   openText?: string;
   formUrl?: string;
 };
-const { title, line, shareTitle, closedText, soonText = 'التقديم سيفتح قريبًا', openText = 'التقديم مفتوح حاليًا' } = Astro.props;
+const {
+  title,
+  line,
+  shareTitle,
+  closedText = 'التقديم واقف دلوقتي.',
+  soonText = 'التقديم سيفتح قريبًا',
+} = Astro.props;
 /* الحالة من بيانات الموقع وقت البناء؛ لو مش موجودة نرجع لحقل open القديم */
 const state = Astro.props.state ?? (Astro.props.open ? 'open' : 'closed');
 const formUrl = (Astro.props.formUrl || '').trim();
-const isOpen = state === 'open';
-const showForm = isOpen && formUrl !== '';
-const chip = state === 'closed' ? closedText : state === 'soon' ? soonText : openText;
+/* الزرار بيفتح الفورم بس لما التقديم مفتوح وفيه لينك؛ غير كده سطر الحالة بس */
+const canApply = state === 'open' && formUrl !== '';
+const stateLine = state === 'soon' ? soonText : closedText || 'التقديم واقف دلوقتي.';
 ---
 
 <section class="apply" data-apply-state={state}>
@@ -27,21 +33,17 @@ const chip = state === 'closed' ? closedText : state === 'soon' ? soonText : ope
     <h1 class="apply__title">{title}</h1>
     <p class="apply__line">{line}</p>
     <ShareButton title={shareTitle} />
-    {showForm && (
-      <div class="invite" data-invite>
-        <span class="invite__rule" aria-hidden="true"></span>
-        <h2 class="invite__title">الانضمام إلى PLATO</h2>
-        <p class="invite__line">لا نطلب منك أن تكون قد وصلت. نطلب أن تكون مستعدًا للسير.</p>
-        <p class="invite__line invite__line--2">هنا من يسأل معك، لا من يجيب عنك.</p>
+    <div class="invite" data-invite>
+      <span class="invite__rule" aria-hidden="true"></span>
+      <h2 class="invite__title">الانضمام إلى PLATO</h2>
+      <p class="invite__line">لا نطلب منك أن تكون قد وصلت. نطلب أن تكون مستعدًا للسير.</p>
+      <p class="invite__line invite__line--2">هنا من يسأل معك، لا من يجيب عنك.</p>
+      {canApply ? (
         <a class="btn btn--solid invite__btn" href={formUrl} target="_blank" rel="noopener">املأ الفورم</a>
-      </div>
-    )}
-    {showForm && (
-      <div class="apply__slot" data-apply-slot>
-        <iframe class="apply__frame" data-apply-frame src={formUrl} title="فورم التقديم" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      </div>
-    )}
-    {chip && <p class="apply__closed" data-apply-closed>{chip}</p>}
+      ) : (
+        <p class="invite__state" data-apply-state-line>{stateLine}</p>
+      )}
+    </div>
   </div>
 </section>
 

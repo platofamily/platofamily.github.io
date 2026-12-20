@@ -148,7 +148,7 @@ const applySections: SectionDef[] = [
     line: 'جاهز تبدأ رحلتك معانا؟ استنى مواعيد فتح التقديم لأسرة PLATO قريبًا.',
     shareTitle: 'التقديمات',
     open: season.applicationsOpen,
-    closedText: 'التقديم مغلق حاليًا',
+    closedText: 'التقديم واقف دلوقتي.',
   },
 ];
 

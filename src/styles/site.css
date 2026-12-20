@@ -2958,8 +2958,6 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 .contact__icon { display: inline-flex; align-items: center; color: var(--gold); margin-block-end: 2px; }
 .contact__icon--whatsapp { color: #2f7d5c; }
 
-.apply__slot { width: min(100%, 720px); }
-.apply__frame { width: 100%; height: min(78vh, 720px); border: 1px solid var(--rule); background: var(--surface); }
 
 /* صفحة تواصل: البلوك بيتوسّط ارتفاع الصفحة بدل ما يسيب فراغ تحته */
 @media (min-width: 900px) {
@@ -3618,11 +3616,27 @@ html.js .invite__line {
 html.js .invite.is-in .invite__line { opacity: 1; transform: none; }
 html.js .invite.is-in .invite__line--2 { transition-delay: .16s; }
 .invite__btn { opacity: 1; }
-.apply__slot { justify-self: center; }
 .invite__btn { margin-block-start: 6px; }
+.invite__state {
+  /* يقف مكان الزرار بالظبط: نفس ارتفاعه، فالتصميم يفضل مقفول وشكله مكتمل */
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: var(--t-6);
+  letter-spacing: .01em;
+}
+html.js .invite__state {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .85s var(--ease), transform .85s var(--ease);
+  transition-delay: .24s;
+}
+html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .invite__rule, .invite__line { transition: none; }
+  .invite__rule, .invite__line, .invite__state { transition: none; }
   .invite__rule { transform: scaleX(1); }
-  .invite__line { opacity: 1; transform: none; }
+  .invite__line, .invite__state { opacity: 1; transform: none; }
 }
