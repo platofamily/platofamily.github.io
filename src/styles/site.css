@@ -1956,6 +1956,13 @@ main { padding-block-start: var(--header-h); }
   min-width: 0;
 }
 .pagenav__group--section.is-off { display: none; }
+.pagenav__group--page.is-off { display: none; }
+.pagenav__axes:has(.pagenav__group--page.is-off) { grid-template-columns: 1fr; }
+.pagenav__axes:has(.pagenav__group--page.is-off) .pagenav__axis { display: none; }
+/* على صفحة عامة القسم لوحده هو خطوة التنقل الوحيدة، فبياخد وزن الصفحة */
+.pagenav__group--section.is-sole .pagenav__label { font-size: var(--t-7); opacity: 1; }
+.pagenav__group--section.is-sole .pagenav__title { font-size: var(--t-3); font-weight: 600; color: var(--ink); }
+.pagenav__group--section.is-sole .pagenav__item { padding-block: 14px; }
 /* خانة واحدة بس في الجوز: بتاخد عرض الجوز كله وبتتوسّط، فمفيش فراغ بيقري كإنه ناقص */
 .pagenav__group.is-single { grid-template-columns: 1fr; }
 .pagenav__group.is-single .pagenav__item { justify-items: center; text-align: center; }

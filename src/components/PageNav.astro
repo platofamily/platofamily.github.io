@@ -25,6 +25,7 @@ const model = {
 };
 const anyStep = !!(initial.pagePrev || initial.pageNext || initial.secPrev || initial.secNext);
 const secOff = !initial.secPrev && !initial.secNext;
+const pageOff = !initial.pagePrev && !initial.pageNext;
 const slot = (key: 'pagePrev' | 'pageNext' | 'secPrev' | 'secNext', dir: 'prev' | 'next', axis: 'page' | 'section') => ({
   key,
   dir,
@@ -54,7 +55,7 @@ const slots = [
           {initial.meta}
         </p>
         <div class="pagenav__axes">
-          <div class:list={['pagenav__group', 'pagenav__group--page', (!!initial.pagePrev !== !!initial.pageNext) && 'is-single']} data-pager-group="page">
+          <div class:list={['pagenav__group', 'pagenav__group--page', (!!initial.pagePrev !== !!initial.pageNext) && 'is-single', pageOff && 'is-off']} data-pager-group="page">
             {slots
               .filter((s) => s.axis === 'page')
               .map((s) => (
@@ -75,7 +76,7 @@ const slots = [
               ))}
           </div>
           <span class="pagenav__axis" aria-hidden="true" />
-          <div class:list={['pagenav__group', 'pagenav__group--section', secOff && 'is-off', (!!initial.secPrev !== !!initial.secNext) && 'is-single']} data-pager-group="section">
+          <div class:list={['pagenav__group', 'pagenav__group--section', secOff && 'is-off', (!!initial.secPrev !== !!initial.secNext) && 'is-single', pageOff && 'is-sole']} data-pager-group="section">
             {slots
               .filter((s) => s.axis === 'section')
               .map((s) => (
@@ -200,7 +201,12 @@ const slots = [
         secGroup.classList.toggle('is-off', !state.secPrev && !state.secNext);
         secGroup.classList.toggle('is-single', !!state.secPrev !== !!state.secNext);
       }
-      if (pageGroup) pageGroup.classList.toggle('is-single', !!state.pagePrev !== !!state.pageNext);
+      if (pageGroup) {
+        pageGroup.classList.toggle('is-single', !!state.pagePrev !== !!state.pageNext);
+        const pageOff = !state.pagePrev && !state.pageNext;
+        pageGroup.classList.toggle('is-off', pageOff);
+        if (secGroup) secGroup.classList.toggle('is-sole', pageOff && !!(state.secPrev || state.secNext));
+      }
       if (metaEl) {
         metaEl.hidden = !state.meta;
         metaEl.textContent = state.meta;

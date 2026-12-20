@@ -200,15 +200,17 @@ export type PagerState = {
 
 const stepOf = (kind: 'page' | 'section', href: string, title: string): PagerStep => ({ kind, href, title });
 
-/* أربع خانات ثابتة: صفحة قبله/بعده، وقسم قبله/بعده.
-   - الصفحة: بتتحرك جوّه المستوى اللي انت واقف عليه.
-   - القسم: بتتحرك بين الأقسام، وبتنزل على صفحة القسم نفسها، ومش بتنزل على قسمك.
-   - مفيش خانتين بيروحوا نفس المكان. */
+/* أربع خانات ثابتة، واللافتة بتتبع الوجهة مش الموضع:
+   - الوجهة جزء تاني جوّه القسم اللي انت واقف فيه: «الصفحة اللي قبلها / بعدها».
+   - الوجهة صفحة دخول قسم: «القسم اللي قبله / بعده»، سواء كنت جوّه قسم أو على صفحة عامة.
+   - مفيش خانتين بيروحوا نفس المكان، والخانة اللي ملهاش وجهة مش بتترسم. */
 export function pagerState(path: string, activeIndex: number): PagerState {
   const section = sectionFor(path);
   const inSection = !!section && activeIndex >= 0;
   let pagePrev: PagerStep | null = null;
   let pageNext: PagerStep | null = null;
+  let secPrev: PagerStep | null = null;
+  let secNext: PagerStep | null = null;
   let meta = '';
 
   if (inSection && section) {
@@ -217,18 +219,28 @@ export function pagerState(path: string, activeIndex: number): PagerState {
     if (i > 0) pagePrev = stepOf('page', subs[i - 1].href, subs[i - 1].label);
     if (i < subs.length - 1) pageNext = stepOf('page', subs[i + 1].href, subs[i + 1].label);
     meta = `${section.label} · ${arDigits(i + 1)} من ${arDigits(subs.length)}`;
+    const sIndex = sectionModels.findIndex((entry) => entry.root === section.root);
+    if (sIndex > 0) secPrev = stepOf('section', sectionModels[sIndex - 1].root, sectionModels[sIndex - 1].label);
+    if (sIndex >= 0 && sIndex < sectionModels.length - 1)
+      secNext = stepOf('section', sectionModels[sIndex + 1].root, sectionModels[sIndex + 1].label);
   } else {
-    const i = topLevels.findIndex((entry) => entry.href === path);
-    if (i > 0) pagePrev = stepOf('page', topLevels[i - 1].href, topLevels[i - 1].label);
-    if (i >= 0 && i < topLevels.length - 1) pageNext = stepOf('page', topLevels[i + 1].href, topLevels[i + 1].label);
+    /* صفحة عامة: الجار هو صفحة دخول قسم تاني، فبيتقري كخطوة قسم */
+    const tIndex = topLevels.findIndex((entry) => entry.href === path);
+    if (tIndex >= 0) {
+      for (let j = tIndex - 1; j >= 0; j -= 1) {
+        if (sectionModels.some((entry) => entry.root === topLevels[j].href)) {
+          secPrev = stepOf('section', topLevels[j].href, topLevels[j].label);
+          break;
+        }
+      }
+      for (let j = tIndex + 1; j < topLevels.length; j += 1) {
+        if (sectionModels.some((entry) => entry.root === topLevels[j].href)) {
+          secNext = stepOf('section', topLevels[j].href, topLevels[j].label);
+          break;
+        }
+      }
+    }
   }
-
-  let secPrev: PagerStep | null = null;
-  let secNext: PagerStep | null = null;
-  const sIndex = section ? sectionModels.findIndex((entry) => entry.root === section.root) : -1;
-  if (sIndex > 0) secPrev = stepOf('section', sectionModels[sIndex - 1].root, sectionModels[sIndex - 1].label);
-  if (sIndex >= 0 && sIndex < sectionModels.length - 1)
-    secNext = stepOf('section', sectionModels[sIndex + 1].root, sectionModels[sIndex + 1].label);
 
   /* لو الخانتين بيروحوا نفس المكان، القسم مش بيتكرّر: خانة الصفحة هي اللي بتحمله */
   if (secPrev && pagePrev && secPrev.href === pagePrev.href) secPrev = null;
