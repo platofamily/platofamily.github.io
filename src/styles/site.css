@@ -1688,19 +1688,6 @@ main { padding-block-start: var(--header-h); }
 .bolt-main { stroke-dasharray: 420; stroke-dashoffset: 420; }
 .bolt-branch { stroke-dasharray: 200; stroke-dashoffset: 200; stroke-width: 1.6; opacity: .85; }
 
-
-
-
-
-
-
-
-
-
-@media (prefers-reduced-motion: reduce) {
-  .preloader { display: none; }
-}
-
 [hidden] { display: none !important; }
 
 /* ------------------------------ الإدارة ------------------------------ */
@@ -2480,11 +2467,6 @@ main > :last-child::before {
   pointer-events: none;
 }
 .footer > * { position: relative; z-index: 1; }
-@keyframes flame {
-  0%, 100% { transform: translateY(0) scale(1); opacity: .8; }
-  50% { transform: translateY(-6px) scale(1.04); opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .preloader__flame { animation: none; } }
 
 /* ------------------- خانة شهد وليد في الفوتر ------------------- */
 .footer__sign {
@@ -2513,7 +2495,6 @@ main > :last-child::before {
   .footer__sign-links { margin: 0; }
 }
 @keyframes prebar { from { width: 0; } to { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .preloader__bar-fill { animation: none; width: 100%; } }
 
 /* ------------------- بلوكات الصور: إطار + تسمية + ارتفاع محدود ------------------- */
 .placeholder { position: relative; border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
@@ -2829,65 +2810,6 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
   0% { opacity: 0; transform: scale(.4); }
   35% { opacity: 1; transform: scale(1.15); }
   100% { opacity: 0; transform: scale(1.6); }
-}
-
-@media (max-width: 400px) {
-  .preloader { grid-template-rows: minmax(84px, 19vh) 1fr auto auto; }
-  .preloader__statue { height: clamp(150px, 29vh, 240px); }
-  .preloader__divider { height: clamp(96px, 18vh, 170px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .preloader__statue { animation: none; }
-  .preloader__bar-fill { animation: none; width: 100%; }
-}
-@media (max-width: 759px) {
-  .preloader__bg--desktop { display: none; }
-  .preloader__bg--mobile { display: block; }
-}
-@keyframes q-in {
-  0% { opacity: 0; transform: translateY(14px) scale(.86); }
-  60% { opacity: 1; }
-  100% { opacity: .92; transform: none; }
-}
-@keyframes glow-rise {
-  0% { opacity: 0; height: 0; }
-  35% { opacity: .95; }
-  100% { opacity: 0; height: 170%; }
-}
-@keyframes logo-emerge {
-  0% { opacity: .1; transform: scale(.3) rotateY(-62deg); filter: blur(7px); }
-  55% { opacity: 1; filter: blur(0); }
-  100% { opacity: 1; transform: none; filter: drop-shadow(0 0 18px rgba(240, 208, 138, .45)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .preloader__glow,
-  .preloader__q,
-  .preloader__word { display: none; }
-}
-@keyframes logo-emerge {
-  0% { opacity: 0; transform: translateX(66px) scale(.1); filter: blur(14px) brightness(2.4); }
-  40% { opacity: 1; filter: blur(6px) brightness(1.7); }
-  76% { transform: translateX(0) scale(1.07); filter: blur(0) brightness(1.15); }
-  100% { opacity: 1; transform: none; filter: drop-shadow(0 0 22px rgba(240, 208, 138, .55)); }
-}
-@keyframes logo-emerge {
-  0% { opacity: 0; transform: translateX(60px) scale(.22); filter: blur(9px) drop-shadow(0 0 26px rgba(255, 222, 154, .95)); }
-  45% { opacity: 1; filter: blur(3px) drop-shadow(0 0 32px rgba(255, 222, 154, .85)); }
-  80% { transform: translateX(0) scale(1.06); filter: blur(0) drop-shadow(0 0 26px rgba(240, 208, 138, .7)); }
-  100% { opacity: 1; transform: none; filter: drop-shadow(0 0 18px rgba(240, 208, 138, .5)); }
-}
-@keyframes logo-halo {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
-  30% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
-}
-@keyframes logo-emerge {
-  0% { opacity: 0; transform: translateX(52px) scale(.45); filter: blur(5px); }
-  45% { opacity: 1; filter: blur(1.5px); }
-  80% { transform: translateX(0) scale(1.06); filter: blur(0); }
-  100% { opacity: 1; transform: none; filter: drop-shadow(0 0 18px rgba(240, 208, 138, .5)); }
 }
 
 /* صور حقيقية */

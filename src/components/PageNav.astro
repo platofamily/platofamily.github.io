@@ -58,8 +58,11 @@ const slots = [
           <div class:list={['pagenav__group', 'pagenav__group--page', (!!initial.pagePrev !== !!initial.pageNext) && 'is-single', pageOff && 'is-off']} data-pager-group="page">
             {slots
               .filter((s) => s.axis === 'page')
-              .map((s) => (
-                <a
+              .map((s) => {
+                /* الخانة الفاضية مش لينك: عنصر ساكن بدل <a> من غير href */
+                const Slot = s.value ? 'a' : 'span';
+                return (
+                <Slot
                   class:list={['pagenav__item', `pagenav__item--${s.dir}`, `pagenav__item--${s.key}`, !s.value && 'is-empty']}
                   href={s.value ? u(s.value.href) : undefined}
                   data-pager-slot={s.key}
@@ -72,15 +75,18 @@ const slots = [
                     {s.dir === 'next' && <Icon name="arrow" size={14} />}
                   </span>
                   <span class="pagenav__title" data-pager-title>{s.value?.title}</span>
-                </a>
-              ))}
+                </Slot>
+                );
+              })}
           </div>
           <span class="pagenav__axis" aria-hidden="true" />
           <div class:list={['pagenav__group', 'pagenav__group--section', secOff && 'is-off', (!!initial.secPrev !== !!initial.secNext) && 'is-single', pageOff && 'is-sole']} data-pager-group="section">
             {slots
               .filter((s) => s.axis === 'section')
-              .map((s) => (
-                <a
+              .map((s) => {
+                const Slot = s.value ? 'a' : 'span';
+                return (
+                <Slot
                   class:list={['pagenav__item', `pagenav__item--${s.dir}`, `pagenav__item--${s.key}`, !s.value && 'is-empty']}
                   href={s.value ? u(s.value.href) : undefined}
                   data-pager-slot={s.key}
@@ -93,8 +99,9 @@ const slots = [
                     {s.dir === 'next' && <Icon name="arrow" size={12} />}
                   </span>
                   <span class="pagenav__title" data-pager-title>{s.value?.title}</span>
-                </a>
-              ))}
+                </Slot>
+                );
+              })}
           </div>
         </div>
       </div>
