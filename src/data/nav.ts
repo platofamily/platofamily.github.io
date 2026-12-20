@@ -132,3 +132,99 @@ export const sequence: SeqEntry[] = buildSequence();
 export function partsFor(path: string): SeqEntry[] {
   return sequence.filter((entry) => entry.path === path);
 }
+
+/* ------------------------------------------------------------------
+   التنقل على مستويين: صفحة عامة (المستوى الأول) وجوّه القسم (المستوى الثاني).
+   القاعدة: الاتنين في الباجر دايمًا نفس نوع الخطوة. لو الخطوة بتعدّي مستوى،
+   بتقول كده بلافتتها: «القسم اللي قبله / القسم اللي بعده».
+   ------------------------------------------------------------------ */
+export type SubPage = { href: string; hash: string; label: string };
+export type SectionModel = { root: string; label: string; subs: SubPage[] };
+
+/* الأقسام اللي ليها صفحة وعنوانها في القائمة. «القيادات» مش قسم: هي مدخل
+   بيوصل لبلوك جوه الأرشيف، فمش داخلة هنا. */
+export const sectionModels: SectionModel[] = navSections
+  .filter((section) => !section.href.includes('#'))
+  .map((section) => ({
+    root: section.href,
+    label: pageName(section.href, section.label),
+    subs: section.children
+      .filter((child) => !child.href.startsWith('http'))
+      .map((child) => {
+        const [, hash = ''] = child.href.split('#');
+        return { href: child.href, hash: hash ? `#${hash}` : '', label: sectionMenuLabel(child.href, child.label) };
+      }),
+  }));
+
+export const topLevels: { href: string; label: string }[] = [
+  { href: '/', label: pageName('/', 'الرئيسية') },
+  ...sectionModels.map((section) => ({ href: section.root, label: section.label })),
+];
+
+export const pagerLabels = {
+  page: { prev: 'الصفحة اللي قبلها', next: 'الصفحة اللي بعدها' },
+  section: { prev: 'القسم اللي قبله', next: 'القسم اللي بعده' },
+};
+
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+export const arDigits = (value: number) =>
+  String(value)
+    .split('')
+    .map((d) => AR_DIGITS[Number(d)] ?? d)
+    .join('');
+
+export function sectionFor(path: string): SectionModel | null {
+  return (
+    sectionModels.find(
+      (section) => section.root === path || section.subs.some((sub) => sub.href.split('#')[0] === path),
+    ) || null
+  );
+}
+
+/* الجزء الثابت: صفحة فرعية بمسارها الخاص (زي ميديا PLATO)، مش جزء بالهاش */
+export function fixedIndexFor(path: string): number {
+  const section = sectionFor(path);
+  if (!section) return -1;
+  return section.subs.findIndex((sub) => !sub.hash && sub.href.split('#')[0] === path);
+}
+
+export type PagerItem = { kind: 'page' | 'section'; href: string; title: string };
+export type PagerState = { level: 'top' | 'sub'; meta: string; prev: PagerItem | null; next: PagerItem | null };
+
+export function pagerState(path: string, activeIndex: number): PagerState {
+  const section = sectionFor(path);
+  const inSection = !!section && activeIndex >= 0;
+
+  if (!section || !inSection) {
+    const i = topLevels.findIndex((entry) => entry.href === path);
+    return {
+      level: 'top',
+      meta: '',
+      prev: i > 0 ? { kind: 'page', href: topLevels[i - 1].href, title: topLevels[i - 1].label } : null,
+      next:
+        i >= 0 && i < topLevels.length - 1
+          ? { kind: 'page', href: topLevels[i + 1].href, title: topLevels[i + 1].label }
+          : null,
+    };
+  }
+
+  const subs = section.subs;
+  const i = activeIndex;
+  const rootAt = topLevels.findIndex((entry) => entry.href === section.root);
+  const nextTop = rootAt >= 0 ? topLevels[rootAt + 1] : undefined;
+
+  return {
+    level: 'sub',
+    meta: `${section.label} · ${arDigits(i + 1)} من ${arDigits(subs.length)}`,
+    prev:
+      i > 0
+        ? { kind: 'page', href: subs[i - 1].href, title: subs[i - 1].label }
+        : { kind: 'section', href: section.root, title: section.label },
+    next:
+      i < subs.length - 1
+        ? { kind: 'page', href: subs[i + 1].href, title: subs[i + 1].label }
+        : nextTop
+          ? { kind: 'section', href: nextTop.href, title: nextTop.label }
+          : null,
+  };
+}

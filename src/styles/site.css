@@ -1935,6 +1935,16 @@ main { padding-block-start: var(--header-h); }
   gap: clamp(12px, 3vw, 32px);
   padding-block: clamp(20px, 4vw, 34px);
 }
+/* سطر هادي: انت في أي قسم وجزء كام — مش تنقل، مجرد موضع */
+.pagenav__meta {
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
+  text-align: center;
+  font-size: var(--t-7);
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+.pagenav__meta[hidden] { display: none; }
 .pagenav__item {
   display: grid;
   gap: 8px;

@@ -1,127 +1,191 @@
 ---
 import Icon from './Icon.astro';
 import { BASE } from '../data/site';
-import { cleanPath, partsFor, sequence, type SeqEntry } from '../data/nav';
+import {
+  cleanPath,
+  fixedIndexFor,
+  pagerLabels,
+  pagerState,
+  sectionFor,
+  sectionModels,
+  topLevels,
+} from '../data/nav';
 
 const path = cleanPath(Astro.url.pathname, BASE);
-const parts = partsFor(path);
-const startIndex = parts.length ? sequence.findIndex((entry) => entry.key === parts[0].key) : -1;
-/* جذر القسم اللي انت جوّاه مش وجهة: «قبلها» بيروح للصفحة اللي قبل القسم نفسه */
-const prevAt = (i: number) => {
-  let j = i - 1;
-  while (j >= 0 && !sequence[j].href.includes('#') && sequence[j].href.split('#')[0] === path) j -= 1;
-  return j >= 0 ? sequence[j] : null;
-};
-const prev = startIndex > 0 ? prevAt(startIndex) : null;
-const next = startIndex >= 0 && startIndex < sequence.length - 1 ? sequence[startIndex + 1] : null;
-/* صفحة فيها أكتر من جزء: «قبلها» و«بعدها» بيتحركوا مع الجزء اللي انت واقف عليه */
-const dynamic = parts.length > 1;
+const fixedIndex = fixedIndexFor(path);
+const initial = pagerState(path, fixedIndex);
 const u = (href: string) => `${BASE}${href.replace(/^\//, '')}`;
-const hrefOf = (entry: SeqEntry) => u(entry.href);
-const slim = (list: SeqEntry[]) => list.map((entry) => ({ k: entry.key, h: entry.href, l: entry.label }));
+const model = {
+  top: topLevels,
+  sections: sectionModels.map((section) => ({
+    r: section.root,
+    l: section.label,
+    subs: section.subs,
+  })),
+};
+const section = sectionFor(path);
+const show = !!(initial.prev || initial.next);
 ---
 
 {
-  (dynamic || prev || next) && (
+  show && (
     <nav
       class="pagenav"
       aria-label="التنقل بين الصفحات"
       data-pager
-      data-seq={dynamic ? JSON.stringify(slim(sequence)) : undefined}
-      data-parts={dynamic ? JSON.stringify(parts.map((p) => ({ k: p.key, h: p.hash, l: p.label }))) : undefined}
+      data-path={path}
+      data-fixed={fixedIndex >= 0 ? String(fixedIndex) : ''}
+      data-model={JSON.stringify(model)}
     >
       <div class="wrap pagenav__inner">
-        <a class="pagenav__item pagenav__item--prev" href={prev ? hrefOf(prev) : '#'} data-pager-prev hidden={!prev}>
+        <p class="pagenav__meta" data-pager-meta hidden={!initial.meta}>
+          {initial.meta}
+        </p>
+        <a
+          class="pagenav__item pagenav__item--prev"
+          href={initial.prev ? u(initial.prev.href) : '#'}
+          data-pager-prev
+          hidden={!initial.prev}
+        >
           <span class="pagenav__label">
             <Icon name="arrow" size={14} />
-            الصفحة اللي قبلها
+            <span data-pager-prev-label>
+              {initial.prev ? pagerLabels[initial.prev.kind].prev : pagerLabels.page.prev}
+            </span>
           </span>
-          <span class="pagenav__title" data-pager-prev-title>{prev?.label}</span>
+          <span class="pagenav__title" data-pager-prev-title>{initial.prev?.title}</span>
         </a>
-        {!prev && <span class="pagenav__item pagenav__item--empty" aria-hidden="true" data-pager-prev-empty />}
-        <a class="pagenav__item pagenav__item--next" href={next ? hrefOf(next) : '#'} data-pager-next hidden={!next}>
+        {!initial.prev && <span class="pagenav__item pagenav__item--empty" aria-hidden="true" data-pager-prev-empty />}
+        <a
+          class="pagenav__item pagenav__item--next"
+          href={initial.next ? u(initial.next.href) : '#'}
+          data-pager-next
+          hidden={!initial.next}
+        >
           <span class="pagenav__label">
-            الصفحة اللي بعدها
+            <span data-pager-next-label>
+              {initial.next ? pagerLabels[initial.next.kind].next : pagerLabels.page.next}
+            </span>
             <Icon name="arrow" size={14} />
           </span>
-          <span class="pagenav__title" data-pager-next-title>{next?.label}</span>
+          <span class="pagenav__title" data-pager-next-title>{initial.next?.title}</span>
         </a>
-        {!next && <span class="pagenav__item pagenav__item--empty" aria-hidden="true" data-pager-next-empty />}
+        {!initial.next && <span class="pagenav__item pagenav__item--empty" aria-hidden="true" data-pager-next-empty />}
       </div>
     </nav>
   )
 }
 
 <script>
-  const nav = document.querySelector<HTMLElement>('[data-pager]');
-  const seqRaw = nav?.dataset.seq;
-  const partsRaw = nav?.dataset.parts;
+  type Sub = { href: string; hash: string; label: string };
+  type Sec = { r: string; l: string; subs: Sub[] };
+  type Model = { top: { href: string; label: string }[]; sections: Sec[] };
+  type Step = { kind: 'page' | 'section'; href: string; title: string } | null;
 
-  if (nav && seqRaw && partsRaw) {
-    type Entry = { k: string; h: string; l: string };
-    const seq: Entry[] = JSON.parse(seqRaw);
-    const parts: Entry[] = JSON.parse(partsRaw);
+  const nav = document.querySelector<HTMLElement>('[data-pager]');
+
+  if (nav) {
+    const model: Model = JSON.parse(nav.dataset.model || '{"top":[],"sections":[]}');
+    const path = nav.dataset.path || '/';
+    const fixed = nav.dataset.fixed ?? '';
     const base = document.documentElement.dataset.base || '/';
+    const url = (href: string) => `${base}${href.replace(/^\//, '')}`;
+
+    const LABELS = {
+      page: { prev: 'الصفحة اللي قبلها', next: 'الصفحة اللي بعدها' },
+      section: { prev: 'القسم اللي قبله', next: 'القسم اللي بعده' },
+    };
+    const AR = '٠١٢٣٤٥٦٧٨٩';
+    const ar = (value: number) =>
+      String(value)
+        .split('')
+        .map((d) => AR[Number(d)] ?? d)
+        .join('');
+
+    const section = model.sections.find(
+      (s) => s.r === path || s.subs.some((sub) => sub.href.split('#')[0] === path),
+    );
+
     const prevEl = nav.querySelector<HTMLAnchorElement>('[data-pager-prev]');
     const nextEl = nav.querySelector<HTMLAnchorElement>('[data-pager-next]');
     const prevEmpty = nav.querySelector<HTMLElement>('[data-pager-prev-empty]');
     const nextEmpty = nav.querySelector<HTMLElement>('[data-pager-next-empty]');
-    const titleOf = (el: Element | null, entry: Entry | null) => {
-      const t = el?.querySelector<HTMLElement>('[data-pager-title]') || el?.querySelector<HTMLElement>('.pagenav__title');
-      if (t) t.textContent = entry?.l || '';
-    };
-    const urlOf = (entry: Entry) => `${base}${entry.h.replace(/^\//, '')}`;
+    const prevLabel = nav.querySelector<HTMLElement>('[data-pager-prev-label]');
+    const nextLabel = nav.querySelector<HTMLElement>('[data-pager-next-label]');
+    const prevTitle = nav.querySelector<HTMLElement>('[data-pager-prev-title]');
+    const nextTitle = nav.querySelector<HTMLElement>('[data-pager-next-title]');
+    const metaEl = nav.querySelector<HTMLElement>('[data-pager-meta]');
 
-    const pagePath = (() => {
-      const b = base.endsWith('/') ? base.slice(0, -1) : base;
-      let out = b && window.location.pathname.startsWith(b) ? window.location.pathname.slice(b.length) : window.location.pathname;
-      if (!out.startsWith('/')) out = `/${out}`;
-      out = out.replace(/\/index\.html$/, '/');
-      if (out.length > 1 && out.endsWith('/')) out = out.slice(0, -1);
-      return out || '/';
-    })();
-    /* جذر القسم اللي انت جوّاه مش وجهة */
-    const prevOf = (i: number) => {
-      let j = i - 1;
-      while (j >= 0 && !seq[j].h.includes('#') && seq[j].h.split('#')[0] === pagePath) j -= 1;
-      return j >= 0 ? seq[j] : null;
-    };
-
-    const paint = (key: string) => {
-      const i = seq.findIndex((entry) => entry.k === key);
-      const prev = i > 0 ? prevOf(i) : null;
-      const next = i >= 0 && i < seq.length - 1 ? seq[i + 1] : null;
-      if (prevEl) {
-        prevEl.hidden = !prev;
-        if (prev) prevEl.setAttribute('href', urlOf(prev));
+    const stateAt = (index: number) => {
+      if (!section || index < 0) {
+        const i = model.top.findIndex((entry) => entry.href === path);
+        return {
+          meta: '',
+          prev: (i > 0
+            ? { kind: 'page' as const, href: model.top[i - 1].href, title: model.top[i - 1].label }
+            : null) as Step,
+          next: (i >= 0 && i < model.top.length - 1
+            ? { kind: 'page' as const, href: model.top[i + 1].href, title: model.top[i + 1].label }
+            : null) as Step,
+        };
       }
-      if (nextEl) {
-        nextEl.hidden = !next;
-        if (next) nextEl.setAttribute('href', urlOf(next));
-      }
-      if (prevEmpty) prevEmpty.hidden = !!prev;
-      if (nextEmpty) nextEmpty.hidden = !!next;
-      titleOf(prevEl, prev);
-      titleOf(nextEl, next);
+      const subs = section.subs;
+      const rootAt = model.top.findIndex((entry) => entry.href === section.r);
+      const nextTop = rootAt >= 0 ? model.top[rootAt + 1] : undefined;
+      return {
+        meta: `${section.l} · ${ar(index + 1)} من ${ar(subs.length)}`,
+        prev: (index > 0
+          ? { kind: 'page' as const, href: subs[index - 1].href, title: subs[index - 1].label }
+          : { kind: 'section' as const, href: section.r, title: section.l }) as Step,
+        next: (index < subs.length - 1
+          ? { kind: 'page' as const, href: subs[index + 1].href, title: subs[index + 1].label }
+          : nextTop
+            ? { kind: 'section' as const, href: nextTop.href, title: nextTop.label }
+            : null) as Step,
+      };
     };
 
-    const activeKey = () => {
+    const paint = (index: number) => {
+      const state = stateAt(index);
+      const set = (el: HTMLAnchorElement | null, empty: HTMLElement | null, step: Step, dir: 'prev' | 'next') => {
+        if (el) {
+          el.hidden = !step;
+          if (step) el.setAttribute('href', url(step.href));
+        }
+        if (empty) empty.hidden = !!step;
+        const labelEl = dir === 'prev' ? prevLabel : nextLabel;
+        const titleEl = dir === 'prev' ? prevTitle : nextTitle;
+        if (labelEl) labelEl.textContent = LABELS[step ? step.kind : 'page'][dir];
+        if (titleEl) titleEl.textContent = step ? step.title : '';
+      };
+      set(prevEl, prevEmpty, state.prev, 'prev');
+      set(nextEl, nextEmpty, state.next, 'next');
+      if (metaEl) {
+        metaEl.hidden = !state.meta;
+        metaEl.textContent = state.meta;
+      }
+    };
+
+    /* الجزء اللي انت واقف عليه: الهاش لو موجود، وإلا آخر جزء وصل لخط الهيدر */
+    const activeIndex = () => {
+      if (!section) return -1;
+      if (fixed !== '') return Number(fixed);
+      const hashed = section.subs.map((sub, i) => ({ sub, i })).filter(({ sub }) => sub.hash);
+      if (!hashed.length) return -1;
       const hash = window.location.hash;
-      const fromHash = hash ? parts.find((p) => p.h === hash) : null;
-      if (fromHash) return fromHash.k;
-      /* من غير هاش: آخر جزء وصل لخط الهيدر */
-      let best = parts[0]?.k || '';
-      if (window.scrollY < 8) return best;
+      const fromHash = hashed.find(({ sub }) => sub.hash === hash);
+      if (fromHash) return fromHash.i;
+      if (window.scrollY < 8) return -1;
+      let best = -1;
       let bestTop = -Infinity;
       const line = Math.min(170, window.innerHeight * 0.3);
-      for (const part of parts) {
-        if (!part.h) continue;
-        const el = document.getElementById(part.h.slice(1));
+      for (const { sub, i } of hashed) {
+        const el = document.getElementById(sub.hash.slice(1));
         if (!el) continue;
         const top = el.getBoundingClientRect().top;
         if (top <= line && top > bestTop + 6) {
           bestTop = top;
-          best = part.k;
+          best = i;
         }
       }
       return best;
@@ -130,16 +194,18 @@ const slim = (list: SeqEntry[]) => list.map((entry) => ({ k: entry.key, h: entry
     let frame = 0;
     const sync = () => {
       frame = 0;
-      paint(activeKey());
+      paint(activeIndex());
     };
     const schedule = () => {
       if (frame) return;
       frame = requestAnimationFrame(sync);
     };
 
-    paint(activeKey());
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
-    window.addEventListener('hashchange', schedule);
+    paint(activeIndex());
+    if (fixed === '') {
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+      window.addEventListener('hashchange', schedule);
+    }
   }
 </script>
