@@ -192,10 +192,10 @@ html[data-theme="night"] .dock.is-on-dark .dock__inner {
 
 .dock__sep {
   width: 1px;
-  height: 24px;
-  margin-inline: 3px;
-  background: currentColor;
-  opacity: .3;
+  height: 26px;
+  margin-inline: 4px;
+  background: var(--gold);
+  opacity: .55;
   flex: none;
 }
 
@@ -205,25 +205,25 @@ html[data-theme="night"] .dock.is-on-dark .dock__inner {
 @media (max-width: 760px) {
   .dock { inset-block-end: 10px; padding-inline: 6px; }
   .dock__inner { padding: 6px 3px; border-radius: 14px; gap: 0; width: 100%; }
-  /* سبعة عناصر: الأيقونة بتصغر والاسم بياخد المكان اللي محتاجه،
-     وبيلف على سطرين أو تلاتة بدل ما يتقصّ أو يتقري بالعافية */
+  /* ستة عناصر: الأيقونة بتصغر والاسم بياخد المكان اللي محتاجه،
+     وبيلف على سطرين بدل ما يتقصّ أو يتقري بالعافية */
   .dock__item {
     flex: 1 1 0;
     min-width: 0;
-    padding: 6px 1px 7px;
+    padding: 7px 1px 8px;
     gap: 3px;
-    font-size: 10px;
+    font-size: 11px;
   }
   .dock__item svg { width: 17px; height: 17px; }
   /* آخر عنصر اسمه طويل: بياخد عرض أكبر بدل ما يتقصّ */
   .dock__item:last-child { flex: 1.9 1 0; }
-  .dock__sep { height: 18px; margin-inline: 2px; flex: none; }
+  .dock__sep { height: 20px; margin-inline: 3px; flex: none; }
   .dock__label {
-    font-size: 10px;
-    line-height: 1.16;
+    font-size: 11px;
+    line-height: 1.2;
     letter-spacing: 0;
-    min-height: 2.32em;
-    max-height: 3.48em;
+    min-height: 2.4em;
+    max-height: 3.6em;
     white-space: normal;
     text-align: center;
     overflow-wrap: normal;
