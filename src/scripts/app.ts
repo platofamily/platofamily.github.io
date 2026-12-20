@@ -399,7 +399,6 @@ const matcher = document.querySelector<HTMLElement>('[data-matcher]');
 if (matcher) {
   const steps = [...matcher.querySelectorAll<HTMLElement>('.matcher__step')];
   const result = matcher.querySelector<HTMLElement>('[data-result]');
-  const title = matcher.querySelector<HTMLElement>('[data-result-title]');
   const link = matcher.querySelector<HTMLElement>('[data-result-link]');
   const names: Record<string, string> = {
     general: 'الشُّعبة العامة',
@@ -423,7 +422,6 @@ if (matcher) {
       }
       const best = Object.entries(scores).sort((a, b) => b[1] - a[1])[0]?.[0] || 'general';
       steps.forEach((el) => (el.hidden = true));
-      if (title) title.textContent = names[best] || '';
       if (link) {
         link.setAttribute('href', `#${best}`);
         link.textContent = names[best] || '';

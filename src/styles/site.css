@@ -1946,7 +1946,9 @@ main { padding-block-start: var(--header-h); }
 }
 .pagenav__item:hover { transform: translateY(-2px); }
 .pagenav__item:hover .pagenav__title { color: var(--gold); }
-.pagenav__item--next { text-align: start; }
+/* «قبلها» على اليمين و«بعدها» على الشمال: كل واحد على ناحيته */
+.pagenav__item--prev { text-align: start; }
+.pagenav__item--next { text-align: end; }
 .pagenav__item--empty { }
 /* عنصر مخفي لما مفيش صفحة قبله أو بعده في الترتيب */
 .pagenav__item[hidden] { display: none; }

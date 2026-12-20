@@ -6,7 +6,13 @@ import { cleanPath, partsFor, sequence, type SeqEntry } from '../data/nav';
 const path = cleanPath(Astro.url.pathname, BASE);
 const parts = partsFor(path);
 const startIndex = parts.length ? sequence.findIndex((entry) => entry.key === parts[0].key) : -1;
-const prev = startIndex > 0 ? sequence[startIndex - 1] : null;
+/* جذر القسم اللي انت جوّاه مش وجهة: «قبلها» بيروح للصفحة اللي قبل القسم نفسه */
+const prevAt = (i: number) => {
+  let j = i - 1;
+  while (j >= 0 && !sequence[j].href.includes('#') && sequence[j].href.split('#')[0] === path) j -= 1;
+  return j >= 0 ? sequence[j] : null;
+};
+const prev = startIndex > 0 ? prevAt(startIndex) : null;
 const next = startIndex >= 0 && startIndex < sequence.length - 1 ? sequence[startIndex + 1] : null;
 /* صفحة فيها أكتر من جزء: «قبلها» و«بعدها» بيتحركوا مع الجزء اللي انت واقف عليه */
 const dynamic = parts.length > 1;
@@ -66,9 +72,24 @@ const slim = (list: SeqEntry[]) => list.map((entry) => ({ k: entry.key, h: entry
     };
     const urlOf = (entry: Entry) => `${base}${entry.h.replace(/^\//, '')}`;
 
+    const pagePath = (() => {
+      const b = base.endsWith('/') ? base.slice(0, -1) : base;
+      let out = b && window.location.pathname.startsWith(b) ? window.location.pathname.slice(b.length) : window.location.pathname;
+      if (!out.startsWith('/')) out = `/${out}`;
+      out = out.replace(/\/index\.html$/, '/');
+      if (out.length > 1 && out.endsWith('/')) out = out.slice(0, -1);
+      return out || '/';
+    })();
+    /* جذر القسم اللي انت جوّاه مش وجهة */
+    const prevOf = (i: number) => {
+      let j = i - 1;
+      while (j >= 0 && !seq[j].h.includes('#') && seq[j].h.split('#')[0] === pagePath) j -= 1;
+      return j >= 0 ? seq[j] : null;
+    };
+
     const paint = (key: string) => {
       const i = seq.findIndex((entry) => entry.k === key);
-      const prev = i > 0 ? seq[i - 1] : null;
+      const prev = i > 0 ? prevOf(i) : null;
       const next = i >= 0 && i < seq.length - 1 ? seq[i + 1] : null;
       if (prevEl) {
         prevEl.hidden = !prev;
