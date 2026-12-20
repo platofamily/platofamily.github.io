@@ -32,7 +32,7 @@ export type PublishResult = { ok: boolean; message: string };
 
 export async function publishSite(model: SiteData): Promise<PublishResult> {
   const token = lsGet(TOKEN_KEY).trim();
-  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «المحتوى».' };
+  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «النصوص».' };
 
   let apps: Record<string, string> = {};
   try {
@@ -105,7 +105,7 @@ const PAGES_PATH = 'public/data/pages.json';
 
 export async function publishPages(model: Record<string, unknown>): Promise<PublishResult> {
   const token = lsGet(TOKEN_KEY).trim();
-  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «المحتوى».' };
+  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «النصوص».' };
   let apps: Record<string, string> = {};
   try {
     apps = JSON.parse(lsGet(SETTINGS_KEY) || '{}');
@@ -199,7 +199,7 @@ function toBase64(text: string): string {
 /** كتابة ملف واحد في الريبو عبر Contents API (نص أو صورة base64). */
 async function ghPut(path: string, contentB64: string, message: string): Promise<PublishResult> {
   const { token, owner, repo, branch } = ghConfig();
-  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «المحتوى».' };
+  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «النصوص».' };
   const api = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
   const headers: Record<string, string> = {
     Authorization: `Bearer ${token}`,
@@ -283,7 +283,7 @@ const SITE_PATH = 'public/data/site.json';
 /** تحديث حالة التقديم في site.json من غير ما يلمس باقي الملف. */
 export async function publishApply(values: ApplySettings): Promise<PublishResult> {
   const { token, owner, repo, branch } = ghConfig();
-  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «المحتوى».' };
+  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «النصوص».' };
   const api = `https://api.github.com/repos/${owner}/${repo}/contents/${SITE_PATH}`;
   const headers: Record<string, string> = {
     Authorization: `Bearer ${token}`,
@@ -329,7 +329,7 @@ export async function publishApply(values: ApplySettings): Promise<PublishResult
 /** تعديل جزئي لملف site.json: بيدمج المفاتيح الجديدة جوه الملف المنشور من غير ما يمسح غيره. */
 export async function publishSitePatch(patch: Record<string, unknown>): Promise<PublishResult> {
   const { token, owner, repo, branch } = ghConfig();
-  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «المحتوى».' };
+  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «النصوص».' };
   const api = `https://api.github.com/repos/${owner}/${repo}/contents/${SITE_PATH}`;
   const headers: Record<string, string> = {
     Authorization: `Bearer ${token}`,
