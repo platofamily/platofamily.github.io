@@ -90,34 +90,52 @@ function renderSection(s: Sec): string {
   }
 }
 
-function render() {
-  const root = document.getElementById('pv-root');
-  if (!root) return;
-  let model: Record<string, Sec[]> | null = null;
+/* الأرقام في المعاينة زي الموقع: عربية-هندية، إلا جوّه أي حاجة متحدّدة ltr */
+const AR = '٠١٢٣٤٥٦٧٨٩';
+function arabicDigits(root: HTMLElement) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+  nodes.forEach((node) => {
+    if (node.parentElement?.closest('[dir="ltr"], .yrs')) return;
+    node.nodeValue = (node.nodeValue || '').replace(/[0-9]/g, (d) => AR[Number(d)]);
+  });
+}
+
+export const PREVIEW_PAGES_KEY = KEY;
+
+export const PREVIEW_LABELS: Record<string, string> = {
+  home: 'الرئيسية',
+  about: 'احنا مين',
+  work: 'بنعمل ايه',
+  philosophy: 'قسم الفلسفة',
+  archive: 'أرشيف PLATO',
+  media: 'ميديا PLATO',
+  join: 'خليك معانا',
+  apply: 'التقديمات',
+};
+
+export function readPreviewModel(): Record<string, Sec[]> | null {
   try {
     const raw = localStorage.getItem(KEY);
-    model = raw ? JSON.parse(raw) : null;
+    return raw ? (JSON.parse(raw) as Record<string, Sec[]>) : null;
   } catch {
-    model = null;
+    return null;
   }
-  const path = new URLSearchParams(location.search).get('page') || 'home';
-  const sections = model && model[path] ? model[path] : null;
+}
+
+/** بترسم معاينة نظام صفحة جوّه أي حاوية (نافذة الإدارة مثلًا). */
+export function renderPreview(root: HTMLElement, model: Record<string, Sec[]> | null, page: string) {
+  const sections = model && model[page] ? model[page] : null;
   if (!sections) {
     root.innerHTML = '<p class="prose">مفيش معاينة محفوظة للنظام ده.</p>';
     return;
   }
-  const LABEL: Record<string, string> = { home: 'الرئيسية', about: 'احنا مين', work: 'بنعمل ايه', philosophy: 'قسم الفلسفة', archive: 'أرشيف PLATO', media: 'ميديا PLATO', join: 'خليك معانا', apply: 'التقديمات' };
-  const crumb = document.getElementById('pv-crumb');
-  if (crumb) crumb.textContent = LABEL[path] || 'معاينة';
-  const pvTitle = document.getElementById('pv-title');
-  if (pvTitle) pvTitle.textContent = LABEL[path] || 'معاينة';
   root.innerHTML = sections.map(renderSection).join('');
-  // الصفحة بترسم بعد ما سكريبت الحركة بيشتغل، فبنظهر العناصر على طول
-  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
-  document.querySelectorAll<HTMLElement>('.sec, .gen-thread, .pull').forEach((el) => {
+  root.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
+  root.querySelectorAll<HTMLElement>('.sec, .gen-thread, .pull').forEach((el) => {
     el.classList.add('is-in');
     el.style.opacity = '1';
   });
+  arabicDigits(root);
 }
-
-void render();

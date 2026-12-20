@@ -1927,6 +1927,54 @@ main { padding-block-start: var(--header-h); }
 .sidebar__link.is-current { color: var(--gold); }
 .sidebar__sub a.is-current { color: var(--gold); font-weight: 600; }
 
+
+/* --------------- معاينة الأقسام: نافذة جوّه الإدارة --------------- */
+.pvd {
+  width: min(1100px, 94vw);
+  max-height: 88vh;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+.pvd::backdrop { background: rgba(20, 16, 12, .55); }
+.pvd__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-block-end: 1px solid var(--rule);
+  background: var(--surface);
+}
+.pvd__title { margin: 0; font-family: var(--font-head); font-size: var(--t-4); }
+.pvd__pick { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-7); color: var(--muted); }
+.pvd__pick select {
+  font: inherit;
+  font-size: var(--t-6);
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.pvd__close { margin-inline-start: auto; }
+.pvd__note {
+  margin: 0;
+  padding: 10px 18px;
+  font-size: var(--t-7);
+  color: var(--muted);
+  border-block-end: 1px solid var(--rule);
+}
+.pvd__body { max-height: calc(88vh - 118px); overflow: auto; padding-block-end: 24px; }
+@media (max-width: 560px) {
+  .pvd { width: 96vw; max-height: 92vh; }
+  .pvd__bar { padding: 12px 14px; }
+  .pvd__body { max-height: calc(92vh - 148px); }
+}
+
 /* ------------------------- التنقل قبل/بعد ------------------------- */
 /* أربع خانات ثابتة: صفحة قبله/بعده على محور، وقسم قبله/بعده على محور أهدى.
    الخانة اللي ملهاش وجهة بتفضل في مكانها من غير ما تتشال، فمفيش حاجة بتتحرك. */

@@ -6,6 +6,18 @@ import { searchIndex } from '../data/search';
 import { BASE } from '../data/site';
 
 const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
+
+/* أنظمة الصفحات اللي المعاينة بتعرف ترسمها — نفس مفاتيح نموذج المحتوى */
+const PREVIEW_PAGES = [
+  { id: 'home', label: 'الرئيسية' },
+  { id: 'about', label: 'احنا مين' },
+  { id: 'work', label: 'بنعمل ايه' },
+  { id: 'philosophy', label: 'قسم الفلسفة' },
+  { id: 'archive', label: 'أرشيف PLATO' },
+  { id: 'media', label: 'ميديا PLATO' },
+  { id: 'join', label: 'خليك معانا' },
+  { id: 'apply', label: 'التقديمات' },
+];
 ---
 
 <Base title="PLATO — الإدارة" footer={false} content={false} dock={false} nav={false}>
@@ -70,6 +82,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
       <div class="admin__tab" id="tab-sections">
         <div class="admin__tools">
           <button class="btn btn--solid" type="button" id="ed-push">تطبيق على الموقع</button>
+          <button class="btn btn--ghost" type="button" data-preview-pages>معاينة الأقسام</button>
           <button class="btn btn--ghost" type="button" data-end-preview>إلغاء المعاينة</button>
         </div>
         <p class="admin__status" id="ed-status" role="status"></p>
@@ -196,6 +209,23 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
         </ol>
       </div>
     </div>
+
+    <dialog class="pvd" id="pv-dialog" aria-labelledby="pvd-title">
+      <div class="pvd__bar">
+        <h2 class="pvd__title" id="pvd-title">معاينة الأقسام</h2>
+        <label class="pvd__pick">
+          <span>النظام</span>
+          <select id="pvd-page">
+            {PREVIEW_PAGES.map((entry) => (
+              <option value={entry.id}>{entry.label}</option>
+            ))}
+          </select>
+        </label>
+        <button class="btn btn--ghost pvd__close" type="button" id="pvd-close">إغلاق</button>
+      </div>
+      <p class="pvd__note">التعديلات دي لسه مش منشورة. المعاينة بترسم من المحفوظ على المتصفح ده.</p>
+      <div class="pvd__body pv" id="pv-root"></div>
+    </dialog>
   </section>
 </Base>
 
@@ -570,6 +600,45 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
   }
 
   $('admin-push')?.addEventListener('click', () => void publish());
+  /* معاينة الأقسام: نافذة جوّه الإدارة، بتقرا المحفوظ على المتصفح وترسمه بنفس كلاسات الموقع */
+  const pvDialog = document.getElementById('pv-dialog') as HTMLDialogElement | null;
+  const pvRoot = document.getElementById('pv-root');
+  const pvPage = document.getElementById('pvd-page') as HTMLSelectElement | null;
+  let pvOpener: HTMLElement | null = null;
+
+  const paintPreview = () => {
+    if (!pvRoot) return;
+    renderPreview(pvRoot, readPreviewModel(), pvPage?.value || 'home');
+  };
+
+  document.querySelectorAll('[data-preview-pages]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const ed = (window as any).__platoPages;
+      if (typeof ed === 'function') {
+        try { localStorage.setItem('plato-preview-pages', JSON.stringify(ed())); } catch {}
+      }
+      const pageGetter = (window as any).__platoPage;
+      if (pvPage && typeof pageGetter === 'function') {
+        const current = pageGetter();
+        if (current && [...pvPage.options].some((o) => o.value === current)) pvPage.value = current;
+      }
+      pvOpener = b as HTMLElement;
+      paintPreview();
+      pvDialog?.showModal();
+      pvDialog?.querySelector<HTMLElement>('#pvd-close')?.focus({ preventScroll: true });
+    }),
+  );
+
+  pvPage?.addEventListener('change', paintPreview);
+  pvDialog?.querySelector('#pvd-close')?.addEventListener('click', () => pvDialog.close());
+  pvDialog?.addEventListener('click', (event) => {
+    if (event.target === pvDialog) pvDialog.close();
+  });
+  pvDialog?.addEventListener('close', () => {
+    pvOpener?.focus({ preventScroll: true });
+    pvOpener = null;
+  });
+
   $('ed-push')?.addEventListener('click', async () => {
     const btn = $('ed-push') as HTMLButtonElement | null;
     const ed = (window as any).__platoPages;
