@@ -147,10 +147,10 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
 
       <div class="admin__tab" id="tab-guide" hidden>
         <ol class="admin__guide">
-          <li>غيّر كلمة المرور من تاب الإعدادات قبل أي حاجة، وبعدها متشاركهاش مع حد.</li>
+          <li>متشاركش بيانات الدخول مع حد. كلمة المرور محفوظة في كود الموقع، فتغييرها بيتم من الكود نفسه.</li>
           <li>التوكن بيتعمل مرة واحدة من GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token. اختار الريبو <b dir="ltr">platofamily/platofamily.github.io</b> بس، وصلاحية <b dir="ltr">Contents: Read and write</b>، وحدّد مدة صلاحية.</li>
           <li>الصق التوكن في تاب المحتوى (أول مرة بس). بيتحفظ في المتصفح ده، ومش بيطلع في أي ملف ولا في الريبو.</li>
-          <li>اختار الصفحة، عدّل النص، واضغط «حفظ ونشر». لو نجح هتشوف رقم الكوميت، والموقع بيتحدّث خلال دقيقة تقريبًا.</li>
+          <li>اختار الصفحة، عدّل النص، واضغط «تطبيق على الموقع». لو نجح هتشوف رقم الكوميت، والموقع بيتحدّث خلال دقيقة تقريبًا.</li>
           <li>لو النشر فشل، التعديل بيفضل محفوظ على جهازك. «خيارات» فيه «تصدير JSON» كطريقة بديلة لو احتجت ترفعه بإيدك.</li>
         </ol>
       </div>
@@ -495,7 +495,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
     ls.set(TOKEN_KEY, value);
     if (setupInput) setupInput.value = '';
     paintTokenState();
-    say('اتحفظ التوكن في المتصفح ده. عدّل النص واضغط «حفظ ونشر».', 'ok');
+    say('اتحفظ التوكن في المتصفح ده. عدّل النص واضغط «تطبيق على الموقع».', 'ok');
   });
 
   function currentModel(): SiteData {
