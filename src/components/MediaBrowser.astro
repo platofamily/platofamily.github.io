@@ -1,0 +1,108 @@
+---
+import { BASE } from '../data/site';
+import { albumCount, type Album } from '../data/albums';
+import sizes from '../data/img-sizes.json';
+
+type Props = { albums: Album[]; heading?: string };
+const { albums, heading } = Astro.props;
+
+const dims = sizes as Record<string, [number, number]>;
+const rel = (src: string) => src.replace(/^assets\//, '');
+const smallOf = (src: string) => rel(src).replace(/\.(webp|jpe?g|png)$/i, '-820.webp');
+
+type Item = { src: string; thumb: string; w: number; h: number; title?: string; note?: string; poster?: string };
+type Group = { id: string; title: string; kind: 'photo' | 'video'; items: Item[] };
+
+const data = albums.map((a) => {
+  const photos = (a.photos || []) as string[];
+  const videos = (a.videos || []) as any[];
+  const groups: Group[] = [];
+  const photoItems: Item[] = photos.map((src) => {
+    const d = dims[rel(src)] || [1500, 1000];
+    return { src, thumb: dims[smallOf(src)] ? smallOf(src) : src, w: d[0], h: d[1] };
+  });
+  const videoItems: Item[] = videos.map((v) => ({
+    src: v.src,
+    thumb: v.poster,
+    poster: v.poster,
+    title: v.title,
+    note: v.note,
+    w: 16,
+    h: 9,
+  }));
+  if (photoItems.length && videoItems.length) {
+    groups.push({ id: 'photos', title: a.photosHeading || 'صور', kind: 'photo', items: photoItems });
+    groups.push({ id: 'videos', title: a.videosHeading || 'فيديوهات', kind: 'video', items: videoItems });
+  } else if (photoItems.length) {
+    groups.push({ id: 'photos', title: a.photosHeading || a.title, kind: 'photo', items: photoItems });
+  } else if (videoItems.length) {
+    groups.push({ id: 'videos', title: a.videosHeading || a.title, kind: 'video', items: videoItems });
+  }
+  const coverDims = dims[rel(a.cover)] || [1200, 750];
+  const coverSmall = dims[smallOf(a.cover)] ? smallOf(a.cover) : a.cover;
+  return { id: a.id, title: a.title, count: albumCount(a), cover: a.cover, coverSmall, coverDims, groups };
+});
+
+const payload = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<section class="sec sec--flush" id="albums" data-media-browser>
+  <div class="wrap">
+    {heading && (
+      <div class="sec__head">
+        <span class="ring" aria-hidden="true" />
+        <h2>{heading}</h2>
+        <span class="rule" aria-hidden="true" />
+      </div>
+    )}
+
+    <div class="mb__bar" hidden data-mb-bar>
+      <button class="mb__back" type="button" data-mb-back>
+        <span class="mb__back-ico" aria-hidden="true">→</span>
+        <span data-mb-back-label>كل الألبومات</span>
+      </button>
+      <p class="mb__crumb" data-mb-crumb aria-live="polite"></p>
+    </div>
+
+    <div class="albums" data-mb-grid>
+      {
+        data.map((a) => (
+          <button class="album-card album-card--link" type="button" data-mb-album={a.id} disabled={a.groups.length === 0}>
+            <span class="album-card__cover photo">
+              <img
+                src={`${BASE}assets/${a.coverSmall}`}
+                alt={a.title}
+                width={a.coverDims[0]}
+                height={a.coverDims[1]}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span class="album-card__body">
+              <span class="album-card__title">{a.title}</span>
+              <span class="album-card__count">{a.count}</span>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="mb__stage" data-mb-stage hidden></div>
+  </div>
+
+  <dialog class="mb__viewer" data-mb-viewer aria-label="عرض الصورة">
+    <button class="mb__close" type="button" data-mb-close aria-label="إغلاق">×</button>
+    <button class="mb__nav mb__nav--prev" type="button" data-mb-prev aria-label="السابق">‹</button>
+    <figure class="mb__figure">
+      <img data-mb-img alt="" />
+      <figcaption class="mb__cap" data-mb-cap dir="ltr"></figcaption>
+    </figure>
+    <button class="mb__nav mb__nav--next" type="button" data-mb-next aria-label="التالي">›</button>
+  </dialog>
+</section>
+
+<script type="application/json" id="mb-data" set:html={payload} />
+
+<script>
+  import '../scripts/media-browser';
+</script>

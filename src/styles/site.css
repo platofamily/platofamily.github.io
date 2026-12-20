@@ -3405,3 +3405,156 @@ body.is-preview { padding-block-start: 34px; }
 .admin__back:hover, .admin__back:focus-visible { color: var(--ink); border-block-end-color: var(--gold); }
 
 html[data-theme="night"] .site-header .site-header__mark { color: #ffffff; }
+
+/* --------------------------- متصفح الميديا: ألبوم ← مجلد ← صورة --------------------------- */
+.album-card--link:disabled { cursor: default; opacity: .55; }
+.mb__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-block-end: 14px;
+}
+.mb__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-6);
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+}
+.mb__back:hover, .mb__back:focus-visible { border-color: color-mix(in srgb, var(--ink) 32%, transparent); }
+.mb__back-ico { font-size: 1.1em; line-height: 1; }
+.mb__crumb { margin: 0; font-size: var(--t-7); color: var(--muted); }
+.albums--folders { margin-block-start: 2px; }
+.mb__grid {
+  display: grid;
+  gap: clamp(8px, 1.6vw, 14px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+}
+.mb__grid--video { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.mb__tile {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+}
+.mb__tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mb__tile--video { aspect-ratio: 16 / 9; background: #0f0d0b; }
+.mb__tile:focus-visible { outline: 2px solid color-mix(in srgb, var(--ink) 55%, transparent); outline-offset: 2px; }
+.mb__play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: color-mix(in srgb, #000 55%, transparent);
+  border: 1px solid color-mix(in srgb, #fff 65%, transparent);
+}
+.mb__play::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 54%;
+  translate: -50% -50%;
+  border-style: solid;
+  border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent #fff;
+}
+.mb__note {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  font-size: var(--t-7);
+  color: #fff;
+  background: color-mix(in srgb, #000 55%, transparent);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.mb__viewer {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+}
+.mb__viewer::backdrop { background: color-mix(in srgb, #0b0a09 92%, transparent); }
+.mb__figure {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: clamp(44px, 6vw, 72px) clamp(12px, 5vw, 80px);
+  box-sizing: border-box;
+}
+.mb__figure img, .mb__video {
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  background: #0f0d0b;
+}
+.mb__player { display: grid; place-items: center; width: 100%; }
+.mb__cap { color: #f0e7d6; font-size: var(--t-6); text-align: center; }
+.mb__nav, .mb__close {
+  position: absolute;
+  z-index: 2;
+  background: color-mix(in srgb, #000 45%, transparent);
+  color: #fff;
+  border: 1px solid color-mix(in srgb, #fff 32%, transparent);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.mb__nav--prev { inset: 50% auto auto 12px; translate: 0 -50%; }
+.mb__nav--next { inset: 50% 12px auto auto; translate: 0 -50%; }
+.mb__close { inset: 12px 12px auto auto; }
+.mb__nav:focus-visible, .mb__close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 520px) {
+  .mb__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mb__grid--video { grid-template-columns: minmax(0, 1fr); }
+  .mb__nav { width: 38px; height: 38px; }
+}
+
+/* أزرار الألبوم: نفس شكل الكارت بالظبط، بس زرار */
+button.album-card {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  text-align: start;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color .18s ease;
+}
+button.album-card:hover, button.album-card:focus-visible { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+button.album-card:focus-visible { outline: 2px solid color-mix(in srgb, var(--ink) 45%, transparent); outline-offset: 2px; }
+.albums.albums--folders {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  max-width: 760px;
+}
+/* العارض: الهيدر والدوك يختفوا وقت العرض */
+html.mb-viewing .site-header,
+html.mb-viewing .dock,
+html.mb-viewing .footer,
+html.mb-viewing .site-footer { visibility: hidden; }
+.mb__viewer::backdrop { background: #0b0a09; }
+.mb__figure { align-content: center; grid-auto-rows: min-content; }
