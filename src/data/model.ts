@@ -49,9 +49,11 @@ const workSections: SectionDef[] = [
     proseClass: 'prose prose--lead',
     paragraphs: work.intro.body.map((p) => (typeof p === 'string' ? { text: p } : p)),
   },
-  { id: 'slogan', type: 'slogan', sloganId: 'work' },
+  /* الترتيب: أكاديمي (الندوات) ← تعليمي (الامتحانات والورش) ← تنظيمي (الاتحاد) ← ترفيهي (الرحلات والإيفنتات والإفطار) */
+  { id: 'stages', type: 'stageList', stages: work.sections.filter((s) => s.id === 'seminars').map((s) => ({ id: s.id, title: s.title, paragraphs: s.paragraphs, blocks: s.blocks })) },
   { id: 'exams', type: 'examMosaic', anchor: 'exams', heading: 'تنظيم الامتحانات', photos: exams.album.slice(0, 1), total: exams.album.length },
-  { id: 'stages', type: 'stageList', stages: work.sections.map((s) => ({ id: s.id, title: s.title, paragraphs: s.paragraphs, blocks: s.blocks })) },
+  { id: 'slogan', type: 'slogan', sloganId: 'work' },
+  { id: 'stages', type: 'stageList', stages: work.sections.filter((s) => s.id !== 'seminars').map((s) => ({ id: s.id, title: s.title, paragraphs: s.paragraphs, blocks: s.blocks })) },
   { id: 'activities', type: 'latestList', anchor: 'activities', heading: 'آخر الأنشطة', items: activities },
 ];
 

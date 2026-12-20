@@ -45,6 +45,7 @@ export const sections: NavSection[] = [
     href: '/work',
     children: [
       { label: 'الندوات العلمية', href: '/work#seminars' },
+      { label: 'تنظيم الامتحانات', href: '/work#exams' },
       { label: 'الورش التدريبية', href: '/work#workshops' },
       { label: 'التعاون مع اتحاد الطلاب والكليات', href: '/work#union' },
       { label: 'الرحلات', href: '/work#trips' },
