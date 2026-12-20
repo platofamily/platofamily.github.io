@@ -1,10 +1,14 @@
 /* يرسم «لمحة الأجيال» و«الأجيال والقيادات» من ملف البيانات المنشور أو من المعاينة. */
 import { resolveSiteData, type Generation } from './site-data';
 
+/* السنوات بتترسم هنا في المتصفح، فبنحوّل أرقامها لعربي-هندي هنا (arify بيشتغل على البيلد بس) */
+const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+const ar = (v: string) => String(v || '').replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
+
 const yearHtml = (g: any) =>
   g.yearTo
-    ? `<span class="yrs" dir="ltr"><bdi>${esc(g.yearFrom)}</bdi><span class="yrs__waw">و</span><bdi>${esc(g.yearTo)}</bdi></span>`
-    : `<bdi>${esc(g.yearFrom || '')}</bdi>`;
+    ? `<span class="yrs" dir="ltr"><bdi>${esc(ar(g.yearFrom))}</bdi><span class="yrs__waw">و</span><bdi>${esc(ar(g.yearTo))}</bdi></span>`
+    : `<bdi>${esc(ar(g.yearFrom || ''))}</bdi>`;
 
 const esc = (s: string) =>
   (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
