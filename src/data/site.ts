@@ -103,7 +103,6 @@ export const bottomBar = [
   { label: 'احنا مين', href: '/about', icon: 'who' },
   { label: 'بنعمل ايه', href: '/work', icon: 'work' },
   { label: 'ميديا PLATO', href: '/archive/media', icon: 'media' },
-  { label: 'تواصل معانا', href: '/join/contact', icon: 'chat' },
   { label: 'خليك معانا وابقى جزء من أسرتنا', href: '/join', icon: 'join' },
 ];
 

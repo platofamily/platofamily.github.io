@@ -84,9 +84,13 @@ if (dockEl) {
     'pointerdown',
     (e) => {
       const target = e.target as HTMLElement | null;
-      if (!target?.closest('.dock__item')) return;
+      const item = target?.closest('.dock__item') as HTMLElement | null;
+      if (!item) return;
+      /* رد محسوس: اهتزاز لو الجهاز بيدعمه، وضغطة ظاهرة في كل الأحوال */
+      item.classList.add('is-press');
+      window.setTimeout(() => item.classList.remove('is-press'), 160);
       try {
-        if (typeof navigator.vibrate === 'function') navigator.vibrate(8);
+        if (typeof navigator.vibrate === 'function') navigator.vibrate(12);
       } catch {
         /* المتصفح رافض أو مش مدعوم */
       }

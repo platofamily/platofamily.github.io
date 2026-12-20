@@ -113,8 +113,7 @@
     "seo./apply.title": "PLATO — التقديمات",
     "seo./apply.desc": "جاهز تبدأ رحلتك معانا؟ استنى مواعيد فتح التقديم لأسرة PLATO قريبًا.",
     "dock./": "الصفحة الرئيسية",
-    "dock./archive/media": "ميديا PLATO",
-    "dock./join/contact": "تواصل معانا"
+    "dock./archive/media": "ميديا PLATO"
   },
   "apply": {
     "state": "closed",

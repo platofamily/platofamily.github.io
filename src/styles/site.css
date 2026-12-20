@@ -166,6 +166,16 @@ html[data-theme="night"] .dock.is-on-dark .dock__inner {
 }
 
 .dock__item:hover { color: var(--gold); background: none; }
+/* ضغطة محسوسة: العنصر بينزل ويلمع ذهبي، حتى لو الجهاز مش بيهتز */
+.dock__item:active,
+.dock__item.is-press {
+  color: var(--gold);
+  transform: translateY(1px) scale(.96);
+  transition-duration: .08s;
+}
+.dock__item svg { transition: transform .12s var(--ease); }
+.dock__item:active svg,
+.dock__item.is-press svg { transform: scale(.92); }
 
 .dock__item[aria-current="page"] { color: inherit; }
 .dock__item[aria-current="page"]::after {
