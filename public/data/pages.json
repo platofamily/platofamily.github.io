@@ -388,16 +388,16 @@
       "sloganId": "philosophy"
     },
     {
-      "id": "matcher",
-      "type": "branchMatcher"
-    },
-    {
       "id": "nature",
       "type": "natureBlock",
       "anchor": "nature",
       "label": "طبيعة الدراسة",
       "line": "يدرس الطالب الحضارات الشرقية والقديمة ثم حضارة العصور الوسطى ثم الحضارة الحديثة ثم المعاصرة.",
       "menuLabel": ""
+    },
+    {
+      "id": "matcher",
+      "type": "branchMatcher"
     },
     {
       "id": "system",

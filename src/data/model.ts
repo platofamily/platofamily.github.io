@@ -59,8 +59,9 @@ const workSections: SectionDef[] = [
 
 const philosophySections: SectionDef[] = [
   { id: 'slogan', type: 'slogan', sloganId: 'philosophy' },
-  { id: 'matcher', type: 'branchMatcher' },
+  /* طبيعة الدراسة أول حاجة القارئ يشوفها، والماتشر بعدها بيساعد مش بيقفل الطريق */
   { id: 'nature', type: 'natureBlock', anchor: 'nature', label: 'طبيعة الدراسة', line: philosophy.introLine },
+  { id: 'matcher', type: 'branchMatcher' },
   {
     id: 'system',
     type: 'textBlock',
