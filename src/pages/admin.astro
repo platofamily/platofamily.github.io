@@ -207,7 +207,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
 
   const RAW_BASE = document.documentElement.dataset.base || '/';
   const BASE = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`;
-  const ADMIN_USER = 'Admin';
+  const ADMIN_USER = 'Leader';
   // الهاش المدمج: بيستخدم لو ملف public/data/admin-auth.json لسه مش موجود.
   const ADMIN_PASS_HASH = '733e705d2b2e6975a984688ef4c2b6ac4cbcfc2abe73ac81c3162887db97691e';
   let passHash = ADMIN_PASS_HASH;
