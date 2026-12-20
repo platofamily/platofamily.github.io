@@ -70,6 +70,15 @@ const workSections: SectionDef[] = [
 const philosophySections: SectionDef[] = [
   { id: 'slogan', type: 'slogan', sloganId: 'philosophy' },
   { id: 'nature', type: 'natureBlock', anchor: 'nature', label: 'طبيعة الدراسة', line: philosophy.introLine },
+  {
+    id: 'system',
+    type: 'textBlock',
+    anchor: 'system',
+    heading: 'نظام الدراسة والتشعب',
+    paragraphs: [{ text: philosophy.note }],
+    proseClass: 'prose prose--note',
+    single: true,
+  },
   { id: 'matcher', type: 'branchMatcher' },
   {
     id: 'shubab',
@@ -84,15 +93,6 @@ const philosophySections: SectionDef[] = [
       work: s.work,
       workLabel: philosophy.workTitle,
     })),
-  },
-  {
-    id: 'system',
-    type: 'textBlock',
-    anchor: 'system',
-    heading: 'نظام الدراسة والتشعب',
-    paragraphs: [{ text: philosophy.note }],
-    proseClass: 'prose prose--note',
-    single: true,
   },
 ];
 

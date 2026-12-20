@@ -22,10 +22,10 @@ export const sections: NavSection[] = [
     href: '/philosophy',
     children: [
       { label: 'طبيعة الدراسة', href: '/philosophy#nature' },
+      { label: 'نظام الدراسة والتشعب', href: '/philosophy#system' },
       { label: 'الشُّعبة العامة', href: '/philosophy#general' },
       { label: 'شُعبة تاريخ العلوم وفلسفتها', href: '/philosophy#science' },
       { label: 'شُعبة فلسفة السياسة', href: '/philosophy#politics' },
-      { label: 'نظام الدراسة والتشعب', href: '/philosophy#system' },
     ],
   },
   {
