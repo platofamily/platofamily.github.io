@@ -88,15 +88,17 @@ const slim = (list: SeqEntry[]) => list.map((entry) => ({ k: entry.key, h: entry
       const hash = window.location.hash;
       const fromHash = hash ? parts.find((p) => p.h === hash) : null;
       if (fromHash) return fromHash.k;
-      /* من غير هاش: آخر جزء عدّى نص الشاشة */
+      /* من غير هاش: آخر جزء وصل لخط الهيدر */
       let best = parts[0]?.k || '';
+      if (window.scrollY < 8) return best;
       let bestTop = -Infinity;
+      const line = Math.min(170, window.innerHeight * 0.3);
       for (const part of parts) {
         if (!part.h) continue;
         const el = document.getElementById(part.h.slice(1));
         if (!el) continue;
         const top = el.getBoundingClientRect().top;
-        if (top <= window.innerHeight * 0.45 && top > bestTop + 6) {
+        if (top <= line && top > bestTop + 6) {
           bestTop = top;
           best = part.k;
         }
