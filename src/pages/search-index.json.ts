@@ -6,14 +6,26 @@ import { work } from '../data/work';
 import { archive } from '../data/archive';
 import { activities, followCards, generations } from '../data/content';
 
+/* المفاتيح دي مش كلام بيتقري: مسارات وألوان وأنواع وأرقام. بتتشال من نص البحث. */
+const STRUCTURAL = new Set([
+  'id', 'href', 'src', 'thumb', 'poster', 'tone', 'color', 'colour', 'kind', 'type',
+  'slug', 'icon', 'hash', 'url', 'image', 'video', 'count', 'w', 'h', 'year',
+  'yearFrom', 'yearTo', 'date', 'theme', 'mode', 'class', 'key',
+]);
+
+/* توكِن لاتيني بحت زي مسار أو اسم لون أو معرّف: مش جملة، فمش بيدخل البحث */
+const TOKEN = /^[a-z0-9#\-_.\/]+$/i;
+
 function collect(value: unknown, out: string[] = []): string[] {
   if (typeof value === 'string') {
     const t = value.trim();
-    if (t.length > 1) out.push(t);
+    if (t.length > 1 && !(TOKEN.test(t) && !/[A-Z]/.test(t))) out.push(t);
   } else if (Array.isArray(value)) {
     value.forEach((v) => collect(v, out));
   } else if (value && typeof value === 'object') {
-    Object.values(value as Record<string, unknown>).forEach((v) => collect(v, out));
+    Object.entries(value as Record<string, unknown>).forEach(([k, v]) => {
+      if (!STRUCTURAL.has(k)) collect(v, out);
+    });
   }
   return out;
 }
@@ -25,22 +37,22 @@ const workSection = (id: string) => work.sections.find((s) => (s as { id: string
 const bodies: Record<string, string> = {
   '/': body({ followCards }),
   '/philosophy': body(philosophy),
-  '/philosophy/general': body(philosophy.sections[0]),
-  '/philosophy/science': body(philosophy.sections[1]),
-  '/philosophy/politics': body(philosophy.sections[2]),
+  '/philosophy#general': body(philosophy.sections[0]),
+  '/philosophy#science': body(philosophy.sections[1]),
+  '/philosophy#politics': body(philosophy.sections[2]),
   '/about': body(about),
   '/work': body(work),
   '/work#activities': body(activities),
-  '/work/seminars': body(workSection('seminars')),
-  '/work/workshops': body(workSection('workshops')),
-  '/work/union': body(workSection('union')),
-  '/work/trips': body(workSection('trips')),
-  '/work/events': body(workSection('events')),
-  '/work/iftar': body(workSection('iftar')),
+  '/work#seminars': body(workSection('seminars')),
+  '/work#workshops': body(workSection('workshops')),
+  '/work#union': body(workSection('union')),
+  '/work#trips': body(workSection('trips')),
+  '/work#events': body(workSection('events')),
+  '/work#iftar': body(workSection('iftar')),
   '/archive': body(archive),
   '/archive#timeline': body(generations),
-  '/archive/identity': body(archive.identity),
-  '/archive/impact': body(archive.impact),
+  '/archive#identity': body(archive.identity),
+  '/archive#impact': body(archive.impact),
 };
 
 export const GET: APIRoute = () =>
