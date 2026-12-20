@@ -204,6 +204,8 @@ html[data-theme="night"] .dock.is-on-dark .dock__inner {
     gap: 3px;
   }
   .dock__item svg { width: 18px; height: 18px; }
+  /* آخر عنصر اسمه طويل: بياخد عرض أكبر بدل ما يتقصّ */
+  .dock__item:last-child { flex: 1.7 1 0; }
   .dock__sep { height: 18px; margin-inline: 2px; flex: none; }
   /* الاسم كسطرين ثابتين في كل العناصر: نفس الإيقاع، ونفس ارتفاع الشريط */
   .dock__label {

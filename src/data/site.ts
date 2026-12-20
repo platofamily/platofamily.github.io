@@ -61,7 +61,7 @@ export const sections: NavSection[] = [
     ],
   },
   {
-    label: 'خليك جزء من أسرتنا',
+    label: 'خليك معانا',
     href: '/join',
     children: [
       { label: 'الصفحة الرسمية للأسرة', href: links.facebookPage },
@@ -104,7 +104,7 @@ export const bottomBar = [
   { label: 'بنعمل ايه', href: '/work', icon: 'work' },
   { label: 'ميديا PLATO', href: '/archive/media', icon: 'media' },
   { label: 'تواصل معانا', href: '/join/contact', icon: 'chat' },
-  { label: 'خليك جزء من أسرتنا', href: '/join', icon: 'join' },
+  { label: 'خليك معانا وابقى جزء من أسرتنا', href: '/join', icon: 'join' },
 ];
 
 
