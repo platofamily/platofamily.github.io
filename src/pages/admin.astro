@@ -5,7 +5,7 @@ import { brand } from '../data/media';
 import { searchIndex } from '../data/search';
 import { BASE } from '../data/site';
 
-const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h) => h !== '/404');
+const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
 ---
 
 <Base title="PLATO — الإدارة" footer={false} content={false} dock={false} nav={false}>
