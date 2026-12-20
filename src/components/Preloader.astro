@@ -93,7 +93,7 @@ const pre = preloadCopy();
   const ticks = [tickAudio, tick2Audio, tick3Audio];
   const finalAudio = document.getElementById('pl-audio-final') as HTMLAudioElement | null;
 
-  /* علامة الزيارة: localStorage عشان شاشة الدخول متتكررش في نفس المتصفح */
+  /* علامة الجلسة: sessionStorage عشان الشاشة تيجي مرة واحدة في الزيارة وتتصفّر لوحدها */
   const KEY = 'plato-entered-v1';
   /* أرقام عربي-هندي: نفس نظام الترقيم في الموقع كله */
   const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -105,24 +105,18 @@ const pre = preloadCopy();
   const w = window as unknown as { __plFrames?: number[]; __plCls?: number };
   w.__plFrames = [];
 
-  let seen = false;
-  try {
-    seen = localStorage.getItem(KEY) === '1';
-  } catch {
-    seen = false;
+  let seen = document.documentElement.getAttribute('data-pl') === 'skip';
+  if (!seen) {
+    try {
+      seen = sessionStorage.getItem(KEY) === '1';
+    } catch {
+      seen = false;
+    }
   }
-  /* ?preload=1 بيفتح الشاشة تاني حتى لو الزائر دخل قبل كده */
-  let force = false;
-  try {
-    force = new URLSearchParams(window.location.search).has('preload');
-  } catch {
-    force = false;
-  }
-
   const unlock = () => document.body.classList.remove('is-locked');
 
   /* مفيش أي حركة ولا عد ولا صوت قبل ضغطة «ادخل»: الشاشة واقفة ساكنة */
-  if (!root || root.dataset.gate !== '1' || (seen && !force)) {
+  if (!root || root.dataset.gate !== '1' || seen) {
     root?.remove();
     unlock();
   } else {
@@ -133,7 +127,7 @@ const pre = preloadCopy();
       if (leaving) return;
       leaving = true;
       try {
-        localStorage.setItem(KEY, '1');
+        sessionStorage.setItem(KEY, '1');
       } catch {
         /* التخزين مقفول */
       }

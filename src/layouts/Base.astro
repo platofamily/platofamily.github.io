@@ -103,6 +103,18 @@ const canonical = `${site}${path}/`;
         }
       })();
     </script>
+    {preloader && (
+      <script is:inline>
+        /* شاشة الدخول مرة واحدة في الجلسة: القرار بيتاخد قبل أول رسمة عشان مفيش حاجة تلمع */
+        (function () {
+          try {
+            if (sessionStorage.getItem('plato-entered-v1') === '1') {
+              document.documentElement.setAttribute('data-pl', 'skip');
+            }
+          } catch (e) {}
+        })();
+      </script>
+    )}
   </head>
 
   <body>

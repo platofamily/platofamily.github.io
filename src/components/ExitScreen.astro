@@ -40,7 +40,7 @@ import { copy } from '../data/copy';
 
   document.getElementById('bye-back')?.addEventListener('click', () => {
     try {
-      localStorage.removeItem('plato-entered-v1');
+      sessionStorage.removeItem('plato-entered-v1');
     } catch {
       /* التخزين مقفول */
     }
