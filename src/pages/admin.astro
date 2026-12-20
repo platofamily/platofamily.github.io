@@ -233,6 +233,7 @@ const PREVIEW_PAGES = [
   import { collectEditable, readLocal, writeLocal, type Editable } from '../scripts/content-lib';
   import { loadSite, publishSite, previewSite, endPreview, publishPages, fetchApply, publishApply, publishSitePatch, fetchPassHash, publishPassHash } from '../scripts/admin-store';
   import type { SiteData } from '../scripts/site-data';
+  import { renderPreview, readPreviewModel } from '../scripts/preview-render';
 
   const RAW_BASE = document.documentElement.dataset.base || '/';
   const BASE = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`;
