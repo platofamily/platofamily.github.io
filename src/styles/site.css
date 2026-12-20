@@ -2372,7 +2372,7 @@ main > :last-child::before {
   .prose p { max-width: none; }
   #main .sec .prose:has(p:nth-of-type(3)) { column-count: 2; column-gap: clamp(32px, 5vw, 64px); }
   #main .sec .prose:has(p:nth-of-type(3)) p:not(:first-child) { max-width: none; }
-  #main .sec .prose:has(p:nth-of-type(3)) p:first-child { column-span: all; max-width: 74ch; font-size: var(--t-5); color: var(--ink); line-height: 1.85; }
+  #main .sec .prose:has(p:nth-of-type(3)) p:first-child:not(.about__q) { column-span: all; max-width: 74ch; font-size: var(--t-5); color: var(--ink); line-height: 1.85; }
 }
 @media (max-width: 759px) {
   .prose p:first-child { font-size: var(--t-4); color: var(--ink); }

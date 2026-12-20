@@ -14,7 +14,7 @@ import SiteNav from '../components/SiteNav.astro';
 import PageNav from '../components/PageNav.astro';
 import { BASE, site } from '../data/site';
 
-type Props = { title?: string; description?: string; footer?: boolean; preloader?: boolean; content?: boolean; dock?: boolean; nav?: boolean };
+type Props = { title?: string; description?: string; footer?: boolean; preloader?: boolean; content?: boolean; dock?: boolean; nav?: boolean; noindex?: boolean };
 const {
   title = 'PLATO',
   description = 'الموقع الرسمي لأسرة PLATO — قسم الفلسفة، كلية الآداب، جامعة الإسكندرية.',
@@ -23,6 +23,7 @@ const {
   content = true,
   dock = true,
   nav = true,
+  noindex = false,
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\/$/, '');
@@ -38,6 +39,7 @@ const canonical = `${site}${path}/`;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f3eee4" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" href={`${BASE}favicon.svg`} type="image/svg+xml" />
 
     {/* المشاركة: عنوان ووصف وصورة لكل صفحة */}

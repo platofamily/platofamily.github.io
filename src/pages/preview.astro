@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="PLATO — معاينة" description="معاينة التعديلات قبل النشر" dock={false} nav={false}>
+<Base title="PLATO — معاينة" description="معاينة التعديلات قبل النشر" dock={false} nav={false} noindex>
   <div class="preview-bar preview-bar--static">معاينة — التعديلات دي لسه مش منشورة</div>
   <div class="navbar">
     <div class="wrap">
@@ -14,7 +14,6 @@ import Base from '../layouts/Base.astro';
       </nav>
     </div>
   </div>
-  <main id="main">
     <header class="page-head">
       <div class="wrap">
         <div class="page-head__row">
@@ -23,7 +22,6 @@ import Base from '../layouts/Base.astro';
       </div>
     </header>
     <div class="wrap pv" id="pv-root"></div>
-  </main>
   <script>
     import '../scripts/preview-render';
   </script>
