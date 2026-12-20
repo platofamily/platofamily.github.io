@@ -17,6 +17,8 @@ const sections: SectionDef[] = MODEL.home;
 
   {sections.filter((x) => x.type === 'pullLines').map((section) => <Section section={section} />)}
 
+  {sections.filter((x) => x.type === 'numbers').map((section) => <Section section={section} />)}
+
   {sections.filter((x) => x.type === 'seasonBar').map((section) => <Section section={section} />)}
 
   <section class="askpanel" id="ask-panel" hidden aria-labelledby="ask-panel-title">

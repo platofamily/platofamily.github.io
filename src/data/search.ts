@@ -28,6 +28,6 @@ export const searchIndex: SearchEntry[] = [
   { t: 'التقديمات', s: 'أقسام الموقع', h: '/apply' },
   { t: 'الصفحة مش موجودة', s: 'PLATO', h: '/404' },
   { t: 'آخر الأنشطة', s: 'بنعمل ايه', h: '/work#activities' },
-  { t: 'أرقام', s: 'احنا مين', h: '/about#numbers' },
+  { t: 'أرقام', s: 'الرئيسية', h: '/#numbers' },
   ...sections.flatMap((s) => s.children.map((c) => ({ t: c.label, s: s.label, h: c.href }))),
 ];

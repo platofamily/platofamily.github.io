@@ -25,6 +25,31 @@
       "hero": true
     },
     {
+      "id": "numbers",
+      "type": "numbers",
+      "anchor": "numbers",
+      "heading": "أرقام",
+      "items": [
+        {
+          "value": 11,
+          "label": "سنة بنخدم قسم الفلسفة"
+        },
+        {
+          "value": 8,
+          "label": "إفطارات PLATO السنوية"
+        },
+        {
+          "value": 3,
+          "label": "شُعب"
+        },
+        {
+          "value": 4,
+          "label": "سنين دراسة"
+        }
+      ],
+      "menuLabel": ""
+    },
+    {
       "id": "season",
       "type": "seasonBar",
       "href": "/apply",
@@ -161,31 +186,6 @@
         }
       ],
       "sectionClass": "sec about__sec",
-      "menuLabel": ""
-    },
-    {
-      "id": "numbers",
-      "type": "numbers",
-      "anchor": "numbers",
-      "heading": "أرقام",
-      "items": [
-        {
-          "value": 11,
-          "label": "سنة بنخدم قسم الفلسفة"
-        },
-        {
-          "value": 8,
-          "label": "إفطارات PLATO السنوية"
-        },
-        {
-          "value": 3,
-          "label": "شُعب"
-        },
-        {
-          "value": 4,
-          "label": "سنين دراسة"
-        }
-      ],
       "menuLabel": ""
     },
     {
@@ -385,6 +385,10 @@
       "sloganId": "philosophy"
     },
     {
+      "id": "matcher",
+      "type": "branchMatcher"
+    },
+    {
       "id": "nature",
       "type": "natureBlock",
       "anchor": "nature",
@@ -405,10 +409,6 @@
       "proseClass": "prose prose--note",
       "single": true,
       "menuLabel": ""
-    },
-    {
-      "id": "matcher",
-      "type": "branchMatcher"
     },
     {
       "id": "shubab",

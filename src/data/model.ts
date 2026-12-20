@@ -34,18 +34,6 @@ const aboutSections: SectionDef[] = [
     paragraphs: s.blocks.map((b) => ({ text: b.text, q: b.type === 'q' })),
     sectionClass: s.id === 'who' ? 'sec about__sec about__sec--wide' : 'sec about__sec',
   })),
-  {
-    id: 'numbers',
-    type: 'numbers',
-    anchor: 'numbers',
-    heading: 'أرقام',
-    items: [
-      { value: yearsServing, label: 'سنة بنخدم قسم الفلسفة' },
-      { value: iftarCount, label: 'إفطارات PLATO السنوية' },
-      { value: shubabCount, label: 'شُعب' },
-      { value: studyYears, label: 'سنين دراسة' },
-    ],
-  },
   { id: 'closing', type: 'finale', text: about.closing },
 ];
 
@@ -191,6 +179,18 @@ const mediaSections: SectionDef[] = [
 const homeSections: SectionDef[] = [
   { id: 'hero', type: 'hero', tagline, primary: { label: 'احنا مين', href: '/about' }, secondary: { label: 'قدّم معانا', href: '/apply' } },
   { id: 'quotes', type: 'pullLines', label: 'من كلام الأسرة', lines: sidebarQuote, hero: true },
+  {
+    id: 'numbers',
+    type: 'numbers',
+    anchor: 'numbers',
+    heading: 'أرقام',
+    items: [
+      { value: yearsServing, label: 'سنة بنخدم قسم الفلسفة' },
+      { value: iftarCount, label: 'إفطارات PLATO السنوية' },
+      { value: shubabCount, label: 'شُعب' },
+      { value: studyYears, label: 'سنين دراسة' },
+    ],
+  },
   { id: 'season', type: 'seasonBar', href: '/apply', label: 'قدّم معانا' },
   {
     id: 'doors',
