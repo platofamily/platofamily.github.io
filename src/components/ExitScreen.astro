@@ -1,14 +1,15 @@
 ---
 import LogoMark from './LogoMark.astro';
+import { copy } from '../data/copy';
 ---
 
 <div class="bye" id="bye" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="وداعًا">
   <div class="bye__inner">
     <LogoMark size={116} cls="bye__mark" />
-    <p class="bye__vale">VALE</p>
-    <p class="bye__ar">وداعًا</p>
-    <p class="bye__hint">تقدر تقفل التاب دلوقتي</p>
-    <button class="bye__back" type="button" id="bye-back">رجوع للموقع</button>
+    <p class="bye__vale">{copy('bye.vale', 'VALE')}</p>
+    <p class="bye__ar">{copy('bye.ar', 'وداعًا')}</p>
+    <p class="bye__hint">{copy('bye.hint', 'تقدر تقفل التاب دلوقتي')}</p>
+    <button class="bye__back" type="button" id="bye-back">{copy('bye.back', 'رجوع للموقع')}</button>
   </div>
 </div>
 

@@ -50,7 +50,21 @@ export async function publishSite(model: SiteData): Promise<PublishResult> {
     'X-GitHub-Api-Version': '2022-11-28',
   };
 
-  const payload = { ...emptyData, ...model };
+  /* بنقرا الملف الحالي الأول وبعدين ندمج: أي مفتاح مش في المحرر (زي نصوص الواجهة
+     وإعدادات الدخول) بيفضل زي ما هو، مش بيتمسح. */
+  let current: Record<string, unknown> = {};
+  try {
+    const head = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
+    if (head.status === 200) {
+      const meta = await head.json();
+      if (typeof meta?.content === 'string') {
+        current = JSON.parse(fromBase64Utf8(meta.content)) || {};
+      }
+    }
+  } catch {
+    current = {};
+  }
+  const payload = { ...emptyData, ...current, ...model, text: { ...(current.text as object || {}), ...(model.text || {}) } };
   const body = JSON.stringify(payload, null, 2);
   const bytes = new TextEncoder().encode(body);
   let bin = '';
@@ -167,6 +181,14 @@ function ghConfig() {
   };
 }
 
+/** فك ترميز محتوى GitHub (base64) كنص UTF-8 صح — atob لوحده بيبوّظ العربي. */
+function fromBase64Utf8(b64: string): string {
+  const bin = atob(b64.replace(/\n/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
+}
+
 function toBase64(text: string): string {
   const bytes = new TextEncoder().encode(text);
   let bin = '';
@@ -277,7 +299,7 @@ export async function publishApply(values: ApplySettings): Promise<PublishResult
       sha = typeof meta?.sha === 'string' ? meta.sha : '';
       if (typeof meta?.content === 'string') {
         try {
-          data = JSON.parse(atob(meta.content.replace(/\n/g, ''))) || {};
+          data = JSON.parse(fromBase64Utf8(meta.content)) || {};
         } catch {
           data = {};
         }
@@ -290,6 +312,58 @@ export async function publishApply(values: ApplySettings): Promise<PublishResult
     data.apply = { ...(data.apply || {}), ...values };
     const putBody: Record<string, unknown> = {
       message: 'تحديث حالة التقديم من لوحة الإدارة',
+      content: toBase64(JSON.stringify(data, null, 2)),
+      branch,
+    };
+    if (sha) putBody.sha = sha;
+    const put = await fetch(api, { method: 'PUT', headers, body: JSON.stringify(putBody) });
+    if (!put.ok) return { ok: false, message: `فشل النشر (كود ${put.status}).` };
+    const done = await put.json().catch(() => null);
+    const commit = typeof done?.commit?.sha === 'string' ? done.commit.sha.slice(0, 7) : '';
+    return { ok: true, message: commit ? `اتنشر. الكوميت ${commit}. الموقع بيتبني خلال دقيقة.` : 'اتنشر.' };
+  } catch {
+    return { ok: false, message: 'مش قادر أوصل GitHub من المتصفح ده.' };
+  }
+}
+
+/** تعديل جزئي لملف site.json: بيدمج المفاتيح الجديدة جوه الملف المنشور من غير ما يمسح غيره. */
+export async function publishSitePatch(patch: Record<string, unknown>): Promise<PublishResult> {
+  const { token, owner, repo, branch } = ghConfig();
+  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «المحتوى».' };
+  const api = `https://api.github.com/repos/${owner}/${repo}/contents/${SITE_PATH}`;
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  try {
+    const head = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
+    let sha = '';
+    let data: Record<string, any> = {};
+    if (head.status === 200) {
+      const meta = await head.json();
+      sha = typeof meta?.sha === 'string' ? meta.sha : '';
+      if (typeof meta?.content === 'string') {
+        try {
+          data = JSON.parse(fromBase64Utf8(meta.content)) || {};
+        } catch {
+          data = {};
+        }
+      }
+    } else if (head.status === 401) {
+      return { ok: false, message: 'التوكن غلط أو منتهي.' };
+    } else if (head.status === 403) {
+      return { ok: false, message: 'التوكن ملوش صلاحية Contents: Read and write.' };
+    }
+    for (const [key, value] of Object.entries(patch)) {
+      if (value && typeof value === 'object' && !Array.isArray(value)) {
+        data[key] = { ...(data[key] || {}), ...(value as Record<string, unknown>) };
+      } else {
+        data[key] = value;
+      }
+    }
+    const putBody: Record<string, unknown> = {
+      message: 'تحديث نصوص الواجهة من لوحة الإدارة',
       content: toBase64(JSON.stringify(data, null, 2)),
       branch,
     };

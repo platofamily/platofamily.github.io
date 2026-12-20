@@ -1,0 +1,86 @@
+/* نصوص الواجهة القابلة للتعديل: بتتقرأ وقت البناء من public/data/site.json.
+   أي مفتاح مش موجود بيرجع للنص الأصلي المكتوب هنا، فالموقع مايفضلش فاضي أبدًا. */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const FILE = path.join(process.cwd(), 'public', 'data', 'site.json');
+
+type Raw = { text?: Record<string, string>; preload?: Record<string, unknown>; sign?: Record<string, string> };
+
+let cache: Raw | null = null;
+
+function load(): Raw {
+  if (cache) return cache;
+  try {
+    cache = JSON.parse(fs.readFileSync(FILE, 'utf8')) || {};
+  } catch {
+    cache = {};
+  }
+  return cache as Raw;
+}
+
+const clean = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : '');
+
+/** نص من الخريطة، وإلا النص الأصلي. */
+export function copy(key: string, fallback: string): string {
+  const text = load().text || {};
+  return clean(text[key]) || fallback;
+}
+
+/** رابط من الخريطة، وإلا الرابط الأصلي. */
+export function link(key: string, fallback: string): string {
+  return copy(key, fallback);
+}
+
+/** عنوان الصفحة ووصفها للتاب والمشاركة. */
+export function seo(pathname: string, fallbackTitle: string, fallbackDescription: string) {
+  const k = pathname.replace(/\/$/, '') || '/';
+  return {
+    title: copy(`seo.${k}.title`, fallbackTitle),
+    description: copy(`seo.${k}.desc`, fallbackDescription),
+  };
+}
+
+/** اسم الصفحة كما يظهر في المسار والتابات والتنقل. */
+export function pageName(href: string, fallback: string): string {
+  return copy(`nav.${href}`, fallback);
+}
+
+/** تسمية عنصر في الشريط السفلي. */
+export function dockName(href: string, fallback: string): string {
+  return copy(`dock.${href}`, fallback);
+}
+
+/** إعدادات شاشة الدخول: النصوص من الملف، والتشغيل من مفتاح gate. */
+export function preloadCopy() {
+  const pre = load().preload || {};
+  const gateLabel = clean(pre.gateLabel) || 'ادخل';
+  return {
+    gate: pre.gate === true,
+    gateLabel,
+    quote: clean(pre.quote) || 'γνῶθι σεαυτόν',
+    quoteTr: clean(pre.quoteTr) || 'اعرف نفسك',
+    quoteBy: clean(pre.quoteBy) || 'نقش معبد أبولو في دلفي',
+    entry: clean(pre.entry) || 'الدهشة بداية الفلسفة، هيَّا بنا نكتشف منابع الحكمة معًا.',
+  };
+}
+
+/** خانة التوقيع في الفوتر. */
+export function signData() {
+  const s = load().sign || {};
+  return {
+    name: clean(s.name) || 'شهد وليد',
+    label: clean(s.label),
+    facebook: clean(s.facebook) || 'https://facebook.com/shahd.walid.911062',
+    whatsapp: clean(s.whatsapp) || 'https://wa.me/201274574555',
+  };
+}
+
+/** سطور اقتباس القائمة الجانبية. */
+export function sidebarLines(): string[] {
+  return [
+    copy('side.quote1', 'من يهتم، يسأل.'),
+    copy('side.quote2', 'ومن يسأل، يبدأ.'),
+    copy('side.quote3', 'ومن يبدأ، يصل.'),
+  ];
+}

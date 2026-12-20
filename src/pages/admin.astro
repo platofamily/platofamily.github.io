@@ -144,6 +144,28 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
         <p class="admin__status" id="set-apply-status" role="status"></p>
         <p class="admin__status" id="set-status" role="status"></p>
 
+        <div class="admin__copy">
+          <h3 class="admin__pass-title">نصوص الواجهة</h3>
+          <p class="admin__note">كل نص هنا بيظهر على الموقع مباشرة بعد النشر. سيب الخانة فاضية لو عايز النص الأصلي يرجع.</p>
+          <div class="admin__copy-list" id="copy-fields"></div>
+          <div class="admin__tools">
+            <button class="btn btn--solid" type="button" id="copy-save">تطبيق نصوص الواجهة</button>
+          </div>
+          <p class="admin__status" id="copy-status" role="status"></p>
+
+          <h3 class="admin__pass-title">عنوان كل صفحة ووصفها</h3>
+          <p class="admin__note">العنوان اللي بيظهر في تاب المتصفح وفي المشاركة، والوصف اللي بيظهر في البحث والمشاركة.</p>
+          <div class="admin__grid">
+            <label class="admin__field"><span>الصفحة</span><select id="seo-page"></select></label>
+            <label class="admin__field"><span>عنوان التاب</span><input id="seo-title" type="text" dir="auto" /></label>
+            <label class="admin__field"><span>الوصف</span><input id="seo-desc" type="text" dir="auto" /></label>
+          </div>
+          <div class="admin__tools">
+            <button class="btn btn--solid" type="button" id="seo-save">تطبيق عنوان الصفحة</button>
+          </div>
+          <p class="admin__status" id="seo-status" role="status"></p>
+        </div>
+
         <div class="admin__pass">
           <h3 class="admin__pass-title">تغيير كلمة المرور</h3>
           <form class="admin__grid" id="pass-form" autocomplete="off">
@@ -173,7 +195,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
 
 <script>
   import { collectEditable, readLocal, writeLocal, fetchPublished, type Editable } from '../scripts/content-lib';
-  import { loadSite, publishSite, previewSite, endPreview, publishPages, fetchApply, publishApply, fetchPassHash, publishPassHash } from '../scripts/admin-store';
+  import { loadSite, publishSite, previewSite, endPreview, publishPages, fetchApply, publishApply, publishSitePatch, fetchPassHash, publishPassHash } from '../scripts/admin-store';
   import type { SiteData } from '../scripts/site-data';
 
   const RAW_BASE = document.documentElement.dataset.base || '/';
@@ -698,6 +720,251 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
     say2(res.message, 'ok');
   });
 
+  /* ---------- نصوص الواجهة: شاشة الدخول، البحث، الوداع، القائمة، الفوتر، أسماء التنقل ---------- */
+  type CopyField = { key: string; label: string; store: 'text' | 'preload' | 'sign'; type?: 'text' | 'url' | 'check'; hint?: string };
+  const COPY_GROUPS: { title: string; fields: CopyField[] }[] = [
+    {
+      title: 'شاشة الدخول',
+      fields: [
+        { key: 'gate', label: 'شاشة الدخول شغالة', store: 'preload', type: 'check' },
+        { key: 'gateLabel', label: 'نص زرار الدخول', store: 'preload' },
+        { key: 'entry', label: 'السطر تحت الزرار', store: 'preload' },
+        { key: 'quote', label: 'الجملة اليونانية', store: 'preload', type: 'url' },
+        { key: 'quoteTr', label: 'ترجمتها', store: 'preload' },
+        { key: 'quoteBy', label: 'مصدرها', store: 'preload' },
+      ],
+    },
+    {
+      title: 'البحث وشاشة الوداع',
+      fields: [
+        { key: 'search.placeholder', label: 'نص خانة البحث', store: 'text' },
+        { key: 'search.empty', label: 'رسالة مفيش نتائج', store: 'text' },
+        { key: 'bye.vale', label: 'كلمة الوداع اللاتينية', store: 'text' },
+        { key: 'bye.ar', label: 'كلمة الوداع بالعربي', store: 'text' },
+        { key: 'bye.hint', label: 'السطر التوضيحي', store: 'text' },
+        { key: 'bye.back', label: 'زرار الرجوع', store: 'text' },
+      ],
+    },
+    {
+      title: 'القائمة الجانبية',
+      fields: [
+        { key: 'side.quote1', label: 'سطر الاقتباس ١', store: 'text' },
+        { key: 'side.quote2', label: 'سطر الاقتباس ٢', store: 'text' },
+        { key: 'side.quote3', label: 'سطر الاقتباس ٣', store: 'text' },
+        { key: 'side.admin', label: 'تسمية «الإدارة»', store: 'text' },
+        { key: 'side.theme', label: 'تسمية «تبديل الثيم»', store: 'text' },
+        { key: 'side.exit', label: 'تسمية «خروج»', store: 'text' },
+        { key: 'side.logout', label: 'نص تأكيد الخروج', store: 'text' },
+      ],
+    },
+    {
+      title: 'الفوتر والتوقيع',
+      fields: [
+        { key: 'nav.quick', label: 'عنوان «روابط سريعة»', store: 'text' },
+        { key: 'name', label: 'اسم صاحب التوقيع', store: 'sign' },
+        { key: 'label', label: 'السطر تحت الاسم (اختياري)', store: 'sign' },
+        { key: 'facebook', label: 'لينك فيسبوك', store: 'sign', type: 'url' },
+        { key: 'whatsapp', label: 'لينك واتساب', store: 'sign', type: 'url' },
+      ],
+    },
+    {
+      title: 'أسماء الصفحات في التنقل والمسار',
+      fields: [
+        { key: 'nav./', label: 'الرئيسية', store: 'text' },
+        { key: 'nav./philosophy', label: 'قسم الفلسفة', store: 'text' },
+        { key: 'nav./about', label: 'احنا مين', store: 'text' },
+        { key: 'nav./work', label: 'بنعمل ايه', store: 'text' },
+        { key: 'nav./archive', label: 'أرشيف PLATO', store: 'text' },
+        { key: 'nav./archive#shelf', label: 'القيادات (القائمة)', store: 'text' },
+        { key: 'nav./archive/media', label: 'الصور والفيديو (تاب)', store: 'text' },
+        { key: 'nav./join', label: 'خليك معانا', store: 'text' },
+        { key: 'nav./join/contact', label: 'تواصل مع مقرر الأسرة (تاب)', store: 'text' },
+        { key: 'nav./apply', label: 'التقديمات', store: 'text' },
+      ],
+    },
+    {
+      title: 'الشريط السفلي',
+      fields: [
+        { key: 'dock.#menu', label: 'القائمة', store: 'text' },
+        { key: 'dock./about', label: 'احنا مين', store: 'text' },
+        { key: 'dock./work', label: 'بنعمل ايه', store: 'text' },
+        { key: 'dock./archive#shelf', label: 'القيادات', store: 'text' },
+        { key: 'dock./archive', label: 'أرشيف PLATO', store: 'text' },
+        { key: 'dock./join', label: 'خليك معانا', store: 'text' },
+      ],
+    },
+  ];
+
+  let siteRaw: Record<string, any> = {};
+
+  function copyValue(field: CopyField): string {
+    if (field.store === 'preload') {
+      const v = siteRaw?.preload?.[field.key];
+      return typeof v === 'string' ? v : '';
+    }
+    if (field.store === 'sign') {
+      const v = siteRaw?.sign?.[field.key];
+      return typeof v === 'string' ? v : '';
+    }
+    const v = siteRaw?.text?.[field.key];
+    return typeof v === 'string' ? v : '';
+  }
+
+  function renderCopy() {
+    const box = $('copy-fields');
+    if (!box) return;
+    box.innerHTML = '';
+    COPY_GROUPS.forEach((group) => {
+      const det = document.createElement('details');
+      det.className = 'admin__groupbox';
+      const sum = document.createElement('summary');
+      const t = document.createElement('span');
+      t.className = 'admin__groupname';
+      t.textContent = group.title;
+      const c = document.createElement('span');
+      c.className = 'admin__groupcount';
+      c.textContent = `${group.fields.length}`;
+      sum.appendChild(t);
+      sum.appendChild(c);
+      det.appendChild(sum);
+      group.fields.forEach((field) => {
+        const lab = document.createElement('label');
+        lab.className = field.type === 'check' ? 'admin__check' : 'admin__item';
+        const cap = document.createElement('span');
+        cap.className = 'admin__itemlabel';
+        cap.textContent = field.label;
+        if (field.type === 'check') {
+          const inp = document.createElement('input');
+          inp.type = 'checkbox';
+          inp.checked = siteRaw?.preload?.gate === true;
+          inp.dataset.copyKey = field.key;
+          inp.dataset.copyStore = field.store;
+          lab.appendChild(inp);
+          lab.appendChild(cap);
+        } else {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.dir = field.type === 'url' ? 'ltr' : 'auto';
+          inp.value = copyValue(field);
+          inp.placeholder = field.type === 'url' ? 'https://…' : 'النص الأصلي';
+          inp.dataset.copyKey = field.key;
+          inp.dataset.copyStore = field.store;
+          lab.appendChild(cap);
+          lab.appendChild(inp);
+        }
+        det.appendChild(lab);
+      });
+      box.appendChild(det);
+    });
+  }
+
+  /* بنقرا الملف كـUTF-8 بالظبط، عشان أي سيرفر مايحولش العربي لرموز غريبة */
+  async function readJsonUtf8(url: string): Promise<any> {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) return {};
+    const buf = await res.arrayBuffer();
+    try {
+      return JSON.parse(new TextDecoder('utf-8').decode(buf));
+    } catch {
+      return {};
+    }
+  }
+
+  async function loadCopy() {
+    siteRaw = await readJsonUtf8(`${BASE}data/site.json`);
+    renderCopy();
+  }
+
+  $('copy-save')?.addEventListener('click', async () => {
+    const btn = $('copy-save') as HTMLButtonElement | null;
+    const st = $('copy-status');
+    const patch: Record<string, Record<string, unknown>> = { text: {}, preload: {}, sign: {} };
+    document.querySelectorAll<HTMLInputElement>('[data-copy-key]').forEach((inp) => {
+      const store = inp.dataset.copyStore as 'text' | 'preload' | 'sign';
+      const key = inp.dataset.copyKey || '';
+      if (!key || !store) return;
+      patch[store][key] = inp.type === 'checkbox' ? inp.checked : inp.value.trim();
+    });
+    if (btn) { btn.disabled = true; btn.textContent = 'بننشر…'; }
+    if (st) st.textContent = 'بنرفع النصوص…';
+    const res = await publishSitePatch(patch);
+    if (btn) { btn.disabled = false; btn.textContent = 'تطبيق نصوص الواجهة'; }
+    if (st) {
+      st.textContent = res.message;
+      st.dataset.state = res.ok ? 'ok' : 'err';
+    }
+    if (res.ok) await loadCopy();
+  });
+
+  /* عنوان ووصف كل صفحة: بنقرا العنوان الحالي من الصفحة نفسها عشان مايتكتبش مرتين */
+  let seoLoaded = false;
+  async function loadSeo() {
+    const sel = $('seo-page') as HTMLSelectElement | null;
+    if (!sel || !pageSelect) return;
+    if (!sel.options.length) {
+      Array.from(pageSelect.options).forEach((o) => {
+        const opt = document.createElement('option');
+        opt.value = o.value;
+        opt.textContent = o.textContent;
+        sel.appendChild(opt);
+      });
+    }
+    seoLoaded = true;
+    await fillSeo();
+  }
+
+  async function fillSeo() {
+    const sel = $('seo-page') as HTMLSelectElement | null;
+    const titleEl = $('seo-title') as HTMLInputElement | null;
+    const descEl = $('seo-desc') as HTMLInputElement | null;
+    if (!sel || !titleEl || !descEl) return;
+    const path = sel.value;
+    const key = path.replace(/\/$/, '') || '/';
+    titleEl.value = typeof siteRaw?.text?.[`seo.${key}.title`] === 'string' ? siteRaw.text[`seo.${key}.title`] : '';
+    descEl.value = typeof siteRaw?.text?.[`seo.${key}.desc`] === 'string' ? siteRaw.text[`seo.${key}.desc`] : '';
+    let fallbackTitle = '';
+    let fallbackDesc = '';
+    try {
+      const url = path === '/' ? BASE : BASE + path.replace(/^\//, '') + '/';
+      const res = await fetch(url, { cache: 'no-cache' });
+      const buf = await res.arrayBuffer();
+      const doc = new DOMParser().parseFromString(new TextDecoder('utf-8').decode(buf), 'text/html');
+      fallbackTitle = doc.querySelector('title')?.textContent || '';
+      fallbackDesc = doc.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+    } catch {
+      /* الشبكة قافلة */
+    }
+    titleEl.placeholder = fallbackTitle || 'عنوان الصفحة';
+    descEl.placeholder = fallbackDesc || 'وصف الصفحة';
+  }
+
+  $('seo-page')?.addEventListener('change', () => void fillSeo());
+
+  $('seo-save')?.addEventListener('click', async () => {
+    const btn = $('seo-save') as HTMLButtonElement | null;
+    const st = $('seo-status');
+    const sel = $('seo-page') as HTMLSelectElement | null;
+    const titleEl = $('seo-title') as HTMLInputElement | null;
+    const descEl = $('seo-desc') as HTMLInputElement | null;
+    if (!sel || !titleEl || !descEl) return;
+    const key = sel.value.replace(/\/$/, '') || '/';
+    const patch = {
+      text: {
+        [`seo.${key}.title`]: titleEl.value.trim(),
+        [`seo.${key}.desc`]: descEl.value.trim(),
+      },
+    };
+    if (btn) { btn.disabled = true; btn.textContent = 'بننشر…'; }
+    if (st) st.textContent = 'بنرفع عنوان الصفحة…';
+    const res = await publishSitePatch(patch);
+    if (btn) { btn.disabled = false; btn.textContent = 'تطبيق عنوان الصفحة'; }
+    if (st) {
+      st.textContent = res.message;
+      st.dataset.state = res.ok ? 'ok' : 'err';
+    }
+    if (res.ok) await loadCopy();
+  });
+
   document.querySelectorAll<HTMLElement>('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-tab]').forEach((b) => b.classList.remove('is-on'));
@@ -707,7 +974,10 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))].filter((h)
         const el = document.getElementById(`tab-${tab}`);
         if (el) el.hidden = tab !== name;
       });
-      if (name === 'settings') paintSettings();
+      if (name === 'settings') {
+        paintSettings();
+        void loadCopy().then(() => (seoLoaded ? fillSeo() : loadSeo()));
+      }
       if (name === 'team') window.dispatchEvent(new Event('plato:team-open'));
       if (name === 'sections') window.dispatchEvent(new Event('plato:sections-open'));
     });

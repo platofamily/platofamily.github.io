@@ -1,13 +1,13 @@
 ---
 import LogoMark from './LogoMark.astro';
 import { BASE } from '../data/site';
-import { loadPreload } from '../data/preload';
+import { preloadCopy } from '../data/copy';
 
 const a = (p: string) => `${BASE}assets/${p}`;
 const statue = a('preload/plato-statue.webp');
 const bg = a('preload/preload-bg-mobile.webp');
 const bgWide = a('preload/preload-bg-desktop.webp');
-const pre = loadPreload();
+const pre = preloadCopy();
 ---
 
 <div class="pl" id="preloader" data-preloader data-gate={pre.gate ? '1' : '0'} role="dialog" aria-modal="true" aria-label="شاشة الدخول">
@@ -26,9 +26,9 @@ const pre = loadPreload();
   <span class="pl__veil" aria-hidden="true"></span>
 
   <figure class="pl__quote">
-    <blockquote class="pl__quote-text pl__quote-text--gr" lang="el" dir="ltr">γνῶθι σεαυτόν</blockquote>
-    <p class="pl__quote-tr">اعرف نفسك</p>
-    <figcaption class="pl__quote-by">نقش معبد أبولو في دلفي</figcaption>
+    <blockquote class="pl__quote-text pl__quote-text--gr" lang="el" dir="ltr">{pre.quote}</blockquote>
+    <p class="pl__quote-tr">{pre.quoteTr}</p>
+    <figcaption class="pl__quote-by">{pre.quoteBy}</figcaption>
   </figure>
 
   <div class="pl__stage">
@@ -65,7 +65,7 @@ const pre = loadPreload();
     <audio id="pl-audio-final" src={a('preload/final.wav')} preload="auto"></audio>
     {pre.gate && (
       <div class="pl__gate">
-        <p class="pl__entry">الدهشة بداية الفلسفة، هيَّا بنا نكتشف منابع الحكمة معًا.</p>
+        <p class="pl__entry">{pre.entry}</p>
         <button class="pl__enter" type="button" id="pl-enter">
           <span class="pl__enter-lat">INTRA</span>
           <span class="pl__enter-ar">{pre.gateLabel}</span>

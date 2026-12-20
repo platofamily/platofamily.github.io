@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { bottomBar, BASE, leadershipHashes } from '../data/site';
+import { dockName } from '../data/copy';
 
 const norm = (p: string) => p.replace(/\/$/, '') || '/';
 const path = norm(Astro.url.pathname);
@@ -14,9 +15,9 @@ const target = (href: string) => BASE + href.replace(/^\//, '');
         <>
           {i === 1 && <span class="dock__sep" aria-hidden="true" />}
           {item.href === '#menu' ? (
-            <button class="dock__item" type="button" data-sidebar-open aria-label={item.label}>
+            <button class="dock__item" type="button" data-sidebar-open aria-label={dockName(item.href, item.label)}>
               <Icon name={item.icon} size={21} />
-              <span class="dock__label">{item.label}</span>
+              <span class="dock__label">{dockName(item.href, item.label)}</span>
             </button>
           ) : (
             <a
@@ -26,7 +27,7 @@ const target = (href: string) => BASE + href.replace(/^\//, '');
               aria-current={path === norm(target(item.href)) ? 'page' : undefined}
             >
               <Icon name={item.icon} size={21} />
-              <span class="dock__label">{item.label}</span>
+              <span class="dock__label">{dockName(item.href, item.label)}</span>
             </a>
           )}
         </>

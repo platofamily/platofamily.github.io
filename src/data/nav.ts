@@ -1,4 +1,5 @@
 // خريطة التنقل: عناوين الصفحات، مسار كل صفحة، تابات القسم، وترتيب «الصفحة اللي بعدها».
+import { pageName } from './copy';
 export type PageInfo = { title: string; section?: string; sectionHref?: string };
 
 export const pages: Record<string, PageInfo> = {
@@ -18,12 +19,12 @@ export type Tab = { label: string; href: string };
 
 export const sectionTabs: Record<string, Tab[]> = {
   '/archive': [
-    { label: 'أرشيف PLATO', href: '/archive' },
-    { label: 'الصور والفيديو', href: '/archive/media' },
+    { label: pageName('/archive', 'أرشيف PLATO'), href: '/archive' },
+    { label: pageName('/archive/media', 'الصور والفيديو'), href: '/archive/media' },
   ],
   '/join': [
-    { label: 'خليك معانا', href: '/join' },
-    { label: 'تواصل مع مقرر الأسرة', href: '/join/contact' },
+    { label: pageName('/join', 'خليك معانا'), href: '/join' },
+    { label: pageName('/join/contact', 'تواصل مع مقرر الأسرة'), href: '/join/contact' },
   ],
 };
 
@@ -52,9 +53,9 @@ export function crumbsFor(path: string) {
   const list: Tab[] = [{ label: 'الرئيسية', href: '/' }];
   if (!info || path === '/' || path === '/404') return path === '/' ? [] : list;
   if (info.section && info.sectionHref && info.sectionHref !== path) {
-    list.push({ label: info.section, href: info.sectionHref });
+    list.push({ label: pageName(info.sectionHref, info.section), href: info.sectionHref });
   }
-  list.push({ label: info.title, href: path });
+  list.push({ label: pageName(path, info.title), href: path });
   return list;
 }
 
@@ -71,7 +72,7 @@ export function nextFor(path: string): Tab | null {
   const next = order[i + 1];
   const info = pages[next];
   if (!info) return null;
-  return { label: info.title, href: next };
+  return { label: pageName(next, info.title), href: next };
 }
 
 export function prevFor(path: string): Tab | null {
@@ -80,5 +81,5 @@ export function prevFor(path: string): Tab | null {
   const prev = order[i - 1];
   const info = pages[prev];
   if (!info) return null;
-  return { label: info.title, href: prev };
+  return { label: pageName(prev, info.title), href: prev };
 }

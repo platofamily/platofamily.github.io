@@ -2,6 +2,7 @@
 import LogoMark from './LogoMark.astro';
 import { sections, BASE, buildDate } from '../data/site';
 import { footer } from '../data/content';
+import { copy, pageName, signData } from '../data/copy';
 
 const u = (p: string) => BASE + p.replace(/^\//, '');
 const updated = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
@@ -11,7 +12,7 @@ const updated = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
 }).format(buildDate);
 const year = buildDate.getFullYear();
 // خانة شهد وليد: الاسم دايمًا، والسطر التاني اختياري (تصميم/إشراف…) لحد ما يتأكد.
-const sign = { name: 'شهد وليد', label: '', facebook: 'https://facebook.com/shahd.walid.911062', whatsapp: 'https://wa.me/201274574555' };
+const sign = signData();
 ---
 
 <footer class="footer" id="footer">
@@ -34,10 +35,10 @@ const sign = { name: 'شهد وليد', label: '', facebook: 'https://facebook.c
       </div>
 
       <nav class="footer__nav" aria-label="روابط سريعة">
-        <h2 class="footer__nav-h">روابط سريعة</h2>
+        <h2 class="footer__nav-h">{copy('nav.quick', 'روابط سريعة')}</h2>
         {
           sections.map((s) => (
-            <a href={u(s.href)}>{s.label}</a>
+            <a href={u(s.href)}>{pageName(s.href, s.label)}</a>
           ))
         }
       </nav>

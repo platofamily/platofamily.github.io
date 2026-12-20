@@ -13,6 +13,7 @@ import ExitScreen from '../components/ExitScreen.astro';
 import SiteNav from '../components/SiteNav.astro';
 import PageNav from '../components/PageNav.astro';
 import { BASE, site } from '../data/site';
+import { seo } from '../data/copy';
 
 type Props = { title?: string; description?: string; footer?: boolean; preloader?: boolean; content?: boolean; dock?: boolean; nav?: boolean; noindex?: boolean };
 const {
@@ -27,6 +28,7 @@ const {
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\/$/, '');
+const meta = seo(path, title, description);
 const canonical = `${site}${path}/`;
 ---
 
@@ -36,8 +38,8 @@ const canonical = `${site}${path}/`;
     <script is:inline>document.documentElement.classList.add('js');</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
     <meta name="theme-color" content="#f3eee4" />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" href={`${BASE}favicon.svg`} type="image/svg+xml" />
@@ -47,16 +49,16 @@ const canonical = `${site}${path}/`;
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PLATO" />
     <meta property="og:locale" content="ar_EG" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={`${site}${BASE}og.jpg`} />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:alt" content={meta.title} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
     <meta name="twitter:image" content={`${site}${BASE}og.jpg`} />
 
     <link rel="sitemap" type="application/xml" href={`${BASE}sitemap.xml`} />

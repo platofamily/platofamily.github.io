@@ -210,7 +210,8 @@ html[data-theme="night"] .dock.is-on-dark .dock__inner {
     font-size: 9px;
     line-height: 1.12;
     letter-spacing: .1px;
-    max-height: none;
+    /* سطرين بالظبط: لو الاسم طال، بيتقصّ عند سطرين والشريط ما بيكبرش */
+    max-height: 2.24em;
     min-height: 2.24em;
     white-space: normal;
     text-align: center;
@@ -2124,6 +2125,22 @@ html.js .reveal.is-in { opacity: 1; }
 .admin__item + .admin__item { border-block-start: 1px solid var(--rule-soft); }
 .admin__itemlabel { font-size: var(--t-7); color: var(--muted); }
 .admin__item[hidden] { display: none !important; }
+.admin__copy-list { display: grid; gap: 8px; margin-block-end: 14px; }
+.admin__note { margin: 0 0 10px; color: var(--muted); font-size: var(--t-7); line-height: 1.7; }
+.admin__check { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-block-start: 1px solid var(--rule-soft); cursor: pointer; }
+.admin__check input { width: 18px; height: 18px; accent-color: var(--red); }
+.admin__check span { font-size: var(--t-6); color: var(--ink); }
+.admin__item input[type="text"] {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-5);
+  padding: 8px 10px;
+  border-radius: 0;
+}
+.admin__item input[type="text"]:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+
 .admin__groupbox[hidden] { display: none !important; }
 
 /* ------------------- الموبايل: نص أوضح ولمسات أوسع ------------------- */

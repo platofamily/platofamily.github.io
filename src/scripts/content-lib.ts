@@ -1,7 +1,7 @@
 /* محتوى قابل للتعديل: طبقة تجاوزات تُطبَّق على النصوص وقت العرض، من غير أي سيرفر. */
 
 export const CONTENT_KEY = 'plato-content';
-const SKIP = '#preloader, .search, .sidebar, .dock, #site-header, dialog, .skip-link, .theme-toast, script, style';
+const SKIP = '#preloader, .search, .sidebar, .dock, #site-header, dialog, .skip-link, .theme-toast, .footer__nav, .footer__sign, script, style';
 const SEL = 'p, h1, h2, h3, h4, li, blockquote, figcaption, span, b, strong, a, button, label, small, em, i, td, th';
 
 export type Editable = { key: string; value: string; el: HTMLElement; group: string; label: string };
