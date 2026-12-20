@@ -155,19 +155,33 @@ const slots = [
         if (index > 0) pagePrev = { href: subs[index - 1].href, title: subs[index - 1].label };
         if (index < subs.length - 1) pageNext = { href: subs[index + 1].href, title: subs[index + 1].label };
         meta = `${section.l} · ${ar(index + 1)} من ${ar(subs.length)}`;
-      } else {
-        const i = model.top.findIndex((entry) => entry.href === path);
-        if (i > 0) pagePrev = { href: model.top[i - 1].href, title: model.top[i - 1].label };
-        if (i >= 0 && i < model.top.length - 1)
-          pageNext = { href: model.top[i + 1].href, title: model.top[i + 1].label };
       }
 
       let secPrev: Step = null;
       let secNext: Step = null;
-      const sIndex = section ? model.sections.findIndex((s) => s.r === section.r) : -1;
-      if (sIndex > 0) secPrev = { href: model.sections[sIndex - 1].r, title: model.sections[sIndex - 1].l };
-      if (sIndex >= 0 && sIndex < model.sections.length - 1)
-        secNext = { href: model.sections[sIndex + 1].r, title: model.sections[sIndex + 1].l };
+      if (section && inSection) {
+        const sIndex = model.sections.findIndex((s) => s.r === section.r);
+        if (sIndex > 0) secPrev = { href: model.sections[sIndex - 1].r, title: model.sections[sIndex - 1].l };
+        if (sIndex >= 0 && sIndex < model.sections.length - 1)
+          secNext = { href: model.sections[sIndex + 1].r, title: model.sections[sIndex + 1].l };
+      } else {
+        /* صفحة عامة: الجار صفحة دخول قسم، فبيتقري كخطوة قسم */
+        const tIndex = model.top.findIndex((entry) => entry.href === path);
+        if (tIndex >= 0) {
+          for (let j = tIndex - 1; j >= 0; j -= 1) {
+            if (model.sections.some((entry) => entry.r === model.top[j].href)) {
+              secPrev = { href: model.top[j].href, title: model.top[j].label };
+              break;
+            }
+          }
+          for (let j = tIndex + 1; j < model.top.length; j += 1) {
+            if (model.sections.some((entry) => entry.r === model.top[j].href)) {
+              secNext = { href: model.top[j].href, title: model.top[j].label };
+              break;
+            }
+          }
+        }
+      }
 
       if (secPrev && pagePrev && secPrev.href === pagePrev.href) secPrev = null;
       if (secNext && pageNext && secNext.href === pageNext.href) secNext = null;
