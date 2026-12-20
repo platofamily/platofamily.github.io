@@ -214,7 +214,9 @@ html[data-theme="night"] .dock.is-on-dark .dock__inner {
     min-height: 2.24em;
     white-space: normal;
     text-align: center;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    word-break: keep-all;
+    hyphens: none;
     display: grid;
     align-content: start;
     justify-items: center;
