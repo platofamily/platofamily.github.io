@@ -76,6 +76,45 @@ export function signData() {
   };
 }
 
+/* ---------- أسماء أقسام القائمة الجانبية ----------
+   الاسم في القائمة بيتبع عنوان القسم نفسه من ملف الأقسام (pages.json)،
+   ولو فيه «اسم قصير» مكتوب في القسم بياخده بدل العنوان.
+   كده لو اتغيّر عنوان القسم، القائمة بتتغيّر معاه ومفيش اسم قديم بيفضل. */
+const PAGE_KEY: Record<string, string> = {
+  '/': 'home',
+  '/philosophy': 'philosophy',
+  '/about': 'about',
+  '/work': 'work',
+  '/archive': 'archive',
+  '/archive/media': 'media',
+  '/join': 'join',
+  '/apply': 'apply',
+};
+
+let pagesCache: Record<string, any[]> | null = null;
+
+function loadPages(): Record<string, any[]> {
+  if (pagesCache) return pagesCache;
+  try {
+    const file = path.join(process.cwd(), 'public', 'data', 'pages.json');
+    pagesCache = JSON.parse(fs.readFileSync(file, 'utf8')) || {};
+  } catch {
+    pagesCache = {};
+  }
+  return pagesCache as Record<string, any[]>;
+}
+
+/** اسم القسم كما يظهر في القائمة الجانبية: الاسم القصير، وإلا عنوان القسم. */
+export function sectionMenuLabel(href: string, fallback: string): string {
+  const [pathPart, hash] = href.split('#');
+  if (!hash) return fallback;
+  const key = PAGE_KEY[pathPart] || '';
+  const list = loadPages()[key] || [];
+  const sec = list.find((s: any) => s && s.anchor === hash);
+  if (!sec) return fallback;
+  return clean(sec.menuLabel) || clean(sec.heading) || clean(sec.title) || clean(sec.label) || fallback;
+}
+
 /** سطور اقتباس القائمة الجانبية. */
 export function sidebarLines(): string[] {
   return [

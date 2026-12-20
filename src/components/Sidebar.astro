@@ -3,7 +3,7 @@ import LogoMark from './LogoMark.astro';
 import Icon from './Icon.astro';
 import { navSections, leadershipHashes, BASE } from '../data/site';
 import { cleanPath } from '../data/nav';
-import { copy, sidebarLines, pageName } from '../data/copy';
+import { copy, sidebarLines, pageName, sectionMenuLabel } from '../data/copy';
 
 const u = (p: string) => (p.startsWith('#') ? p : BASE + p.replace(/^\//, ''));
 const path = cleanPath(Astro.url.pathname, BASE);
@@ -54,7 +54,7 @@ const quoteLines = sidebarLines();
                         target={ext ? '_blank' : undefined}
                         rel={ext ? 'noopener' : undefined}
                         aria-current={isLeaf(c.href) ? 'page' : undefined}
-                      >{c.label}</a>
+                      >{sectionMenuLabel(c.href, c.label)}</a>
                     </li>
                   );
                 })}

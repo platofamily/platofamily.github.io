@@ -84,7 +84,8 @@
           "q": false
         }
       ],
-      "sectionClass": "sec about__sec"
+      "sectionClass": "sec about__sec",
+      "menuLabel": ""
     },
     {
       "id": "who",
@@ -101,7 +102,8 @@
           "q": false
         }
       ],
-      "sectionClass": "sec about__sec about__sec--wide"
+      "sectionClass": "sec about__sec about__sec--wide",
+      "menuLabel": ""
     },
     {
       "id": "system",
@@ -114,7 +116,8 @@
           "q": false
         }
       ],
-      "sectionClass": "sec about__sec"
+      "sectionClass": "sec about__sec",
+      "menuLabel": ""
     },
     {
       "id": "ambition",
@@ -131,7 +134,8 @@
           "q": false
         }
       ],
-      "sectionClass": "sec about__sec"
+      "sectionClass": "sec about__sec",
+      "menuLabel": ""
     },
     {
       "id": "promise",
@@ -156,7 +160,8 @@
           "q": false
         }
       ],
-      "sectionClass": "sec about__sec"
+      "sectionClass": "sec about__sec",
+      "menuLabel": ""
     },
     {
       "id": "numbers",
@@ -180,7 +185,8 @@
           "value": 4,
           "label": "سنين دراسة"
         }
-      ]
+      ],
+      "menuLabel": ""
     },
     {
       "id": "closing",
@@ -224,7 +230,8 @@
       "photos": [
         "exams/1.webp"
       ],
-      "total": 46
+      "total": 46,
+      "menuLabel": ""
     },
     {
       "id": "slogan",
@@ -361,7 +368,8 @@
           "href": "/archive/media",
           "tone": "gray"
         }
-      ]
+      ],
+      "menuLabel": ""
     }
   ],
   "philosophy": [
@@ -375,7 +383,8 @@
       "type": "natureBlock",
       "anchor": "nature",
       "label": "طبيعة الدراسة",
-      "line": "يدرس الطالب الحضارات الشرقية والقديمة ثم حضارة العصور الوسطى ثم الحضارة الحديثة ثم المعاصرة."
+      "line": "يدرس الطالب الحضارات الشرقية والقديمة ثم حضارة العصور الوسطى ثم الحضارة الحديثة ثم المعاصرة.",
+      "menuLabel": ""
     },
     {
       "id": "matcher",
@@ -456,7 +465,8 @@
         }
       ],
       "proseClass": "prose prose--note",
-      "single": true
+      "single": true,
+      "menuLabel": ""
     }
   ],
   "archive": [
@@ -538,7 +548,8 @@
           "vice": "معاذ أيمن",
           "current": true
         }
-      ]
+      ],
+      "menuLabel": ""
     },
     {
       "id": "intro",
@@ -632,7 +643,8 @@
           "current": true
         }
       ],
-      "note": "وكل اسم من الأسماء دي وراه حكاية ومجهود وذكريات، وكل واحد ساهم بطريقته في إن PLATO تفضل موجودة وتكبر وتوصل للي هي عليه النهارده."
+      "note": "وكل اسم من الأسماء دي وراه حكاية ومجهود وذكريات، وكل واحد ساهم بطريقته في إن PLATO تفضل موجودة وتكبر وتوصل للي هي عليه النهارده.",
+      "menuLabel": ""
     },
     {
       "id": "identity",
@@ -658,7 +670,8 @@
         {
           "text": "لكن PLATO مش مجرد تيشيرت موحد أو ID بيتعلق في الرقبة، PLATO هي المكان اللي بيخليك تعرف يعني إيه أسرة وعيلة بجد، مش مجرد كلام بيتقال."
         }
-      ]
+      ],
+      "menuLabel": ""
     },
     {
       "id": "thanks",
@@ -691,7 +704,8 @@
         {
           "text": "لأن ببساطة، إحنا مش مجرد طلاب بنعدّي على القسم ونمشي، إحنا جزء منه، وبنحاول نسيب فيه أثر حقيقي يفضل موجود حتى بعد ما نتخرج."
         }
-      ]
+      ],
+      "menuLabel": ""
     },
     {
       "id": "media",
@@ -725,7 +739,8 @@
           "tone": "gold",
           "cover": "videos/iftar-4-2.jpg"
         }
-      ]
+      ],
+      "menuLabel": ""
     },
     {
       "id": "closing",
@@ -800,7 +815,8 @@
           "href": "https://facebook.com/shahd.walid.911062",
           "icon": "facebook"
         }
-      ]
+      ],
+      "menuLabel": ""
     }
   ],
   "apply": [

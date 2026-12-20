@@ -80,6 +80,7 @@ const FIELD_LABEL: Record<string, string> = {
   workLabel: 'تسمية مجالات العمل',
   total: 'الإجمالي',
   closedText: 'نص الإغلاق',
+  menuLabel: 'اسم قصير في القائمة (اختياري)',
   open: 'مفتوح',
   shareTitle: 'عنوان المشاركة',
   hero: 'نمط الهيرو',
