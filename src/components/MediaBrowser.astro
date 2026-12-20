@@ -91,17 +91,23 @@ const payload = JSON.stringify(data).replace(/</g, '\\u003c');
   </div>
 
   <dialog class="mb__viewer" data-mb-viewer aria-label="عرض الصورة">
-    <button class="mb__close" type="button" data-mb-close aria-label="إغلاق">×</button>
-    <button class="mb__nav mb__nav--prev" type="button" data-mb-prev aria-label="السابق">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    <button class="mb__close" type="button" data-mb-close aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </button>
     <figure class="mb__figure">
-      <img data-mb-img alt="" />
-      <figcaption class="mb__cap" data-mb-cap></figcaption>
+      <div class="mb__media" data-mb-media>
+        <img data-mb-img alt="" />
+      </div>
+      <div class="mb__controls">
+        <button class="mb__nav mb__nav--next" type="button" data-mb-next aria-label="التالي">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <figcaption class="mb__cap" data-mb-cap></figcaption>
+        <button class="mb__nav mb__nav--prev" type="button" data-mb-prev aria-label="السابق">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
     </figure>
-    <button class="mb__nav mb__nav--next" type="button" data-mb-next aria-label="التالي">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-    </button>
   </dialog>
 </section>
 

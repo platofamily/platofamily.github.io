@@ -24,6 +24,7 @@ if (root && raw) {
   const vPrev = root.querySelector('[data-mb-prev]') as HTMLButtonElement;
   const vNext = root.querySelector('[data-mb-next]') as HTMLButtonElement;
   const vClose = root.querySelector('[data-mb-close]') as HTMLButtonElement;
+  const media = root.querySelector('[data-mb-media]') as HTMLElement;
 
   let level: 'albums' | 'folders' | 'items' = 'albums';
   let album: Album | null = null;
@@ -161,6 +162,7 @@ if (root && raw) {
   const openViewer = (g: Group, i: number) => {
     group = g;
     vi = i;
+    if (!media.contains(vImg)) media.replaceChildren(vImg);
     const it = g.items[i];
     vImg.src = `${base}assets/${it.src}`;
     vImg.alt = it.title || '';
@@ -174,6 +176,7 @@ if (root && raw) {
   const step = (d: number) => {
     if (!group) return;
     vi = (vi + d + group.items.length) % group.items.length;
+    if (!media.contains(vImg)) media.replaceChildren(vImg);
     const it = group.items[vi];
     vImg.src = `${base}assets/${it.src}`;
     vCap.textContent = `${ar(vi + 1)} من ${ar(group.items.length)}`;
@@ -189,10 +192,8 @@ if (root && raw) {
     v.src = `${base}assets/${it.src}`;
     wrap.appendChild(v);
     vCap.textContent = it.title || '';
-    vImg.removeAttribute('src');
-    vImg.hidden = true;
     vPrev.hidden = vNext.hidden = true;
-    viewer.querySelector('.mb__figure')?.replaceChildren(wrap, vCap);
+    media.replaceChildren(wrap);
     if (!viewer.open) viewer.showModal();
     document.documentElement.style.overflow = 'hidden';
     document.documentElement.classList.add('mb-viewing');
@@ -205,13 +206,9 @@ if (root && raw) {
   viewer.addEventListener('close', () => {
     document.documentElement.style.overflow = '';
     document.documentElement.classList.remove('mb-viewing');
-    if (vImg.hidden) {
-      const fig = viewer.querySelector('.mb__figure') as HTMLElement;
-      fig.replaceChildren(vImg, vCap);
-      vImg.hidden = false;
-    }
-    const v = viewer.querySelector('video');
-    if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+    const vv = viewer.querySelector('video');
+    if (vv) { vv.pause(); vv.removeAttribute('src'); vv.load(); }
+    media.replaceChildren(vImg);
   });
   viewer.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') step(1);
@@ -226,7 +223,7 @@ if (root && raw) {
   }, { passive: true });
   viewer.addEventListener('touchmove', () => { moved = true; }, { passive: true });
   viewer.addEventListener('touchend', (e) => {
-    if (!moved || vImg.hidden) return;
+    if (!moved || viewer.querySelector('video')) return;
     const dx = e.changedTouches[0].clientX - sx;
     const dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) step(dx > 0 ? -1 : 1);
