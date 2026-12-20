@@ -1971,8 +1971,12 @@ main { padding-block-start: var(--header-h); }
 .pvd__body { max-height: calc(88vh - 118px); overflow: auto; padding-block-end: 24px; }
 @media (max-width: 560px) {
   .pvd { width: 96vw; max-height: 92vh; }
-  .pvd__bar { padding: 12px 14px; }
-  .pvd__body { max-height: calc(92vh - 148px); }
+  .pvd__bar { padding: 12px 14px; gap: 10px; }
+  .pvd__title { width: 100%; }
+  .pvd__pick { flex: 1; min-width: 0; }
+  .pvd__pick select { flex: 1; min-width: 0; }
+  .pvd__close { margin-inline-start: 0; padding: 8px 14px; font-size: var(--t-7); }
+  .pvd__body { max-height: calc(92vh - 168px); }
 }
 
 /* ------------------------- التنقل قبل/بعد ------------------------- */
