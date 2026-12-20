@@ -5,11 +5,11 @@ import { BASE } from '../data/site';
 ---
 
 <header class="site-header" id="site-header">
-  <a class="site-header__logo" href={BASE} aria-label="PLATO — الرئيسية">
+  <a class="site-header__logo" href={BASE} data-home-top aria-label="PLATO — الرئيسية">
     <LogoMark size={34} cls="site-header__mark" />
   </a>
 
-  <a class="site-header__brand" href={BASE} aria-label="PLATO — الرئيسية">
+  <a class="site-header__brand" href={`${BASE}?preload=1`} aria-label="PLATO — شاشة الدخول">
     <img
       class="site-header__wordmark"
       src={`${BASE}assets/logo/plato-wordmark.png`}
@@ -36,3 +36,17 @@ import { BASE } from '../data/site';
     </button>
   </div>
 </header>
+
+<script>
+  /* العلامة: تروح للرئيسية من أولها، ولو انت عليها بالفعل تطلع لفوق */
+  const home = document.querySelector<HTMLAnchorElement>('.site-header__logo[data-home-top]');
+  home?.addEventListener('click', (ev) => {
+    const path = window.location.pathname.replace(/\/?$/, '/');
+    const base = home.getAttribute('href') || '/';
+    const basePath = base.replace(/\/?$/, '/');
+    if (path === basePath) {
+      ev.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+</script>

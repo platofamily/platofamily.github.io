@@ -33,10 +33,6 @@ const pre = preloadCopy();
 
   <div class="pl__stage">
     <div class="pl__lockup">
-      <div class="pl__brand">
-        <LogoMark size={190} cls="pl__mark" />
-        <span class="pl__word wordmark">PLATO</span>
-      </div>
       <span class="pl__rule" aria-hidden="true"></span>
       <div class="pl__figure">
         <img class="pl__statue" id="pl-statue" src={statue} alt="" width="480" height="1080" loading="eager" decoding="sync" fetchpriority="high" />
@@ -111,11 +107,18 @@ const pre = preloadCopy();
   } catch {
     seen = false;
   }
+  /* ?preload=1 بيفتح الشاشة تاني حتى لو الزائر دخل قبل كده */
+  let force = false;
+  try {
+    force = new URLSearchParams(window.location.search).has('preload');
+  } catch {
+    force = false;
+  }
 
   const unlock = () => document.body.classList.remove('is-locked');
 
   /* مفيش أي حركة ولا عد ولا صوت قبل ضغطة «ادخل»: الشاشة واقفة ساكنة */
-  if (!root || root.dataset.gate !== '1' || seen) {
+  if (!root || root.dataset.gate !== '1' || (seen && !force)) {
     root?.remove();
     unlock();
   } else {
