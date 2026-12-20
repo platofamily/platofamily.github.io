@@ -62,7 +62,7 @@
   --logo: var(--red);
   --logo-on-dark: #f0e7d6;
   --glass: rgba(251, 248, 241, .62);
-  --glass-line: rgba(171, 133, 44, .34);
+  --glass-line: rgba(23, 20, 15, .12);
   --shadow-1: 0 18px 44px -30px rgba(23, 20, 15, .55);
   --shadow-2: 0 26px 70px -34px rgba(23, 20, 15, .6);
   --btn-bg: #a31d2b;
@@ -71,7 +71,7 @@
   --hero-a: #a31d2b;
   --hero-b: #74111d;
   --hero-c: #241f18;
-  --focus: #7a5a10;
+  --focus: #17140f;
 }
 
 /* «ليالي روما» — ليلي: أسود دافئ، أحمر مرفوع الدرجة، ذهب مضيء، خطوط شعرية ذهبية */
@@ -97,7 +97,7 @@
   --gold-tint: rgba(217, 180, 92, .14);
   --logo: #f0e7d6;
   --glass: rgba(37, 31, 26, .60);
-  --glass-line: rgba(217, 180, 92, .34);
+  --glass-line: rgba(247, 241, 230, .18);
   --shadow-1: 0 20px 50px -30px rgba(0, 0, 0, .62);
   --shadow-2: 0 30px 80px -34px rgba(0, 0, 0, .70);
   --btn-bg: #c9453f;
@@ -106,7 +106,7 @@
   --hero-a: #552025;
   --hero-b: #2a1415;
   --hero-c: #1a1512;
-  --focus: #f0d08a;
+  --focus: #f7f1e6;
 }
 
 *,
@@ -283,7 +283,7 @@ button {
   width: 46%;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid rgba(213, 178, 95, .75);
+  border: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
   inset-block-start: 12%;
   inset-inline-start: -12%;
   z-index: 2;
