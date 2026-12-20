@@ -9,7 +9,7 @@ import { BASE } from '../data/site';
     <LogoMark size={34} cls="site-header__mark" />
   </a>
 
-  <div class="site-header__brand" role="img" aria-label="PLATO">
+  <button class="site-header__brand" type="button" data-to-top aria-label="PLATO — ارجع لأول الصفحة">
     <img
       class="site-header__wordmark"
       src={`${BASE}assets/logo/plato-wordmark.png`}
@@ -19,7 +19,7 @@ import { BASE } from '../data/site';
       decoding="async"
       draggable="false"
     />
-  </div>
+  </button>
 
   <div class="site-header__actions">
     <button class="icon-btn" type="button" data-search-open aria-label="البحث">
@@ -49,5 +49,13 @@ import { BASE } from '../data/site';
       ev.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  });
+
+  /* الوورد مارك: يرجع لأول الصفحة اللي انت عليها، من غير ما يغيّر الصفحة */
+  document.querySelectorAll<HTMLElement>('[data-to-top]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
   });
 </script>

@@ -2,33 +2,56 @@
 
 الموقع الرسمي لأسرة PLATO — أسرة قسم الفلسفة، كلية الآداب، جامعة الإسكندرية.
 
-The site is built with Astro and deployed to GitHub Pages by the workflow in
-`.github/workflows/deploy.yml` on every push to `main`.
+The site is built with Astro and published to GitHub Pages by
+`.github/workflows/deploy.yml` on every push to `main`. The copy in `dist/` is the
+built site as it was deployed at revision `87d2aa1`.
 
-## Local
+## Build and run locally
 
 ```bash
 npm ci
-npm run dev      # http://localhost:4321/website/
+npm run dev      # local server, http://localhost:4321/
 npm run build    # static output in dist/
+npm run preview  # serve the built output
 ```
 
-## Editing content
+Node 22. Nothing else is needed; there is no database and no server.
 
-Content lives in `public/data/site.json` and is edited through `/admin/` on the
-live site. That file is the only place text lives: the admin page pushes
-`site.json` (and any uploaded media) to this repository with a fine-grained token
-that has `Contents: Read and write` on this repository only, and the site rebuilds
-from it. The token is stored in the editor's own browser. The gate on `/admin/` is a
-browser-side curtain: it hides the editor, it does not protect the site. What
-protects publishing is the GitHub token; nothing on the site changes without it. The admin's export
-button saves a backup of what it publishes (`plato-content-backup.json`), and the
-import button reads that same file back as a preview.
+## The admin
+
+The editor is at `/admin/` on the live site. Text lives in `public/data/site.json`,
+and the admin page writes `site.json` and any uploaded media straight to this
+repository with a fine-grained GitHub token that has `Contents: Read and write` on
+this repository only; the site then rebuilds. The token is kept in the editor's own
+browser, never in this repository. The password gate on `/admin/` is a browser-side
+curtain: it hides the editor, it does not protect the site. What protects publishing
+is the token. The admin's export button saves `plato-content-backup.json`, and the
+import button reads it back as a preview. To change the password, replace the hash in
+`public/data/admin-auth.json`; the password itself is never stored anywhere.
+
+## What is hand-written and what is generated
+
+Hand-written:
+
+- `src/pages`, `src/components`, `src/layouts`, `src/styles`, `src/data` — the site itself
+- `public/assets` — images, video, fonts, logo
+- `public/data/site.json`, `pages.json`, `albums.json`, `team.json`, `admin-auth.json` — the content
+- `scripts/arify.mjs`, `scripts/assets-index.mjs`
+- `DESIGN.md` — the design identity: fonts, palette, the gold rule, spacing
+
+Generated, safe to delete and rebuild:
+
+- `dist/` — the built site, including `dist/data/assets-index.json` (the asset manifest,
+  written by `scripts/assets-index.mjs`)
+- `.astro/` — Astro's cache
+
+`node_modules/` and `.astro/` are not part of this delivery.
 
 ## Layout
 
 - `src/pages` — one entry per page
 - `src/components` — shared UI
-- `src/data` — page content and media manifests
-- `public/assets` — images, video, fonts, logo
-- `public/data/site.json` — the one place the site's text lives
+- `src/data` — page structure and media
+- `public/assets` — media
+- `public/data` — content the admin edits
+- `scripts` — build steps: Arabic-numeral conversion of the built pages, and the asset index

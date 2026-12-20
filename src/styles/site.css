@@ -53,9 +53,13 @@
   justify-self: center;
   display: inline-flex;
   align-items: center;
-  cursor: default;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
   user-select: none;
-  pointer-events: none;
 }
 /* PLATO في الهيدر: نفس حروف اللوجو الأصلي، مش خط شبيه.
    أسود في النهاري، أبيض في الليلي. */
