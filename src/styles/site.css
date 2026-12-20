@@ -2821,7 +2821,7 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
   .exams__mosaic { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 180px; gap: 8px; }
 }
 
-/* من الفعاليات: موزاييك حر بدون عناوين */
+/* من الإيفنتات: موزاييك حر بدون عناوين */
 .flow { columns: 2; column-gap: 8px; }
 .flow__ph { margin: 0 0 8px; break-inside: avoid; border-radius: 2px; }
 @media (min-width: 760px) { .flow { columns: 3; } }
@@ -2833,7 +2833,7 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 .fcard__cover { aspect-ratio: 4 / 3; flex: none; }
 .fcard__body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
 
-/* موزاييك الفعاليات: مساحة محجوزة قبل ما الصور تحمّل */
+/* موزاييك الإيفنتات: مساحة محجوزة قبل ما الصور تحمّل */
 .flow__ph { aspect-ratio: 4 / 3; }
 .flow__ph:nth-child(3n + 2) { aspect-ratio: 3 / 4; }
 .flow__ph:nth-child(5n) { aspect-ratio: 1 / 1; }

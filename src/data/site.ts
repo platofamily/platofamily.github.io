@@ -48,7 +48,7 @@ export const sections: NavSection[] = [
       { label: 'الورش التدريبية', href: '/work#workshops' },
       { label: 'التعاون مع اتحاد الطلاب والكليات', href: '/work#union' },
       { label: 'الرحلات', href: '/work#trips' },
-      { label: 'الفعاليات', href: '/work#events' },
+      { label: 'الإيفنتات', href: '/work#events' },
       { label: 'إفطار الفلاسفة السنوي', href: '/work#iftar' },
     ],
   },

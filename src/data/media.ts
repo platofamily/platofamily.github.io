@@ -43,7 +43,7 @@ export const albums = [
   { id: 'ramadan', title: 'إفطار رمضان', cover: ramadan.cover, album: ramadan.album },
   { id: 'fayoum', title: 'رحلة الفيوم', cover: fayoum.cover, album: fayoum.album },
   { id: 'outings', title: 'الخروجات', cover: outings.cover, album: outings.album },
-  { id: 'events', title: 'الفعاليات', cover: events.cover, album: events.album },
+  { id: 'events', title: 'الإيفنتات', cover: events.cover, album: events.album },
   { id: 'exams', title: 'الامتحانات', cover: exams.cover, album: exams.album },
 ];
 

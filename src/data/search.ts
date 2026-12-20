@@ -15,7 +15,7 @@ export const searchIndex: SearchEntry[] = [
   { t: 'الورش التدريبية', s: 'بنعمل ايه', h: '/work#workshops' },
   { t: 'التعاون مع اتحاد الطلاب والكليات', s: 'بنعمل ايه', h: '/work#union' },
   { t: 'الرحلات', s: 'بنعمل ايه', h: '/work#trips' },
-  { t: 'الفعاليات', s: 'بنعمل ايه', h: '/work#events' },
+  { t: 'الإيفنتات', s: 'بنعمل ايه', h: '/work#events' },
   { t: 'إفطار الفلاسفة السنوي', s: 'بنعمل ايه', h: '/work#iftar' },
   { t: 'أرشيف PLATO', s: 'أقسام الموقع', h: '/archive' },
   { t: 'القيادة الحالية', s: 'أرشيف PLATO', h: '/archive#shelf' },

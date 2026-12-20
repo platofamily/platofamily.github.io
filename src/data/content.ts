@@ -40,13 +40,13 @@ export type Activity = {
 export const activities: Activity[] = [
   {
     title: 'إفطار الفلاسفة السنوي',
-    kind: 'فعالية سنوية',
+    kind: 'إيفنت سنوي',
     count: '١٤ صورة و٥ فيديوهات',
     href: '/work#iftar',
     tone: 'gold',
   },
   {
-    title: 'الفعاليات والإيفنتات المميزة لأسرة PLATO',
+    title: 'الإيفنتات المميزة لأسرة PLATO',
     kind: 'ألبوم',
     count: '٢١ صورة',
     href: '/work#events',

@@ -16,7 +16,7 @@ import type { Section as SectionDef } from './sections';
 const yearsServing = buildDate.getFullYear() - foundingYear;
 
 const albumImg = (t: string) =>
-  /إيفنت|فعال/.test(t) ? eventsMedia.cover : /خروج/.test(t) ? outings.cover : /فيوم/.test(t) ? fayoum.cover : /رمضان|إفطار/.test(t) ? iftarPhotos.cover : exams.cover;
+  /إيفنت/.test(t) ? eventsMedia.cover : /خروج/.test(t) ? outings.cover : /فيوم/.test(t) ? fayoum.cover : /رمضان|إفطار/.test(t) ? iftarPhotos.cover : exams.cover;
 
 const ORDER = ['الإيفنتات', 'تنظيم الامتحانات', 'الخروجات', 'رحلة الفيوم', 'إفطار الفلاسفة السنوي', 'لقطات PLATO'];
 

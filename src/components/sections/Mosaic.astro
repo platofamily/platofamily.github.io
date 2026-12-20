@@ -6,7 +6,7 @@ import { albumHrefByTitle } from '../../data/albums';
 type Props = { anchor?: string; heading: string; items: { title: string; count: string; cover?: string; href?: string }[] };
 const { anchor, heading, items } = Astro.props;
 const albumImg = (t: string) =>
-  /إيفنت|فعال/.test(t) ? events.cover : /خروج/.test(t) ? outings.cover : /فيوم/.test(t) ? fayoum.cover : /رمضان|إفطار/.test(t) ? ramadan.cover : exams.cover;
+  /إيفنت/.test(t) ? events.cover : /خروج/.test(t) ? outings.cover : /فيوم/.test(t) ? fayoum.cover : /رمضان|إفطار/.test(t) ? ramadan.cover : exams.cover;
 // خمسة ألبومات: كارت عريض أعلى، كارتان صغيران في العمود الثالث، ثم كارت عريض وكارت صغير في الصف الأخير، بلا فراغ
 const shape = (i: number, n: number) => {
   if (n === 5) return ['wide', 'small', 'small', 'wide2', 'last'][i];
