@@ -3570,3 +3570,9 @@ html.mb-viewing .site-footer { visibility: hidden; }
   .albums:not(.albums--folders) .album-card__title { font-size: var(--t-6); }
   .albums:not(.albums--folders) .album-card__count { font-size: var(--t-7); }
 }
+
+/* ------------------- صورة القسم: نفس النسبة ونفس الموضع ------------------- */
+/* القسم اللي ليه صورة: الصورة بعرض القسم فوق النص، بنسبة واحدة في كل الأقسام */
+.stage.stage--imaged .stage__inner { grid-template-columns: minmax(0, 1fr); }
+.stage.stage--imaged .stage__media { aspect-ratio: 16 / 9; order: 0; }
+.stage.stage--imaged .stage__text { order: 1; }

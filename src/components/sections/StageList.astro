@@ -17,7 +17,7 @@ const nums = ['٠١', '٠٢', '٠٣', '٠٤', '٠٥', '٠٦'];
 
 {
   stages.map((s, i) => (
-    <section class={`stage${i % 2 === 1 ? ' stage--flip' : ''} stage--${i % 3}${s.image ? '' : ' stage--plain'}${s.blocks && s.blocks.length > 3 ? ' stage--wide' : ''}`} id={s.id}>
+    <section class={`stage${i % 2 === 1 ? ' stage--flip' : ''} stage--${i % 3}${s.image ? ' stage--imaged' : ' stage--plain'}${s.blocks && s.blocks.length > 3 ? ' stage--wide' : ''}`} id={s.id}>
       <div class="wrap stage__inner">
         {s.image && (
           <div class={`stage__media stage__media--${tones[i]}`}>
