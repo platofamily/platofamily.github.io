@@ -34,6 +34,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
           <p class="admin__lock" id="admin-lock" hidden></p>
           <button class="btn btn--solid admin__submit" type="submit" id="admin-submit">دخول</button>
         </form>
+        <p class="admin__note admin__gate-note">محرر محلي: شغّال على المتصفح ده. النشر على الموقع محتاج توكن GitHub.</p>
         <a class="admin__back" href={BASE}>رجوع للموقع</a>
       </div>
     </div>
@@ -188,7 +189,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
 
       <div class="admin__tab" id="tab-guide" hidden>
         <ol class="admin__guide">
-          <li>متشاركش بيانات الدخول مع حد. كلمة المرور محفوظة في كود الموقع، فتغييرها بيتم من الكود نفسه.</li>
+          <li>الدخول هنا ستارة على المتصفح ده: بيخفي المحرر، ومش بيحمي الموقع. اللي بيحمي الموقع فعلاً هو توكن GitHub، وكل نشر بيعدّي عليه. متشاركش التوكن مع حد.</li>
           <li>التوكن بيتعمل مرة واحدة من GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token. اختار الريبو <b dir="ltr">platofamily/platofamily.github.io</b> بس، وصلاحية <b dir="ltr">Contents: Read and write</b>، وحدّد مدة صلاحية.</li>
           <li>الصق التوكن في تاب المحتوى (أول مرة بس). بيتحفظ في المتصفح ده، ومش بيطلع في أي ملف ولا في الريبو.</li>
           <li>اختار الصفحة، عدّل النص، واضغط «تطبيق على الموقع». لو نجح هتشوف رقم الكوميت، والموقع بيتحدّث خلال دقيقة تقريبًا.</li>
@@ -267,7 +268,7 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
       const m = Math.floor(left / 60000);
       const s = Math.floor((left % 60000) / 1000);
       lockEl.hidden = false;
-      lockEl.textContent = `محاولات كتير. جرّب تاني بعد ${m}:${String(s).padStart(2, '0')}`;
+      lockEl.textContent = `محاولات كتير على المتصفح ده. جرّب تاني بعد ${m}:${String(s).padStart(2, '0')}`;
       submitBtn.setAttribute('disabled', 'true');
     } else {
       lockEl.hidden = true;

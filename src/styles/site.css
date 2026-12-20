@@ -2220,6 +2220,7 @@ html.js .reveal.is-in { opacity: 1; }
 .admin__item[hidden] { display: none !important; }
 .admin__copy-list { display: grid; gap: 8px; margin-block-end: 14px; }
 .admin__note { margin: 0 0 10px; color: var(--muted); font-size: var(--t-7); line-height: 1.7; }
+.admin__gate-note { margin: 14px auto 0; max-width: 36ch; text-align: center; }
 .admin__check { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-block-start: 1px solid var(--rule-soft); cursor: pointer; }
 .admin__check input { width: 18px; height: 18px; accent-color: var(--red); }
 .admin__check span { font-size: var(--t-6); color: var(--ink); }
