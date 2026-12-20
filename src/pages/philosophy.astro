@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { firstParagraph } from '../data/copy';
 import PageHead from '../components/PageHead.astro';
 import Section from '../components/Section.astro';
 import { philosophy } from '../data/philosophy';
@@ -11,9 +12,11 @@ const ids = ['general', 'science', 'politics'];
 const tones = ['red', 'gold', 'gray'];
 
 const sections: SectionDef[] = MODEL.philosophy;
+/* الوصف متولّد من أول فقرة في الصفحة نفسها، مش نسخة تانية منه */
+const desc = firstParagraph(sections);
 ---
 
-<Base title="PLATO — قسم الفلسفة" description="يدرس الطالب الحضارات الشرقية والقديمة ثم حضارة العصور الوسطى ثم الحضارة الحديثة ثم المعاصرة.">
+<Base title="PLATO — قسم الفلسفة" description={desc} derived>
   <PageHead title="قسم الفلسفة" kicker={philosophy.introTitle} />
   {sections.map((section) => <Section section={section} />)}
 </Base>

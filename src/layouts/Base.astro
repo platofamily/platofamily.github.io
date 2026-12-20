@@ -16,10 +16,11 @@ import PageNav from '../components/PageNav.astro';
 import { BASE, site } from '../data/site';
 import { seo } from '../data/copy';
 
-type Props = { title?: string; description?: string; footer?: boolean; preloader?: boolean; content?: boolean; dock?: boolean; nav?: boolean; noindex?: boolean };
+type Props = { title?: string; description?: string; derived?: boolean; footer?: boolean; preloader?: boolean; content?: boolean; dock?: boolean; nav?: boolean; noindex?: boolean };
 const {
   title = 'PLATO',
   description = 'الموقع الرسمي لأسرة PLATO — قسم الفلسفة، كلية الآداب، جامعة الإسكندرية.',
+  derived = false,
   footer = true,
   preloader = false,
   content = true,
@@ -29,7 +30,7 @@ const {
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\/$/, '');
-const meta = seo(path, title, description);
+const meta = seo(path, title, description, derived);
 const canonical = `${site}${path}/`;
 ---
 

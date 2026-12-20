@@ -32,13 +32,31 @@ export function link(key: string, fallback: string): string {
   return copy(key, fallback);
 }
 
-/** عنوان الصفحة ووصفها للتاب والمشاركة. */
-export function seo(pathname: string, fallbackTitle: string, fallbackDescription: string) {
+/** عنوان الصفحة ووصفها للتاب والمشاركة.
+    لو الوصف متولّد من نص الصفحة نفسه (derived)، مش بنسمح لملف النصوص يزوّد نسخة تانية منه. */
+export function seo(pathname: string, fallbackTitle: string, fallbackDescription: string, derived = false) {
   const k = pathname.replace(/\/$/, '') || '/';
   return {
     title: copy(`seo.${k}.title`, fallbackTitle),
-    description: copy(`seo.${k}.desc`, fallbackDescription),
+    description: derived ? fallbackDescription : copy(`seo.${k}.desc`, fallbackDescription),
   };
+}
+
+/* أول فقرة حقيقية في الصفحة: نص من بلوك نص، مش عنوان ولا شعار ولا مسار ولا صورة.
+   الوصف بياخده من هنا عشان ما يبقاش في نسخة تانية منه تتفرّع عن الأصل. */
+export function firstParagraph(sections: unknown): string {
+  const list = Array.isArray(sections) ? (sections as Record<string, any>[]) : [];
+  for (const section of list) {
+    const type = section?.type;
+    let text = '';
+    if (type === 'textBlock') text = section?.paragraphs?.[0]?.text || '';
+    else if (type === 'applyBlock' || type === 'natureBlock') text = section?.line || '';
+    else if (type === 'stageList') text = section?.stages?.[0]?.paragraphs?.[0] || '';
+    else if (type === 'finale') text = section?.text || '';
+    const t = String(text).trim();
+    if (t.length >= 40) return t;
+  }
+  return '';
 }
 
 /** اسم الصفحة كما يظهر في المسار والتابات والتنقل. */
