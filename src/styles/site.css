@@ -1719,17 +1719,18 @@ main { padding-block-start: var(--header-h); }
 .admin__portrait .admin__avatar { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: block; }
 .admin__portrait .admin__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .admin__name {
-  margin: 8px 0 0;
+  margin: 12px 0 0;
   font-family: 'Cinzel', var(--font-head);
   font-weight: 500;
-  font-size: clamp(1.02rem, 2.6vw, 1.18rem);
-  letter-spacing: .16em;
-  text-indent: .16em;
+  font-size: clamp(1.16rem, 3vw, 1.4rem);
+  letter-spacing: .2em;
+  text-indent: .2em;
+  line-height: 1.2;
   color: var(--ink);
 }
 .admin__hair {
   display: block;
-  width: 56px;
+  width: 64px;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }

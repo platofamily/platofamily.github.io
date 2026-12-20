@@ -34,7 +34,7 @@ export const ramadan = {
 };
 
 export const brand = {
-  avatar: 'brand/admin-avatar-148.webp',
+  avatar: 'brand/admin-avatar.webp',
   logo: 'logo/plato-mark.svg',
   statue: 'preload/plato-statue.webp',
 };

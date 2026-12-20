@@ -206,9 +206,9 @@ const pages = [...new Set(searchIndex.map((e) => e.h.split('#')[0]))];
 
   const RAW_BASE = document.documentElement.dataset.base || '/';
   const BASE = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`;
-  const ADMIN_USER = 'nermeen';
+  const ADMIN_USER = 'Admin';
   // الهاش المدمج: بيستخدم لو ملف public/data/admin-auth.json لسه مش موجود.
-  const ADMIN_PASS_HASH = '2a1a85d3eca2587f0b93b6b755c0973f1542615798c40730a3b7df7782191419';
+  const ADMIN_PASS_HASH = '733e705d2b2e6975a984688ef4c2b6ac4cbcfc2abe73ac81c3162887db97691e';
   let passHash = ADMIN_PASS_HASH;
   const TOKEN_KEY = 'plato-admin-token';
   const TRIES_KEY = 'plato-admin-tries';
