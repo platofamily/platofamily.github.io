@@ -1,0 +1,80 @@
+/* اختيار صورة من ملفات الموقع داخل محرّر الأقسام */
+.ed__row { display: flex; gap: 8px; align-items: center; }
+.ed__row input { flex: 1 1 auto; min-width: 0; }
+.ed__pick {
+  flex: none;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-7);
+  padding: 8px 12px;
+  cursor: pointer;
+  min-height: 38px;
+}
+.ed__pick:hover { border-color: var(--gold); color: var(--gold-ink, var(--gold)); }
+
+.picker {
+  width: min(92vw, 900px);
+  max-height: 86vh;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+}
+.picker::backdrop { background: rgba(8, 7, 5, .5); }
+.picker__bar {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-block-end: 1px solid var(--rule);
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--paper);
+  z-index: 2;
+}
+.picker__search {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-5);
+  padding: 8px 10px;
+}
+.picker__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 10px;
+  padding: 14px;
+  overflow: auto;
+  max-height: calc(86vh - 72px);
+}
+.picker__item {
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 6px;
+  cursor: pointer;
+  text-align: center;
+}
+.picker__item:hover { border-color: var(--gold); }
+.picker__item.is-current { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.picker__item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+.picker__video {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--t-7);
+}
+.picker__cap {
+  font-size: 10px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

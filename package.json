@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/arify.mjs",
+    "build": "astro build && node scripts/arify.mjs && node scripts/assets-index.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

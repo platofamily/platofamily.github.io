@@ -118,7 +118,100 @@ export function sectionsEditor() {
     else delete statusEl.dataset.state;
   };
 
-  function input(labelText: string, value: string, onInput: (v: string) => void, ltr = false) {
+  /* ---------- اختيار صورة أو فيديو من ملفات الموقع ---------- */
+  let assetList: string[] | null = null;
+  let assetDialog: HTMLDialogElement | null = null;
+
+  async function loadAssets(): Promise<string[]> {
+    if (assetList) return assetList;
+    try {
+      const res = await fetch(`${BASE}data/assets-index.json`, { cache: 'no-store' });
+      const data = await res.json();
+      assetList = Array.isArray(data) ? (data as string[]) : [];
+    } catch {
+      assetList = [];
+    }
+    return assetList;
+  }
+
+  async function pickAsset(current: string, onPick: (v: string) => void) {
+    const list = await loadAssets();
+    if (!assetDialog) {
+      const dlg = document.createElement('dialog');
+      dlg.className = 'dialog picker';
+      const bar = document.createElement('div');
+      bar.className = 'picker__bar';
+      const search = document.createElement('input');
+      search.type = 'search';
+      search.placeholder = 'دوّر على اسم الصورة…';
+      search.className = 'picker__search';
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'btn btn--ghost';
+      close.textContent = 'إغلاق';
+      close.addEventListener('click', () => dlg.close());
+      bar.appendChild(search);
+      bar.appendChild(close);
+      const grid = document.createElement('div');
+      grid.className = 'picker__grid';
+      dlg.appendChild(bar);
+      dlg.appendChild(grid);
+      document.body.appendChild(dlg);
+      assetDialog = dlg;
+      (dlg as any).__grid = grid;
+      (dlg as any).__search = search;
+    }
+    const grid = (assetDialog as any).__grid as HTMLElement;
+    const search = (assetDialog as any).__search as HTMLInputElement;
+    const draw = () => {
+      const q = search.value.trim().toLowerCase();
+      grid.innerHTML = '';
+      list
+        .filter((f) => (!q ? true : f.toLowerCase().includes(q)))
+        .slice(0, 240)
+        .forEach((f) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'picker__item';
+          btn.title = f;
+          btn.dataset.asset = f;
+          if (/\.(mp4|webm|mov)$/i.test(f)) {
+            const t = document.createElement('span');
+            t.className = 'picker__video';
+            t.textContent = 'فيديو';
+            btn.appendChild(t);
+          } else {
+            const img = document.createElement('img');
+            img.src = `${BASE}assets/${f}`;
+            img.alt = f;
+            img.loading = 'lazy';
+            btn.appendChild(img);
+          }
+          const cap = document.createElement('span');
+          cap.className = 'picker__cap';
+          cap.textContent = f.split('/').pop() || f;
+          btn.appendChild(cap);
+          btn.addEventListener('click', () => {
+            onPick(f);
+            assetDialog?.close();
+          });
+          grid.appendChild(btn);
+        });
+    };
+    search.value = '';
+    search.oninput = draw;
+    draw();
+    /* الصورة الحالية متعلّمة، والشبكة بتوصلها لوحدها */
+    const cur = current.replace(/^\/?assets\//, '');
+    const hit = cur ? grid.querySelector<HTMLElement>(`[data-asset="${CSS.escape(cur)}"]`) : null;
+    if (hit) {
+      hit.classList.add('is-current');
+      hit.scrollIntoView({ block: 'center' });
+    }
+    assetDialog.showModal();
+  }
+
+  function input(labelText: string, value: string, onInput: (v: string) => void, ltr = false, pickable = false) {
     const lab = document.createElement('label');
     lab.className = 'ed__field';
     const sp = document.createElement('span');
@@ -129,7 +222,23 @@ export function sectionsEditor() {
     inp.value = value;
     inp.addEventListener('input', () => onInput(inp.value));
     lab.appendChild(sp);
-    lab.appendChild(inp);
+    const row = document.createElement('div');
+    row.className = 'ed__row';
+    row.appendChild(inp);
+    if (pickable) {
+      const pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'ed__pick';
+      pick.textContent = 'اختيار';
+      pick.addEventListener('click', () => {
+        void pickAsset(inp.value, (v) => {
+          inp.value = v;
+          onInput(v);
+        });
+      });
+      row.appendChild(pick);
+    }
+    lab.appendChild(row);
     return lab;
   }
 
@@ -155,7 +264,7 @@ export function sectionsEditor() {
         container.appendChild(
           input(label(k), String(v), (val) => {
             obj[k] = typeof v === 'number' ? Number(val) || 0 : val;
-          }, /href|src|cover|image|poster|year/.test(k))
+          }, /href|src|cover|image|poster|year/.test(k), /^(image|src|cover|poster|thumb|photo)$/i.test(k))
         );
         return;
       }
