@@ -1928,48 +1928,73 @@ main { padding-block-start: var(--header-h); }
 .sidebar__sub a.is-current { color: var(--gold); font-weight: 600; }
 
 /* ------------------------- التنقل قبل/بعد ------------------------- */
+/* أربع خانات ثابتة: صفحة قبله/بعده على محور، وقسم قبله/بعده على محور أهدى.
+   الخانة اللي ملهاش وجهة بتفضل في مكانها من غير ما تتشال، فمفيش حاجة بتتحرك. */
 .pagenav { margin-block-start: clamp(34px, 7vw, 70px); border-block-start: 1px solid var(--rule); }
-.pagenav__inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(12px, 3vw, 32px);
-  padding-block: clamp(20px, 4vw, 34px);
-}
-/* سطر هادي: انت في أي قسم وجزء كام — مش تنقل، مجرد موضع */
+.pagenav__inner { padding-block: clamp(18px, 3.4vw, 30px); }
 .pagenav__meta {
-  grid-column: 1 / -1;
-  margin: 0 0 2px;
+  margin: 0 0 clamp(10px, 1.6vw, 16px);
   text-align: center;
   font-size: var(--t-7);
   color: var(--muted);
   letter-spacing: .02em;
 }
 .pagenav__meta[hidden] { display: none; }
+.pagenav__axes {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0 clamp(14px, 3vw, 40px);
+  align-items: stretch;
+}
+.pagenav__axis { background: var(--rule); width: 1px; }
+.pagenav__axes:has(.pagenav__group--section.is-off) { grid-template-columns: 1fr; }
+.pagenav__axes:has(.pagenav__group--section.is-off) .pagenav__axis { display: none; }
+.pagenav__group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 2.4vw, 30px);
+  min-width: 0;
+}
+.pagenav__group--section.is-off { display: none; }
 .pagenav__item {
   display: grid;
-  gap: 8px;
-  padding: 16px 2px;
+  gap: 6px;
+  padding: 14px 2px;
   border: 0;
   text-decoration: none;
   color: var(--ink);
-  transition: border-color .3s var(--ease), transform .3s var(--ease), background .3s var(--ease);
+  min-width: 0;
 }
-.pagenav__item:hover { transform: translateY(-2px); }
-.pagenav__item:hover .pagenav__title { color: var(--gold); }
-/* «قبلها» على اليمين و«بعدها» على الشمال: كل واحد على ناحيته */
-.pagenav__item--prev { text-align: start; }
-.pagenav__item--next { text-align: end; }
-.pagenav__item--empty { }
-/* عنصر مخفي لما مفيش صفحة قبله أو بعده في الترتيب */
-.pagenav__item[hidden] { display: none; }
-.pagenav__label { display: inline-flex; align-items: center; gap: 7px; font-size: var(--t-7); color: var(--muted); }
-.pagenav__title { font-family: var(--font-head); font-weight: 600; font-size: var(--t-3); }
+.pagenav__item--prev { justify-items: start; text-align: start; }
+.pagenav__item--next { justify-items: end; text-align: end; }
 .pagenav__item--prev svg { transform: scaleX(-1); }
-.pagenav__item--next:hover .pagenav__title { color: var(--gold); }
+.pagenav__item.is-empty { visibility: hidden; pointer-events: none; }
+.pagenav__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--t-7);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pagenav__title {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: var(--t-3);
+  overflow-wrap: anywhere;
+}
+.pagenav__item:hover .pagenav__title { color: var(--gold); }
+/* محور القسم أهدى: أصغر وأخف، مش قائمة تانية */
+.pagenav__group--section .pagenav__label { font-size: calc(var(--t-7) * .92); opacity: .7; }
+.pagenav__group--section .pagenav__title { font-size: calc(var(--t-3) * .82); font-weight: 500; color: var(--muted); }
+.pagenav__group--section .pagenav__item { padding-block: 12px; }
+.pagenav__group--section .pagenav__item:hover .pagenav__title { color: var(--gold); }
 
 @media (max-width: 560px) {
-  .pagenav__inner { grid-template-columns: 1fr; }
-  .pagenav__item--empty { display: none; }
+  .pagenav__axes { grid-template-columns: 1fr; gap: 12px; }
+  .pagenav__axis { display: none; }
+  .pagenav__group { gap: 10px; }
+  .pagenav__item { padding: 10px 2px; }
 }
 
 /* --------------------------- الرفّ كبطل --------------------------- */

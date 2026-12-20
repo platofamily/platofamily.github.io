@@ -23,12 +23,24 @@ const model = {
     subs: section.subs,
   })),
 };
-const section = sectionFor(path);
-const show = !!(initial.prev || initial.next);
+const anyStep = !!(initial.pagePrev || initial.pageNext || initial.secPrev || initial.secNext);
+const secOff = !initial.secPrev && !initial.secNext;
+const slot = (key: 'pagePrev' | 'pageNext' | 'secPrev' | 'secNext', dir: 'prev' | 'next', axis: 'page' | 'section') => ({
+  key,
+  dir,
+  axis,
+  value: initial[key],
+});
+const slots = [
+  slot('pagePrev', 'prev', 'page'),
+  slot('pageNext', 'next', 'page'),
+  slot('secPrev', 'prev', 'section'),
+  slot('secNext', 'next', 'section'),
+];
 ---
 
 {
-  show && (
+  anyStep && (
     <nav
       class="pagenav"
       aria-label="التنقل بين الصفحات"
@@ -41,36 +53,49 @@ const show = !!(initial.prev || initial.next);
         <p class="pagenav__meta" data-pager-meta hidden={!initial.meta}>
           {initial.meta}
         </p>
-        <a
-          class="pagenav__item pagenav__item--prev"
-          href={initial.prev ? u(initial.prev.href) : '#'}
-          data-pager-prev
-          hidden={!initial.prev}
-        >
-          <span class="pagenav__label">
-            <Icon name="arrow" size={14} />
-            <span data-pager-prev-label>
-              {initial.prev ? pagerLabels[initial.prev.kind].prev : pagerLabels.page.prev}
-            </span>
-          </span>
-          <span class="pagenav__title" data-pager-prev-title>{initial.prev?.title}</span>
-        </a>
-        {!initial.prev && <span class="pagenav__item pagenav__item--empty" aria-hidden="true" data-pager-prev-empty />}
-        <a
-          class="pagenav__item pagenav__item--next"
-          href={initial.next ? u(initial.next.href) : '#'}
-          data-pager-next
-          hidden={!initial.next}
-        >
-          <span class="pagenav__label">
-            <span data-pager-next-label>
-              {initial.next ? pagerLabels[initial.next.kind].next : pagerLabels.page.next}
-            </span>
-            <Icon name="arrow" size={14} />
-          </span>
-          <span class="pagenav__title" data-pager-next-title>{initial.next?.title}</span>
-        </a>
-        {!initial.next && <span class="pagenav__item pagenav__item--empty" aria-hidden="true" data-pager-next-empty />}
+        <div class="pagenav__axes">
+          <div class="pagenav__group pagenav__group--page" data-pager-group="page">
+            {slots
+              .filter((s) => s.axis === 'page')
+              .map((s) => (
+                <a
+                  class:list={['pagenav__item', `pagenav__item--${s.dir}`, `pagenav__item--${s.key}`, !s.value && 'is-empty']}
+                  href={s.value ? u(s.value.href) : undefined}
+                  data-pager-slot={s.key}
+                  aria-hidden={!s.value}
+                  tabindex={s.value ? 0 : -1}
+                >
+                  <span class="pagenav__label">
+                    {s.dir === 'prev' && <Icon name="arrow" size={14} />}
+                    <span data-pager-label>{pagerLabels[s.axis][s.dir]}</span>
+                    {s.dir === 'next' && <Icon name="arrow" size={14} />}
+                  </span>
+                  <span class="pagenav__title" data-pager-title>{s.value?.title}</span>
+                </a>
+              ))}
+          </div>
+          <span class="pagenav__axis" aria-hidden="true" />
+          <div class:list={['pagenav__group', 'pagenav__group--section', secOff && 'is-off']} data-pager-group="section">
+            {slots
+              .filter((s) => s.axis === 'section')
+              .map((s) => (
+                <a
+                  class:list={['pagenav__item', `pagenav__item--${s.dir}`, `pagenav__item--${s.key}`, !s.value && 'is-empty']}
+                  href={s.value ? u(s.value.href) : undefined}
+                  data-pager-slot={s.key}
+                  aria-hidden={!s.value}
+                  tabindex={s.value ? 0 : -1}
+                >
+                  <span class="pagenav__label">
+                    {s.dir === 'prev' && <Icon name="arrow" size={12} />}
+                    <span data-pager-label>{pagerLabels[s.axis][s.dir]}</span>
+                    {s.dir === 'next' && <Icon name="arrow" size={12} />}
+                  </span>
+                  <span class="pagenav__title" data-pager-title>{s.value?.title}</span>
+                </a>
+              ))}
+          </div>
+        </div>
       </div>
     </nav>
   )
@@ -80,7 +105,8 @@ const show = !!(initial.prev || initial.next);
   type Sub = { href: string; hash: string; label: string };
   type Sec = { r: string; l: string; subs: Sub[] };
   type Model = { top: { href: string; label: string }[]; sections: Sec[] };
-  type Step = { kind: 'page' | 'section' | 'up'; href: string; title: string } | null;
+  type Step = { href: string; title: string } | null;
+  type State = { meta: string; pagePrev: Step; pageNext: Step; secPrev: Step; secNext: Step };
 
   const nav = document.querySelector<HTMLElement>('[data-pager]');
 
@@ -90,12 +116,6 @@ const show = !!(initial.prev || initial.next);
     const fixed = nav.dataset.fixed ?? '';
     const base = document.documentElement.dataset.base || '/';
     const url = (href: string) => `${base}${href.replace(/^\//, '')}`;
-
-    const LABELS = {
-      page: { prev: 'الصفحة اللي قبلها', next: 'الصفحة اللي بعدها' },
-      section: { prev: 'القسم اللي قبله', next: 'القسم اللي بعده' },
-      up: { prev: 'القسم', next: 'القسم' },
-    };
     const AR = '٠١٢٣٤٥٦٧٨٩';
     const ar = (value: number) =>
       String(value)
@@ -107,106 +127,91 @@ const show = !!(initial.prev || initial.next);
       (s) => s.r === path || s.subs.some((sub) => sub.href.split('#')[0] === path),
     );
 
-    const prevEl = nav.querySelector<HTMLAnchorElement>('[data-pager-prev]');
-    const nextEl = nav.querySelector<HTMLAnchorElement>('[data-pager-next]');
-    const prevEmpty = nav.querySelector<HTMLElement>('[data-pager-prev-empty]');
-    const nextEmpty = nav.querySelector<HTMLElement>('[data-pager-next-empty]');
-    const prevLabel = nav.querySelector<HTMLElement>('[data-pager-prev-label]');
-    const nextLabel = nav.querySelector<HTMLElement>('[data-pager-next-label]');
-    const prevTitle = nav.querySelector<HTMLElement>('[data-pager-prev-title]');
-    const nextTitle = nav.querySelector<HTMLElement>('[data-pager-next-title]');
     const metaEl = nav.querySelector<HTMLElement>('[data-pager-meta]');
-
-    const stateAt = (index: number) => {
-      if (!section || index < 0) {
-        const i = model.top.findIndex((entry) => entry.href === path);
-        return {
-          meta: '',
-          prev: (i > 0
-            ? { kind: 'page' as const, href: model.top[i - 1].href, title: model.top[i - 1].label }
-            : null) as Step,
-          next: (i >= 0 && i < model.top.length - 1
-            ? { kind: 'page' as const, href: model.top[i + 1].href, title: model.top[i + 1].label }
-            : null) as Step,
-        };
-      }
-      const subs = section.subs;
-      const rootAt = model.top.findIndex((entry) => entry.href === section.r);
-      const nextTop = rootAt >= 0 ? model.top[rootAt + 1] : undefined;
+    const secGroup = nav.querySelector<HTMLElement>('[data-pager-group="section"]');
+    const slotEl = (key: string) => {
+      const el = nav.querySelector<HTMLAnchorElement>(`[data-pager-slot="${key}"]`);
       return {
-        meta: `${section.l} · ${ar(index + 1)} من ${ar(subs.length)}`,
-        prev: (index > 0
-          ? { kind: 'page' as const, href: subs[index - 1].href, title: subs[index - 1].label }
-          : { kind: 'up' as const, href: section.r, title: section.l }) as Step,
-        next: (index < subs.length - 1
-          ? { kind: 'page' as const, href: subs[index + 1].href, title: subs[index + 1].label }
-          : nextTop
-            ? { kind: 'section' as const, href: nextTop.href, title: nextTop.label }
-            : null) as Step,
+        el,
+        title: el?.querySelector<HTMLElement>('[data-pager-title]') ?? null,
       };
+    };
+    const slots = {
+      pagePrev: slotEl('pagePrev'),
+      pageNext: slotEl('pageNext'),
+      secPrev: slotEl('secPrev'),
+      secNext: slotEl('secNext'),
+    };
+
+    const stateAt = (index: number): State => {
+      let pagePrev: Step = null;
+      let pageNext: Step = null;
+      let meta = '';
+      const inSection = !!section && index >= 0;
+      if (section && inSection) {
+        const subs = section.subs;
+        if (index > 0) pagePrev = { href: subs[index - 1].href, title: subs[index - 1].label };
+        if (index < subs.length - 1) pageNext = { href: subs[index + 1].href, title: subs[index + 1].label };
+        meta = `${section.l} · ${ar(index + 1)} من ${ar(subs.length)}`;
+      } else {
+        const i = model.top.findIndex((entry) => entry.href === path);
+        if (i > 0) pagePrev = { href: model.top[i - 1].href, title: model.top[i - 1].label };
+        if (i >= 0 && i < model.top.length - 1)
+          pageNext = { href: model.top[i + 1].href, title: model.top[i + 1].label };
+      }
+
+      let secPrev: Step = null;
+      let secNext: Step = null;
+      const sIndex = section ? model.sections.findIndex((s) => s.r === section.r) : -1;
+      if (sIndex > 0) secPrev = { href: model.sections[sIndex - 1].r, title: model.sections[sIndex - 1].l };
+      if (sIndex >= 0 && sIndex < model.sections.length - 1)
+        secNext = { href: model.sections[sIndex + 1].r, title: model.sections[sIndex + 1].l };
+
+      if (secPrev && pagePrev && secPrev.href === pagePrev.href) secPrev = null;
+      if (secNext && pageNext && secNext.href === pageNext.href) secNext = null;
+
+      return { meta, pagePrev, pageNext, secPrev, secNext };
+    };
+
+    const setSlot = (slot: { el: HTMLAnchorElement | null; title: HTMLElement | null }, step: Step) => {
+      if (!slot.el) return;
+      slot.el.classList.toggle('is-empty', !step);
+      if (step) {
+        slot.el.setAttribute('href', url(step.href));
+        slot.el.removeAttribute('aria-hidden');
+        slot.el.tabIndex = 0;
+        if (slot.title) slot.title.textContent = step.title;
+      } else {
+        slot.el.removeAttribute('href');
+        slot.el.setAttribute('aria-hidden', 'true');
+        slot.el.tabIndex = -1;
+        if (slot.title) slot.title.textContent = '';
+      }
     };
 
     const paint = (index: number) => {
       const state = stateAt(index);
-      const set = (el: HTMLAnchorElement | null, empty: HTMLElement | null, step: Step, dir: 'prev' | 'next') => {
-        if (el) {
-          el.hidden = !step;
-          if (step) el.setAttribute('href', url(step.href));
-        }
-        if (empty) empty.hidden = !!step;
-        const labelEl = dir === 'prev' ? prevLabel : nextLabel;
-        const titleEl = dir === 'prev' ? prevTitle : nextTitle;
-        if (labelEl) labelEl.textContent = LABELS[step ? step.kind : 'page'][dir];
-        if (titleEl) titleEl.textContent = step ? step.title : '';
-      };
-      set(prevEl, prevEmpty, state.prev, 'prev');
-      set(nextEl, nextEmpty, state.next, 'next');
+      setSlot(slots.pagePrev, state.pagePrev);
+      setSlot(slots.pageNext, state.pageNext);
+      setSlot(slots.secPrev, state.secPrev);
+      setSlot(slots.secNext, state.secNext);
+      if (secGroup) secGroup.classList.toggle('is-off', !state.secPrev && !state.secNext);
       if (metaEl) {
         metaEl.hidden = !state.meta;
         metaEl.textContent = state.meta;
       }
     };
 
-    /* الجزء اللي انت واقف عليه: الهاش لو موجود، وإلا آخر جزء وصل لخط الهيدر */
-    const activeIndex = () => {
+    /* الموضع ثابت للصفحة: الهاش بيحدد الجزء، ومفيش حاجة بتتغيّر وانت بتعمل سكرول */
+    const currentIndex = () => {
       if (!section) return -1;
       if (fixed !== '') return Number(fixed);
-      const hashed = section.subs.map((sub, i) => ({ sub, i })).filter(({ sub }) => sub.hash);
-      if (!hashed.length) return -1;
       const hash = window.location.hash;
-      const fromHash = hashed.find(({ sub }) => sub.hash === hash);
-      if (fromHash) return fromHash.i;
-      if (window.scrollY < 8) return -1;
-      let best = -1;
-      let bestTop = -Infinity;
-      const line = Math.min(170, window.innerHeight * 0.3);
-      for (const { sub, i } of hashed) {
-        const el = document.getElementById(sub.hash.slice(1));
-        if (!el) continue;
-        const top = el.getBoundingClientRect().top;
-        if (top <= line && top > bestTop + 6) {
-          bestTop = top;
-          best = i;
-        }
-      }
-      return best;
+      if (!hash) return -1;
+      return section.subs.findIndex((sub) => sub.hash === hash);
     };
 
-    let frame = 0;
-    const sync = () => {
-      frame = 0;
-      paint(activeIndex());
-    };
-    const schedule = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(sync);
-    };
-
-    paint(activeIndex());
-    if (fixed === '') {
-      window.addEventListener('scroll', schedule, { passive: true });
-      window.addEventListener('resize', schedule, { passive: true });
-      window.addEventListener('hashchange', schedule);
-    }
+    paint(currentIndex());
+    window.addEventListener('hashchange', () => paint(currentIndex()));
   }
 </script>

@@ -164,7 +164,6 @@ export const topLevels: { href: string; label: string }[] = [
 export const pagerLabels = {
   page: { prev: 'الصفحة اللي قبلها', next: 'الصفحة اللي بعدها' },
   section: { prev: 'القسم اللي قبله', next: 'القسم اللي بعده' },
-  up: { prev: 'القسم', next: 'القسم' },
 };
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
@@ -189,43 +188,51 @@ export function fixedIndexFor(path: string): number {
   return section.subs.findIndex((sub) => !sub.hash && sub.href.split('#')[0] === path);
 }
 
-export type PagerItem = { kind: 'page' | 'section' | 'up'; href: string; title: string };
-export type PagerState = { level: 'top' | 'sub'; meta: string; prev: PagerItem | null; next: PagerItem | null };
+export type PagerStep = { kind: 'page' | 'section'; href: string; title: string };
+export type PagerState = {
+  level: 'top' | 'sub';
+  meta: string;
+  pagePrev: PagerStep | null;
+  pageNext: PagerStep | null;
+  secPrev: PagerStep | null;
+  secNext: PagerStep | null;
+};
 
+const stepOf = (kind: 'page' | 'section', href: string, title: string): PagerStep => ({ kind, href, title });
+
+/* أربع خانات ثابتة: صفحة قبله/بعده، وقسم قبله/بعده.
+   - الصفحة: بتتحرك جوّه المستوى اللي انت واقف عليه.
+   - القسم: بتتحرك بين الأقسام، وبتنزل على صفحة القسم نفسها، ومش بتنزل على قسمك.
+   - مفيش خانتين بيروحوا نفس المكان. */
 export function pagerState(path: string, activeIndex: number): PagerState {
   const section = sectionFor(path);
   const inSection = !!section && activeIndex >= 0;
+  let pagePrev: PagerStep | null = null;
+  let pageNext: PagerStep | null = null;
+  let meta = '';
 
-  if (!section || !inSection) {
+  if (inSection && section) {
+    const subs = section.subs;
+    const i = activeIndex;
+    if (i > 0) pagePrev = stepOf('page', subs[i - 1].href, subs[i - 1].label);
+    if (i < subs.length - 1) pageNext = stepOf('page', subs[i + 1].href, subs[i + 1].label);
+    meta = `${section.label} · ${arDigits(i + 1)} من ${arDigits(subs.length)}`;
+  } else {
     const i = topLevels.findIndex((entry) => entry.href === path);
-    return {
-      level: 'top',
-      meta: '',
-      prev: i > 0 ? { kind: 'page', href: topLevels[i - 1].href, title: topLevels[i - 1].label } : null,
-      next:
-        i >= 0 && i < topLevels.length - 1
-          ? { kind: 'page', href: topLevels[i + 1].href, title: topLevels[i + 1].label }
-          : null,
-    };
+    if (i > 0) pagePrev = stepOf('page', topLevels[i - 1].href, topLevels[i - 1].label);
+    if (i >= 0 && i < topLevels.length - 1) pageNext = stepOf('page', topLevels[i + 1].href, topLevels[i + 1].label);
   }
 
-  const subs = section.subs;
-  const i = activeIndex;
-  const rootAt = topLevels.findIndex((entry) => entry.href === section.root);
-  const nextTop = rootAt >= 0 ? topLevels[rootAt + 1] : undefined;
+  let secPrev: PagerStep | null = null;
+  let secNext: PagerStep | null = null;
+  const sIndex = section ? sectionModels.findIndex((entry) => entry.root === section.root) : -1;
+  if (sIndex > 0) secPrev = stepOf('section', sectionModels[sIndex - 1].root, sectionModels[sIndex - 1].label);
+  if (sIndex >= 0 && sIndex < sectionModels.length - 1)
+    secNext = stepOf('section', sectionModels[sIndex + 1].root, sectionModels[sIndex + 1].label);
 
-  return {
-    level: 'sub',
-    meta: `${section.label} · ${arDigits(i + 1)} من ${arDigits(subs.length)}`,
-    prev:
-      i > 0
-        ? { kind: 'page', href: subs[i - 1].href, title: subs[i - 1].label }
-        : { kind: 'up', href: section.root, title: section.label },
-    next:
-      i < subs.length - 1
-        ? { kind: 'page', href: subs[i + 1].href, title: subs[i + 1].label }
-        : nextTop
-          ? { kind: 'section', href: nextTop.href, title: nextTop.label }
-          : null,
-  };
+  /* لو الخانتين بيروحوا نفس المكان، القسم مش بيتكرّر: خانة الصفحة هي اللي بتحمله */
+  if (secPrev && pagePrev && secPrev.href === pagePrev.href) secPrev = null;
+  if (secNext && pageNext && secNext.href === pageNext.href) secNext = null;
+
+  return { level: inSection ? 'sub' : 'top', meta, pagePrev, pageNext, secPrev, secNext };
 }
