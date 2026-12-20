@@ -2767,6 +2767,13 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 .crumbs a, .footer__sign-links a, .footer__nav a, .contact__copy,
 .site-header__logo, .site-header__brand, .icon-btn, .tabs a, .subnav__item,
 .pagenav__item, .sec__more, .shubab__more { min-height: 44px; }
+
+/* المساحة حوالين اللينك مش لينك: الضغط على المحتوى بس.
+   الشكل والمقاس والمسافات زي ما هي، اللي بيتغيّر هو مساحة الضغط. */
+.pagenav__item,
+.dock__item { pointer-events: none; }
+.pagenav__item > *,
+.dock__item > * { pointer-events: auto; }
 .crumbs a, .footer__sign-links a, .contact__copy, .footer__nav a {
   display: inline-flex; align-items: center;
 }
