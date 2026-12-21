@@ -21,6 +21,7 @@ import GenerationsTimeline from './sections/GenerationsTimeline.astro';
 import PullQuote from './sections/PullQuote.astro';
 import Mosaic from './sections/Mosaic.astro';
 import HeroBlock from './sections/HeroBlock.astro';
+import BrandTop from './sections/BrandTop.astro';
 import PullLines from './sections/PullLines.astro';
 import SeasonBar from './sections/SeasonBar.astro';
 import Doors from './sections/Doors.astro';
@@ -53,6 +54,7 @@ const { section } = Astro.props;
 {section.type === 'generations' && <GenerationsTimeline {...section} />}
 {section.type === 'pullQuote' && <PullQuote {...section} />}
 {section.type === 'mosaic' && <Mosaic {...section} />}
+{section.type === 'brandTop' && <BrandTop {...section} />}
 {section.type === 'hero' && <HeroBlock {...section} />}
 {section.type === 'pullLines' && <PullLines {...section} />}
 {section.type === 'seasonBar' && <SeasonBar {...section} />}

@@ -3647,3 +3647,20 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   .lin__row .lin__person b, .lin__row .lin__node, .gen-frame__corner { transition: none; }
   .lin__row:hover .lin__node, .lin__row:focus-within .lin__node { transform: none; }
 }
+
+/* --------------------------- لوجو فوق الصفحة --------------------------- */
+.brandtop {
+  display: flex;
+  justify-content: center;
+  padding-block: clamp(28px, 7vw, 64px) clamp(10px, 2vw, 20px);
+  background: none;
+  border: 0;
+}
+.brandtop__mark {
+  margin: 0;
+  font-size: clamp(64px, 17vw, 190px);
+  line-height: .9;
+  letter-spacing: 0;
+  color: var(--ink);
+  text-align: center;
+}

@@ -1,6 +1,10 @@
 {
   "home": [
     {
+      "id": "brand",
+      "type": "brandTop"
+    },
+    {
       "id": "numbers",
       "type": "numbers",
       "anchor": "numbers",
@@ -42,7 +46,8 @@
       "secondary": {
         "label": "قدّم معانا",
         "href": "/apply"
-      }
+      },
+      "logo": false
     },
     {
       "id": "browse",

@@ -1,0 +1,9 @@
+---
+/* اللوجو لوحده فوق الصفحة، عايم على الورق: مفيش إطار ولا خلفية ولا صورة. */
+type Props = { label?: string };
+const { label = 'PLATO' } = Astro.props;
+---
+
+<section class="brandtop" aria-label="PLATO">
+  <h1 class="brandtop__mark wordmark">{label}</h1>
+</section>

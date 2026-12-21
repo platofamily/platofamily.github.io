@@ -2,16 +2,16 @@
 import Photo from '../Photo.astro';
 import { BASE, season } from '../../data/site';
 
-type Props = { tagline: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string }; art?: string; artAlt?: string };
-const { tagline, primary, secondary, art, artAlt = '' } = Astro.props;
+type Props = { tagline: string; logo?: boolean; primary?: { label: string; href: string }; secondary?: { label: string; href: string }; art?: string; artAlt?: string };
+const { tagline, logo = true, primary, secondary, art, artAlt = '' } = Astro.props;
 const u = (p: string) => BASE + p.replace(/^\//, '');
 ---
 
 <section class="hero">
   <div class:list={['wrap', 'hero__inner', art && 'hero__inner--art']}>
     <div class="hero__text">
-      <h1 class="hero__title wordmark">PLATO</h1>
-      <span class="hero__rule" aria-hidden="true" />
+      {logo && <h1 class="hero__title wordmark">PLATO</h1>}
+      {logo && <span class="hero__rule" aria-hidden="true" />}
       <p class="hero__tagline">{tagline}</p>
       {(primary || (season.applicationsOpen && secondary)) && (
         <div class="hero__cta">
