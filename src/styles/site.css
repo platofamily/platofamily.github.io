@@ -638,6 +638,7 @@ main { padding-block-start: var(--header-h); }
 
 /* ------------------------------ الأرقام ------------------------------ */
 /* شريط غامق كامل العرض: الأرقام كبيرة على ورق غامق، وخطوط ذهبية رفيعة بينها */
+.home-figures .figures { margin-block-start: 0; }
 .figures {
   position: relative;
   margin-block: clamp(34px, 7vw, 88px);

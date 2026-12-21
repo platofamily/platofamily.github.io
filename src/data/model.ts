@@ -182,8 +182,6 @@ const mediaSections: SectionDef[] = [
 
 
 const homeSections: SectionDef[] = [
-  { id: 'hero', type: 'hero', tagline, secondary: { label: 'قدّم معانا', href: '/apply' } },
-  { id: 'browse', type: 'browseCta', label: 'ابدأ التصفح في الموقع', href: '/philosophy' },
   {
     id: 'numbers',
     type: 'numbers',
@@ -196,6 +194,8 @@ const homeSections: SectionDef[] = [
       { value: studyYears, label: 'سنين دراسة' },
     ],
   },
+  { id: 'hero', type: 'hero', tagline, secondary: { label: 'قدّم معانا', href: '/apply' } },
+  { id: 'browse', type: 'browseCta', label: 'ابدأ التصفح في الموقع', href: '/philosophy' },
   { id: 'season', type: 'seasonBar', href: '/apply', label: 'قدّم معانا' },
   {
     id: 'doors',

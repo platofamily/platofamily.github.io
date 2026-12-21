@@ -1,21 +1,6 @@
 {
   "home": [
     {
-      "id": "hero",
-      "type": "hero",
-      "tagline": "إحنا مش مجرد أسرة طلابية. إحنا PLATO.",
-      "secondary": {
-        "label": "قدّم معانا",
-        "href": "/apply"
-      }
-    },
-    {
-      "id": "browse",
-      "type": "browseCta",
-      "label": "ابدأ التصفح في الموقع",
-      "href": "/philosophy"
-    },
-    {
       "id": "numbers",
       "type": "numbers",
       "anchor": "numbers",
@@ -39,6 +24,21 @@
         }
       ],
       "menuLabel": ""
+    },
+    {
+      "id": "hero",
+      "type": "hero",
+      "tagline": "إحنا مش مجرد أسرة طلابية. إحنا PLATO.",
+      "secondary": {
+        "label": "قدّم معانا",
+        "href": "/apply"
+      }
+    },
+    {
+      "id": "browse",
+      "type": "browseCta",
+      "label": "ابدأ التصفح في الموقع",
+      "href": "/philosophy"
     },
     {
       "id": "season",
