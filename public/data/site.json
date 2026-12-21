@@ -93,7 +93,8 @@
     "dock.#menu": "القائمة",
     "dock./about": "اتعرف علينا",
     "dock./work": "بنعمل ايه",
-    "dock./join": "خليك معانا وكون جزء من أسرتنا",
+    "dock./join": "خليك معانا",
+    "dock./archive": "أرشيف PLATO",
     "seo./.title": "PLATO",
     "seo./.desc": "إحنا مش مجرد أسرة طلابية. إحنا PLATO.",
     "seo./philosophy.title": "PLATO — قسم الفلسفة",
@@ -107,7 +108,6 @@
     "seo./join/contact.title": "PLATO — تواصل مع مقرر الأسرة",
     "seo./join/contact.desc": "تواصل مع مقرر الأسرة: واتساب +20 127 457 4555، فيسبوك شهد وليد.",
     "seo./apply.title": "PLATO — التقديمات لأسرة PLATO",
-    "dock./": "الصفحة الرئيسية",
     "dock./archive/media": "ميديا PLATO"
   },
   "apply": {

@@ -1,41 +1,34 @@
 ---
 import Icon from './Icon.astro';
-import { bottomBar, BASE, leadershipHashes } from '../data/site';
+import { bottomBar, BASE } from '../data/site';
 import { dockName } from '../data/copy';
 
 const norm = (p: string) => p.replace(/\/$/, '') || '/';
 const path = norm(Astro.url.pathname);
 const target = (href: string) => BASE + href.replace(/^\//, '');
+const isCurrent = (href: string) => {
+  const t = norm(target(href));
+  if (t === '/') return path === '/';
+  return path === t || path.startsWith(t + '/');
+};
 ---
 
-<nav class="dock" id="dock" aria-label="التنقل السريع" data-leadership-hashes={leadershipHashes.join(',')}>
+<nav class="dock" id="dock" aria-label="التنقل السريع">
   <div class="dock__inner">
     {
-      bottomBar.map((item, i) => (
-        <>
-          {i === 1 && <span class="dock__sep" aria-hidden="true" />}
-          {item.href === '#menu' ? (
-            <button class="dock__item" type="button" data-sidebar-open aria-label={dockName(item.href, item.label)}>
-              <Icon name={item.icon} size={21} />
-              <span class="dock__label">{dockName(item.href, item.label)}</span>
-            </button>
-          ) : (
-            <a
-              class="dock__item"
-              href={target(item.href)}
-              data-nav-path={target(item.href)}
-              aria-current={path === norm(target(item.href)) ? 'page' : undefined}
-            >
-              <Icon name={item.icon} size={21} />
-              <span class="dock__label">{dockName(item.href, item.label)}</span>
-            </a>
-          )}
-        </>
-      ))
+      bottomBar.map((item) =>
+        item.href === '#menu' ? (
+          <button class="dock__item" type="button" data-sidebar-open aria-label={dockName(item.href, item.label)}>
+            <Icon name={item.icon} size={20} />
+            <span class="dock__label">{dockName(item.href, item.label)}</span>
+          </button>
+        ) : (
+          <a class="dock__item" href={target(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            <Icon name={item.icon} size={20} />
+            <span class="dock__label">{dockName(item.href, item.label)}</span>
+          </a>
+        )
+      )
     }
   </div>
 </nav>
-
-<script>
-  /* الشريط: ضغطة بصرية خفيفة بس، والحالة الحالية جاية من aria-current في الـHTML */
-</script>
