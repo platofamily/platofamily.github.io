@@ -1,4 +1,5 @@
 ---
+import { roles } from '../data/roles';
 import type { Generation } from '../data/content';
 
 type Props = { items: Generation[] };
@@ -23,8 +24,8 @@ const isPass = (i: number) => i > 0 && items[i].head === items[i - 1].vice;
         <span class="tl__dot" aria-hidden="true" />
         <span class="tl__year">{g.year}</span>
         <div class="tl__card">
-          <div class="tl__row"><span>مقرر الأسرة</span><b>{g.head}</b></div>
-          <div class="tl__row"><span>نائب مقرر الأسرة</span><b>{g.vice}</b></div>
+          <div class="tl__row"><span>{roles.head}</span><b>{g.head}</b></div>
+          <div class="tl__row"><span>{roles.vice}</span><b>{g.vice}</b></div>
         </div>
       </li>
     ))

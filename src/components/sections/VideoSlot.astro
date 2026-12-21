@@ -1,14 +1,77 @@
 ---
-/* مكان الفيديو: محجوز بنسبة ثابتة من دلوقتي، فالفيديو لما ينزل مفيش حاجة بتتحرك.
-   وهو فاضي: مفيش إطار ولا خلفية، مجرد مساحة مستنية. */
+/* مكان الفيديو: محجوز بنسبة ١٦:٩ من دلوقتي، فالفيديو لما ينزل مفيش حاجة بتتحرك.
+   وهو فاضي: مفيش إطار ولا خلفية، مجرد مساحة مستنية.
+   لما الفيديو ينزل: بيتشغّل صامت و بيلف، ولو المتصفح رفض التشغيل أو الملف
+   مافتتحش، المكان بيفضل واقف على صورة ثابتة — مش بيرجع فاضي ولا أسود. */
 type Props = { url?: string | null; poster?: string | null };
 const { url = null, poster = null } = Astro.props;
 ---
 
-<section class={url ? 'videoslot' : 'videoslot videoslot--reserved'} aria-label={url ? 'فيديو' : undefined} aria-hidden={url ? undefined : 'true'}>
-  {url && (
-    <video class="videoslot__player" controls preload="metadata" playsinline poster={poster || undefined}>
-      <source src={url} />
-    </video>
-  )}
+<section
+  class:list={['videoslot', !url && 'videoslot--reserved']}
+  aria-label={url ? 'فيديو' : undefined}
+  aria-hidden={url ? undefined : 'true'}
+  data-video-slot
+>
+  <div class="videoslot__media">
+    {url && (
+      <>
+      {/* السرير الهادي: بيبان لو الفيديو مافتحش ومفيش صورة بديله */}
+      <div class="videoslot__panel" aria-hidden="true"></div>
+      <video
+        class="videoslot__player"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={poster || undefined}
+        data-video
+      >
+        <source src={url} type="video/mp4" />
+      </video>
+      {poster && <img class="videoslot__still" src={poster} alt="" data-video-still hidden />}
+      <span class="videoslot__frame" aria-hidden="true" />
+      </>
+    )}
+  </div>
 </section>
+
+<script>
+  /* الفيديو لو مافتتحش (متصفح جوه تطبيق، شبكة بطيئة، ملف مش موجود):
+     بنشيل الفيديو ونسيب الصورة الثابتة في نفس المكان. ولو التشغيل التلقائي
+     اترفض، الصورة بتفضل ظاهرة والضغطة بتشغّل. */
+  document.querySelectorAll<HTMLElement>('[data-video-slot]').forEach((slot) => {
+    const video = slot.querySelector<HTMLVideoElement>('[data-video]');
+    const still = slot.querySelector<HTMLImageElement>('[data-video-still]');
+    if (!video) return;
+
+    const fail = () => {
+      video.hidden = true;
+      video.setAttribute('aria-hidden', 'true');
+      if (still) still.hidden = false;
+      slot.classList.add('is-still');
+    };
+
+    video.addEventListener('error', fail);
+    const source = video.querySelector('source');
+    source?.addEventListener('error', fail);
+    video.addEventListener('stalled', () => {
+      if (video.readyState === 0) window.setTimeout(() => { if (video.readyState === 0) fail(); }, 6000);
+    });
+
+    /* تشغيل تلقائي مرفوض = الصورة ساكنة، والضغطة بتشغّل */
+    const playing = video.play();
+    if (playing && typeof playing.catch === 'function') {
+      playing.catch(() => {
+        if (still) still.hidden = false;
+        slot.classList.add('is-still');
+        slot.addEventListener('click', () => {
+          if (still) still.hidden = true;
+          slot.classList.remove('is-still');
+          void video.play();
+        }, { once: true });
+      });
+    }
+  });
+</script>

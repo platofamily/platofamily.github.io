@@ -1,5 +1,6 @@
 ---
 import LogoMark from './LogoMark.astro';
+import ShareButton from './ShareButton.astro';
 import { navSections, BASE, buildDate } from '../data/site';
 import { footer } from '../data/content';
 import { copy, pageName, signData } from '../data/copy';
@@ -59,6 +60,7 @@ const sign = signData();
     </div>
 
     <div class="footer__bottom">
+      <ShareButton />
       <span dir="ltr">© {year} PLATO</span>
     </div>
   </div>

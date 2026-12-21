@@ -76,9 +76,6 @@ const pre = preloadCopy();
 <script>
   const root = document.getElementById('preloader');
   const countEl = document.getElementById('pl-count');
-  const sandUp = document.getElementById('pl-sand-up');
-  const sandDown = document.getElementById('pl-sand-down');
-  const stream = document.getElementById('pl-stream');
   const enterBtn = document.getElementById('pl-enter') as HTMLButtonElement | null;
   const crackAudio = document.getElementById('pl-audio-crack') as HTMLAudioElement | null;
   const tickAudio = document.getElementById('pl-audio-tick') as HTMLAudioElement | null;
@@ -95,9 +92,6 @@ const pre = preloadCopy();
   const BLUR_MAX = 14;
   const DURATION = 5000;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const w = window as unknown as { __plFrames?: number[]; __plCls?: number };
-  w.__plFrames = [];
 
   let seen = document.documentElement.getAttribute('data-pl') === 'skip';
   if (!seen) {
@@ -193,39 +187,14 @@ const pre = preloadCopy();
       });
     };
 
-    /* ---------- الرمل: النص العلوي بيفضى والسفلي بيتملي ---------- */
-    const sand = (p: number) => {
-      const upH = 36 * (1 - p);
-      const downH = 36 * p * 0.94;
-      const upTop = 50 - upH;
-      const dip = 0.9 + 1.6 * p;
-      sandUp?.setAttribute('d', `M10 ${upTop.toFixed(2)} L29.6 ${(upTop + dip).toFixed(2)} Q32 ${(upTop + dip + 0.7).toFixed(2)} 34.4 ${(upTop + dip).toFixed(2)} L54 ${upTop.toFixed(2)} V50 H10 Z`);
-      sandDown?.setAttribute('y', (86 - downH).toFixed(2));
-      sandDown?.setAttribute('height', downH.toFixed(2));
-      const base = 86 - downH;
-      const w = 15 * Math.min(1, p * 2.2);
-      const h = Math.min(8, 0.55 * w);
-      const mound = document.getElementById('pl-mound');
-      if (mound) {
-        mound.setAttribute('d', `M${(32 - w).toFixed(2)} ${base.toFixed(2)} L${(32 - w * 0.24).toFixed(2)} ${(base - h).toFixed(2)} Q32 ${(base - h - 0.5).toFixed(2)} ${(32 + w * 0.24).toFixed(2)} ${(base - h).toFixed(2)} L${(32 + w).toFixed(2)} ${base.toFixed(2)} Z`);
-        mound.setAttribute('opacity', p > 0.04 ? '1' : '0');
-      }
-      if (stream) {
-        stream.setAttribute('y2', (base - h).toFixed(2));
-        stream.setAttribute('opacity', p > 0.02 && p < 0.98 ? '0.95' : '0');
-      }
-    };
-
     const still = () => {
       root.style.setProperty('--blur', '0px');
       setCount(1);
-      sand(1);
       root.classList.add('is-ready');
     };
 
     /* ---------- العد التنازلي: بيبدأ بعد الشرخ بس ---------- */
     const startSequence = (duration: number) => {
-      sand(0);
       root.style.setProperty('--op', '.42');
       /* الرقم بيبدأ من ١٠ وهو ثابت: أول نقرة بتحصل مع أول نقص، مش مع بداية العد */
       let last = 5;
@@ -234,7 +203,6 @@ const pre = preloadCopy();
       const frame = (now: number) => {
         if (leaving) return;
         const p = Math.min(1, Math.max(0, (now - start) / duration));
-        sand(p);
         /* التشويش بيخف مع نفس النسبة اللي بيخف بيها الرقم: أقصى تشويش في الأول، ووضوح كامل عند الصفر */
         /* التشويش مربوط بالرقم الظاهر: ٥ أقصى تشويش، ١ وضوح كامل */
         /* ٥ ← ١: مفيش ٦ في الأول ولا ٠ في الآخر */
@@ -265,17 +233,12 @@ const pre = preloadCopy();
     /* ---------- الشرخ: صوت + اهتزاز + خطوط على الزجاج، في نفس اللحظة ---------- */
     const crack = () => {
       play(crackAudio);
-      try {
-      } catch {
-        /* مش مدعوم */
-      }
       root.classList.add('is-cracking');
     };
 
     /* الحالة الساكنة قبل الضغط: الرمل كله فوق، العد مخفي، مفيش صوت */
     root.classList.add('is-ready', 'is-gate');
     setCount(5);
-    sand(0);
 
     let pressed = false;
     const onEnter = () => {
@@ -303,25 +266,5 @@ const pre = preloadCopy();
       startSequence(DURATION);
     }
 
-    /* ---------- قياس الإطارات ---------- */
-    const frames = w.__plFrames as number[];
-    let prev = performance.now();
-    const collect = (t: number) => {
-      frames.push(t - prev);
-      prev = t;
-      if (frames.length < 900 && root.isConnected) window.requestAnimationFrame(collect);
-    };
-    window.requestAnimationFrame(collect);
-
-    try {
-      const po = new PerformanceObserver((list) => {
-        for (const entry of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
-          if (!entry.hadRecentInput) w.__plCls = (w.__plCls || 0) + entry.value;
-        }
-      });
-      po.observe({ type: 'layout-shift', buffered: true } as PerformanceObserverInit);
-    } catch {
-      /* مش مدعوم */
-    }
   }
 </script>

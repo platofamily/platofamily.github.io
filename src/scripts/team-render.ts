@@ -1,5 +1,6 @@
 /* يرسم «لمحة الأجيال» و«القيادات والأجيال» من ملف البيانات المنشور أو من المعاينة. */
 import { resolveSiteData, type Generation } from './site-data';
+import { roles } from '../data/roles';
 
 /* السنوات بتترسم هنا في المتصفح، فبنحوّل أرقامها لعربي-هندي هنا (arify بيشتغل على البيلد بس) */
 const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -32,9 +33,9 @@ export async function renderGenerations() {
         (g, i) =>
           `<li class="lin__row${g.current ? ' is-current' : ''}${passes(i) ? ' is-pass' : ''}${i === rows.length - 1 ? ' is-base' : ''}"><span class="lin__node" aria-hidden="true"></span><span class="lin__year">${yearHtml(
             g
-          )}</span><span class="lin__person">${i === rows.length - 1 ? '<span class="lin__base">الأساس</span>' : ''}<b>${esc(g.head)}</b><small>مقرر الأسرة</small></span><span class="lin__person lin__person--vice"><b>${esc(
+          )}</span><span class="lin__person">${i === rows.length - 1 ? '<span class="lin__base">الأساس</span>' : ''}<b>${esc(g.head)}</b><small>${roles.head}</small></span><span class="lin__person lin__person--vice"><b>${esc(
             g.vice
-          )}</b><small>نائب مقرر الأسرة</small></span>${passes(i) ? '<span class="lin__pass">تسليم</span>' : ''}</li>`
+          )}</b><small>${roles.vice}</small></span>${passes(i) ? '<span class="lin__pass">تسليم</span>' : ''}</li>`
       )
       .join('');
   }

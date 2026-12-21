@@ -3690,24 +3690,100 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .brandtop__face { transition: none; }
 }
+/* --------------------------- سطر الفيديو --------------------------- */
+/* بيخصّ الفيديو: أصغر وأهدى، قريب من المكان، ومسافة فوقه أكتر من تحته. */
+.vidcap {
+  padding-block: clamp(6px, 1.4vw, 12px) 0;
+  background: none;
+  border: 0;
+}
+.vidcap__line {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--t-6);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--muted);
+}
+@media (min-width: 760px) {
+  .vidcap__line { font-size: var(--t-5); }
+}
+
+/* --------------------------- سطر تحت اللوجو --------------------------- */
+/* نصّين، والوقفة بينهم هي التصميم: الأول أخف شوية، والتاني هو اللي بيقفل السطر.
+   من غير letterspacing (عربي)، ومن غير أي حركة. */
+.homehead {
+  padding-block: 0 clamp(12px, 2.2vw, 22px);
+  background: none;
+  border: 0;
+}
+.homehead__line {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.85rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--ink);
+}
+.homehead__a, .homehead__b { white-space: nowrap; }
+.homehead__a { font-weight: 500; }
+.homehead__b { font-weight: 700; }
+
 /* مكان الفيديو: النسبة محجوزة من الأول، فالصفحة مش هتتحرك لما الفيديو ينزل. */
+/* الارتفاع كله جاي من صندوق المكان نفسه (١٦:٩)، مش من القسم.
+   القسم عليه padding جانبي، فلو حطّينا النسبة عليه هو كمان كان بيطلع أطول
+   من الفيديو اللي جوّه، ويسيب فراغ تحته ويرفع الصفحة لما الفيديو ينزل. */
 .videoslot {
   width: min(100%, 980px);
-  margin: clamp(6px, 2vw, 18px) auto clamp(18px, 5vw, 46px);
+  margin: clamp(6px, 2vw, 18px) auto clamp(32px, 2.6vw, 38px);
   padding-inline: clamp(16px, 5vw, 40px);
-  aspect-ratio: 16 / 9;
-  max-height: 560px;
 }
 .videoslot--reserved { background: none; }
-.videoslot__player {
+.videoslot { position: relative; }
+.videoslot__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+}
+/* الدهبي القديم: مش لامع، بيتقعد مع الورق والغامق. شعرة واحدة،
+   من غير توهج ولا تدرّج ولا خط تاني. */
+.videoslot__frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px #9c7b46;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .videoslot__frame { box-shadow: inset 0 0 0 1.5px #9c7b46; }
+}
+.videoslot__player,
+.videoslot__still {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
   border-radius: 16px;
-  background: #000;
   object-fit: cover;
+  /* الحالة المحجوزة / الفيديو اللي مافتحش: سرير ورقي هادي، من غير أي محتوى
+     جوّه — لا شعار ولا كتابة. المكان بيفضل محجوز زي ما هو. */
+  background: color-mix(in srgb, var(--paper-2) 78%, var(--paper));
 }
+.videoslot__still { position: absolute; inset: 0; height: 100%; }
+/* السرير: نفس درجة الورق، أهدى سنة، من غير أي محتوى جوّه */
+.videoslot__panel {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--paper-2) 78%, var(--paper));
+}
+.videoslot__player { position: relative; }
+.videoslot__still[hidden], .videoslot__player[hidden] { display: none; }
+.videoslot.is-still { cursor: pointer; }
 
 /* PLATO جوّه اسم في الدوك أو القائمة: نفس مقاس النص حواليه، ومش بيمنع اللف */
 .dock__label .wordmark,
@@ -3718,3 +3794,31 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   white-space: normal;
   display: inline;
 }
+
+/* --------------------------- المقولات في الواسع --------------------------- */
+/* على الموبايل زي ما هي. على الشاشة الكبيرة بتاخد حضورها جوه عمود الصفحة
+   نفسه، مش مركونة على الحرف الشمال وواخدة نص الصفحة فاضي. */
+@media (min-width: 1024px) {
+  .pull--lines { padding-block: clamp(52px, 6.4vw, 96px); }
+  .pull--lines .pull__text {
+    font-size: clamp(1.6rem, 1.05rem + 1.6vw, 2.35rem);
+    line-height: 1.5;
+    max-width: 26ch;
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+/* --------------------------- «شارك» في الفوتر --------------------------- */
+/* نفس حجم وزنة سطر الفوتر، مش عنصر لوحده على سطر. */
+.footer__bottom .share { gap: 8px; }
+.footer__bottom .share__btn {
+  min-height: 0;
+  padding: 0;
+  gap: 6px;
+  font-size: inherit;
+  color: inherit;
+}
+.footer__bottom .share__btn:hover,
+.footer__bottom .share__btn:focus-visible { color: var(--accent); border-block-end-color: var(--accent); }
+.footer__bottom .share__note { font-size: inherit; color: var(--accent); }
