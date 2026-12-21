@@ -45,14 +45,6 @@ const target = (href: string) => BASE + href.replace(/^\//, '');
     item.addEventListener('pointercancel', () => item.classList.remove('is-pressed'));
   });
 
-  /* أيقونات بس بعد ما الصفحة تتسكرول */
-  const dockEl = document.getElementById('dock');
-  if (dockEl) {
-    const onScroll = () => dockEl.classList.toggle('is-scrolled', window.scrollY > 40);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
   const dock = document.getElementById('dock');
   const footer = document.querySelector('footer');
   if (dock && footer && 'IntersectionObserver' in window) {

@@ -103,7 +103,7 @@ html[data-theme="night"] .site-header__wordmark { filter: brightness(0) invert(1
   align-items: center;
   gap: 1px;
   max-width: 100%;
-  padding: 5px 6px;
+  padding: 7px 8px;
   border-radius: 0;
   border: 0;
   background: none;
@@ -119,13 +119,13 @@ html[data-theme="night"] .site-header__wordmark { filter: brightness(0) invert(1
   border: 1px solid color-mix(in srgb, #17140f 12%, transparent);
   background: #f3eee4;
   color: #17140f;
-  box-shadow: 0 1px 6px rgba(26, 20, 14, .07);
+  box-shadow: 0 2px 10px rgba(26, 20, 14, .10);
 }
 html[data-theme="night"] .dock__inner {
   border-color: color-mix(in srgb, #17140f 22%, transparent);
   background: #f3eee4;
   color: #17140f;
-  box-shadow: 0 1px 7px rgba(0, 0, 0, .2);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .28);
 }
 /* أي حالة سكرول أو وقوف فوق الفوتر: نفس الشكل بالظبط، مفيش شفافية */
 .dock.dock--scrolling .dock__inner,
@@ -136,7 +136,7 @@ html[data-theme="night"] .dock.is-on-dark .dock__inner {
   border-color: color-mix(in srgb, #17140f 12%, transparent);
   background: #f3eee4;
   color: #17140f;
-  box-shadow: 0 1px 6px rgba(26, 20, 14, .07);
+  box-shadow: 0 2px 10px rgba(26, 20, 14, .10);
 }
 
 .dock__item {
@@ -3484,10 +3484,8 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .sidebar__link { display: flex; align-items: baseline; gap: .5em; }
 .sidebar__num { font-size: .78em; opacity: .45; font-variant-numeric: tabular-nums; }
 
-/* لما الصفحة تتسكرول: أيقونات بس، من غير أسماء، وبسرعة وهدوء */
-.dock__label { transition: opacity .16s var(--ease), max-width .16s var(--ease); max-width: 12ch; overflow: hidden; white-space: nowrap; }
-.dock.is-scrolled .dock__label { opacity: 0; max-width: 0; }
-.dock.is-scrolled .dock__item { padding-inline: 6px; }
+/* الأسماء ظاهرة دايمًا، ومفيش أي حالة تتغير مع السكرول */
+.dock__label { white-space: nowrap; }
 
 /* ضغطة محسوسة بصرياً على عناصر الشريط: ٩٠ مللي، مش هابتيك */
 .dock__item { transition: transform .09s var(--ease), color .09s var(--ease), background-color .09s var(--ease); }
