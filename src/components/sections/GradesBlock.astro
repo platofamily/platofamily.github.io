@@ -44,16 +44,12 @@ const rows = [
               <td class="grades__letter" lang="en" dir="ltr">{r.letter}</td>
               <td class="grades__num" lang="en" dir="ltr">{r.points}</td>
               <td class="grades__pct">
-                {r.pct.includes('%') && r.pct.includes(':') ? (
-                  <span class="grades__pct-row" dir="ltr">
-                    <span>{r.pct.split(':')[0]}</span>
-                    <span>:</span>
-                    <span>{r.pct.split(':')[1].replace('%', '')}</span>
-                    <span>٪</span>
-                  </span>
-                ) : (
-                  <span class="grades__pct-say">{r.pct}</span>
-                )}
+                {(() => {
+                  const m = r.pct.match(/^([0-9]+):([0-9]+)%$/);
+                  if (!m) return r.pct;
+                  const ar = (v) => v.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+                  return `من ${ar(m[2])}٪ إلى ${ar(m[1])}٪`;
+                })()}
               </td>
             </tr>
           ))}
