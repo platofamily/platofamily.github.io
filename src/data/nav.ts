@@ -20,6 +20,8 @@ export const pages: Record<string, PageInfo> = {
 /* أرقام الأقسام الرئيسية بترتيب القائمة (الشريط الجانبي) — نفس الأرقام في كل مكان */
 const AR_NUM = '٠١٢٣٤٥٦٧٨٩';
 export const arNum = (n: number) => String(n).replace(/[0-9]/g, (d) => AR_NUM[+d]);
+/* «تواصل مع مقرر الأسرة» مش قسم رئيسي: آخر عنصر في القائمة، من غير رقم */
+export const UNNUMBERED = ['/join/contact'];
 
 export type Tab = { label: string; href: string };
 
@@ -152,7 +154,9 @@ export const sectionModels: SectionModel[] = navSections
   .filter((section) => !section.href.includes('#'))
   .map((section) => ({
     root: section.href,
-    label: `${arNum(navSections.indexOf(section) + 1)} ${pageName(section.href, section.label)}`,
+    label: UNNUMBERED.includes(section.href)
+      ? pageName(section.href, section.label)
+      : `${arNum(navSections.filter((x) => !UNNUMBERED.includes(x.href)).indexOf(section) + 1)} ${pageName(section.href, section.label)}`,
     subs: section.children
       .filter((child) => !child.href.startsWith('http'))
       .map((child) => {

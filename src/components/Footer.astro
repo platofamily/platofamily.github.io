@@ -39,7 +39,12 @@ const sign = signData();
         <h2 class="footer__nav-h">{copy('nav.quick', 'روابط سريعة')}</h2>
         {
           navSections.map((s, i) => (
-            <a href={u(s.href)}><span class="footer__num" aria-hidden="true">{arNum(i + 1)}</span>{pageName(s.href, s.label)}</a>
+            <a href={u(s.href)} class={s.href.startsWith('/join/contact') ? 'footer__sub' : undefined}>
+              {!s.href.startsWith('/join/contact') && (
+                <span class="footer__num" aria-hidden="true">{arNum(navSections.filter((x) => !x.href.startsWith('/join/contact')).indexOf(s) + 1)}</span>
+              )}
+              {pageName(s.href, s.label)}
+            </a>
           ))
         }
       </nav>

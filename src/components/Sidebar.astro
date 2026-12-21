@@ -43,7 +43,11 @@ const arNum = (n: number) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
               data-nav-class={s.href.includes('#') ? 'is-current' : undefined}
               aria-current={path === s.href ? 'page' : undefined}
             >
-              <span class="sidebar__num" aria-hidden="true">{arNum(i + 1)}</span>
+              {!s.href.startsWith('/join/contact') && (
+                <span class="sidebar__num" aria-hidden="true">
+                  {arNum(navSections.filter((x) => !x.href.startsWith('/join/contact')).indexOf(s) + 1)}
+                </span>
+              )}
               <span>{pageName(s.href, s.label)}</span>
             </a>
             {s.children.length > 0 && (
