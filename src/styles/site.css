@@ -143,6 +143,7 @@ html[data-theme="night"] .dock__inner {
   letter-spacing: 0;
   /* الاسم الطويل بيلف على سطرين تلاتة بدل ما يزق اللي جنبه */
   white-space: normal;
+  text-wrap: balance;
   overflow-wrap: normal;
   word-break: normal;
   text-align: center;

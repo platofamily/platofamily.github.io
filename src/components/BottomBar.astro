@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import { bottomBar, BASE } from '../data/site';
 import { dockName } from '../data/copy';
 
+const brand = (text: string) => text.split('PLATO');
 const norm = (p: string) => p.replace(/\/$/, '') || '/';
 const path = norm(Astro.url.pathname);
 const target = (href: string) => BASE + href.replace(/^\//, '');
@@ -21,12 +22,20 @@ const isCurrent = (href: string) => {
         {item.href === '#menu' ? (
           <button class="dock__item" type="button" data-sidebar-open aria-label={dockName(item.href, item.label)}>
             <Icon name={item.icon} size={20} />
-            <span class="dock__label">{dockName(item.href, item.label)}</span>
+            <span class="dock__label">
+              {brand(dockName(item.href, item.label)).map((part, k, all) => (
+                <>{part}{k < all.length - 1 && <span class="wordmark">PLATO</span>}</>
+              ))}
+            </span>
           </button>
         ) : (
           <a class="dock__item" href={target(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
             <Icon name={item.icon} size={20} />
-            <span class="dock__label">{dockName(item.href, item.label)}</span>
+            <span class="dock__label">
+              {brand(dockName(item.href, item.label)).map((part, k, all) => (
+                <>{part}{k < all.length - 1 && <span class="wordmark">PLATO</span>}</>
+              ))}
+            </span>
           </a>
         )}
         </>

@@ -10,6 +10,8 @@ const path = cleanPath(Astro.url.pathname, BASE);
 const isSection = (href: string) => path === href || path.startsWith(`${href}/`);
 const isLeaf = (href: string) => href.split('#')[0] === path;
 const quoteLines = sidebarLines();
+/* PLATO دايماً بخط اللوجو، حتى جوّه اسم في القائمة */
+const brand = (text: string) => text.split('PLATO');
 /* أرقام الأقسام الرئيسية عربي-هندي، بترتيب القائمة نفسها */
 const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const arNum = (n: number) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
@@ -48,7 +50,11 @@ const arNum = (n: number) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
                   {arNum(navSections.filter((x) => !x.href.startsWith('/join/contact')).indexOf(s) + 1)}
                 </span>
               )}
-              <span>{pageName(s.href, s.label)}</span>
+              <span>
+                {brand(pageName(s.href, s.label)).map((part, k, all) => (
+                  <>{part}{k < all.length - 1 && <span class="wordmark">PLATO</span>}</>
+                ))}
+              </span>
             </a>
             {s.children.length > 0 && (
               <ul class="sidebar__sub">
@@ -62,7 +68,11 @@ const arNum = (n: number) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
                         target={ext ? '_blank' : undefined}
                         rel={ext ? 'noopener' : undefined}
                         aria-current={isLeaf(c.href) ? 'page' : undefined}
-                      >{sectionMenuLabel(c.href, c.label)}</a>
+                      >
+                        {brand(sectionMenuLabel(c.href, c.label)).map((part, k, all) => (
+                          <>{part}{k < all.length - 1 && <span class="wordmark">PLATO</span>}</>
+                        ))}
+                      </a>
                       {c.children && c.children.length > 0 && (
                         <ul class="sidebar__sub sidebar__sub--deep">
                           {c.children.map((g) => (
