@@ -427,10 +427,10 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 }
 
 /* العدّاد مرفوع لنص المسافة بين اللوكاب فوقه والسطر اللي تحته */
-.pl__dial { margin-block-start: -30px; }
+.pl__dial { margin-block-start: -39px; }
 @media (max-width: 700px) {
-  .pl__dial { margin-block-start: -98px; }
+  .pl__dial { margin-block-start: -126px; }
 }
 @media (max-width: 420px) {
-  .pl__dial { margin-block-start: -94px; }
+  .pl__dial { margin-block-start: -114px; }
 }
