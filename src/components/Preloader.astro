@@ -218,9 +218,10 @@ const pre = preloadCopy();
         sand(p);
         /* التشويش بيخف مع نفس النسبة اللي بيخف بيها الرقم: أقصى تشويش في الأول، ووضوح كامل عند الصفر */
         /* التشويش مربوط بالرقم الظاهر: ٥ أقصى تشويش، ١ وضوح كامل */
-        root.style.setProperty('--blur', `${(BLUR_MAX * (Math.max(0, Math.min(4, Math.ceil(5 - 4 * p) - 1)) / 4)).toFixed(2)}px`);
         /* ٥ ← ١: مفيش ٦ في الأول ولا ٠ في الآخر */
         const value = Math.max(1, Math.ceil(5 - 4 * p));
+        /* التشويش مربوط بالرقم الظاهر نفسه: ٥ أقصى تشويش، و١ صفر تشويش بالظبط */
+        root.style.setProperty('--blur', `${(BLUR_MAX * ((value - 1) / 4)).toFixed(2)}px`);
         if (value !== last) {
           last = value;
           setCount(value);
@@ -229,9 +230,11 @@ const pre = preloadCopy();
         }
         if (p < 1) raf = window.requestAnimationFrame(frame);
         else {
+          /* التكة الأخيرة هي اللي بتفتح الموقع: نفس اللحظة، مفيش تأخير */
           root.classList.add('is-ready');
+          root.style.setProperty('--blur', '0px');
           play(tockAudio ?? finalAudio);
-          window.setTimeout(leave, 800);
+          leave();
         }
       };
       raf = window.requestAnimationFrame(frame);
