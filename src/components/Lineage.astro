@@ -35,6 +35,7 @@ const hands = (i: number) => i + 1 < rows.length && rows[i].head === rows[i + 1]
                 )}
               </span>
               <span class="lin__person">
+                {i === rows.length - 1 && <span class="lin__base">الأساس</span>}
                 <b>{g.head}</b>
                 <small>مقرر الأسرة</small>
               </span>
@@ -43,7 +44,6 @@ const hands = (i: number) => i + 1 < rows.length && rows[i].head === rows[i + 1]
                 <small>نائب مقرر الأسرة</small>
               </span>
               {hands(i) && <span class="lin__pass">تسليم</span>}
-              {i === rows.length - 1 && <span class="lin__base">الأساس</span>}
             </li>
           ))
         }
