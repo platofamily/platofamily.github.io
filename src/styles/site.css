@@ -542,7 +542,7 @@ main { padding-block-start: var(--header-h); }
 
 .hero {
   position: relative;
-  padding-block: clamp(22px, 4.5vw, 40px) clamp(30px, 5vw, 56px);
+  padding-block: clamp(22px, 4.5vw, 40px) clamp(10px, 1.6vw, 16px);
   overflow: clip;
 }
 
@@ -3417,7 +3417,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 }
 
 /* زرار «ابدأ التصفح في الموقع» تحت المقولات */
-.browse-cta { display: flex; justify-content: center; padding-block: clamp(18px, 4vh, 34px) 0; }
+.browse-cta { display: flex; justify-content: center; padding-block: clamp(14px, 2.4vh, 22px) 0; }
 .browse-cta__btn { padding-inline: clamp(18px, 4vw, 28px); }
 
 /* العناوين بتفضل تحت الهيدر الثابت، مش وراه */
