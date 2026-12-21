@@ -143,17 +143,22 @@ export const season = {
 /* فيديو الصفحة الرئيسية: المكان محجوز من دلوقتي، فلو الفيديو نزل الصفحة مش هتتحرك.
    البيانات في site.json → video: { url, poster } */
 const DEFAULT_VIDEO = {
-  url: '/assets/video/plato-intro.mp4',
+  url: '/assets/video/plato-intro-4vg3fm.mp4',
   poster: '/assets/video/plato-intro-poster.jpg',
+  caption: 'اسأل براحتك',
 };
 
-const readVideo = (): { url: string; poster?: string } | null => {
+const readVideo = (): { url: string; poster?: string; caption?: string } | null => {
   try {
     const file = path.join(process.cwd(), 'public', 'data', 'site.json');
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
     const v = data && data.video;
     if (v && typeof v.url === 'string' && v.url.trim()) {
-      return { url: v.url.trim(), poster: typeof v.poster === 'string' ? v.poster : undefined };
+      return {
+        url: v.url.trim(),
+        poster: typeof v.poster === 'string' ? v.poster : undefined,
+        caption: typeof v.caption === 'string' && v.caption.trim() ? v.caption.trim() : DEFAULT_VIDEO.caption,
+      };
     }
   } catch {
     /* مفيش ملف: الفيلم الافتراضي */

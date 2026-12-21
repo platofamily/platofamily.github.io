@@ -233,6 +233,11 @@ async function ghPut(path: string, contentB64: string, message: string): Promise
   }
 }
 
+/** رفع ملف واحد (فيديو أو بوستر) على الريبو بنفس مسار الصور. */
+export async function uploadAsset(path: string, base64: string, message: string): Promise<PublishResult> {
+  return await ghPut(path, base64, message);
+}
+
 /** نشر الألبومات: الصور الأول وبعدها ملف البيانات، عشان الموقع ما يشاورش على صورة مش موجودة. */
 export async function publishAlbums(albums: Album[], images: { path: string; base64: string }[]): Promise<PublishResult> {
   for (const img of images) {

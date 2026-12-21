@@ -76,6 +76,7 @@ const PREVIEW_PAGES = [
         <button type="button" data-tab="order">الترتيب</button>
         <button type="button" data-tab="albums">الألبومات</button>
         <button type="button" data-tab="content">النصوص</button>
+        <button type="button" data-tab="video">الفيديو</button>
         <button type="button" data-tab="settings">الإعدادات</button>
         <button type="button" data-tab="guide">الدليل</button>
       </nav>
@@ -147,6 +148,10 @@ const PREVIEW_PAGES = [
         </div>
         <p class="admin__status" id="admin-status" role="status"></p>
         <div class="admin__fields" id="admin-fields"></div>
+      </div>
+
+      <div class="admin__tab" id="tab-video" hidden>
+        <div id="video-panel"></div>
       </div>
 
       <div class="admin__tab" id="tab-settings" hidden>
@@ -1265,7 +1270,7 @@ const PREVIEW_PAGES = [
       document.querySelectorAll('[data-tab]').forEach((b) => b.classList.remove('is-on'));
       btn.classList.add('is-on');
       const name = btn.dataset.tab || 'content';
-      ['sections', 'order', 'albums', 'content', 'team', 'settings', 'guide'].forEach((tab) => {
+      ['sections', 'order', 'albums', 'content', 'team', 'video', 'settings', 'guide'].forEach((tab) => {
         const el = document.getElementById(`tab-${tab}`);
         if (el) el.hidden = tab !== name;
       });
@@ -1284,7 +1289,9 @@ const PREVIEW_PAGES = [
   import { teamEditor } from '../scripts/team-admin';
   import { sectionsEditor } from '../scripts/sections-editor';
   import { albumsEditor } from '../scripts/admin-albums';
+  import { videoEditor } from '../scripts/admin-video';
   teamEditor();
   sectionsEditor();
   albumsEditor();
+  videoEditor();
 </script>

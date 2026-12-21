@@ -1,7 +1,8 @@
 ---
 /* سطر الفيديو: أصغر وأهدى من العنوان، وبيخصّ الفيديو نفسه مش الصفحة.
    النص زي ما هو بالحرف، من غير إيموجي. */
-const caption = 'الفيديو ده هيعرفك كل حاجة';
+type Props = { caption?: string };
+const { caption = 'الفيديو ده هيعرفك كل حاجة' } = Astro.props;
 ---
 
 <section class="vidcap" aria-label={caption}>
