@@ -4,10 +4,6 @@
       "id": "hero",
       "type": "hero",
       "tagline": "إحنا مش مجرد أسرة طلابية. إحنا PLATO.",
-      "primary": {
-        "label": "احنا مين",
-        "href": "/about"
-      },
       "secondary": {
         "label": "قدّم معانا",
         "href": "/apply"
