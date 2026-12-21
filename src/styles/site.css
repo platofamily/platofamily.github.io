@@ -3448,3 +3448,8 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 /* «تواصل مع مقرر الأسرة» تابع، مش قسم رئيسي */
 .footer__sub { opacity: .78; font-size: .94em; }
 .sidebar__group:last-child .sidebar__link { opacity: .85; }
+
+/* الرقم جنب اسم القسم على اليمين، مش مطرود لآخر السطر */
+.sidebar__link { justify-content: flex-start; }
+/* الزرار بعد الجملة على طول، من غير فراغ كبير */
+.browse-cta { padding-block: 6px 0; }
