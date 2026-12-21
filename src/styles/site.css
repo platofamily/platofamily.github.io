@@ -3526,3 +3526,8 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   :where(a, button, [role="button"], .door, .card, .tab, .chip):active { transform: none; }
 }
+
+/* بلوك «إنت في المكان الصح» + PLATO في النص، مش على اليمين */
+.hero__text { text-align: center; }
+.hero__title, .hero__tagline, .hero__rule { margin-inline: auto; }
+.hero__tagline::before { margin-inline: auto; }
