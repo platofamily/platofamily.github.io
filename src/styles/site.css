@@ -1630,6 +1630,20 @@ main { padding-block-start: var(--header-h); }
    آخر الموقع مفيش «اللي بعدها» أصلاً: مفيش لينك ومفيش سهم، جملة ساكنة بس. */
 /* --------------------------- سهمين للتنقل --------------------------- */
 /* من غير أي كتابة. السهمين بيمشوا على قائمة المسارات المرتّبة. */
+/* الكلمة اللي وصلت من البحث: علامة هادية، مش ذهب */
+mark.search__land {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  color: inherit;
+  padding: 0 .12em;
+  border-radius: 2px;
+}
+mark.search__land.is-search-land { animation: land-pulse 2.4s var(--ease) 1; }
+@keyframes land-pulse {
+  0%, 100% { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+  30% { background: color-mix(in srgb, var(--ink) 26%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { mark.search__land.is-search-land { animation: none; } }
+
 .steps { margin-block-start: clamp(38px, 7vw, 74px); border-block-start: 1px solid var(--rule); }
 .steps__inner {
   display: flex;

@@ -1,6 +1,10 @@
 import { sections } from './site';
+import { generations } from './content';
+import { albums, videos } from './media';
 
-export type SearchEntry = { t: string; s: string; h: string };
+/* k = مفتاح المدخل لما أكتر من مدخل بيوصل لنفس الوجهة (صف جيل، ألبوم، فيديو).
+   النص بيتجاب بالمفتاح، فكل مدخل بياخد مقتطفه هو مش مقتطف الصفحة. */
+export type SearchEntry = { t: string; s: string; h: string; k?: string };
 
 // فهرس البحث يُبنى وقت البناء، ويُحمَّل عند أول بحث.
 const rawIndex: SearchEntry[] = [
@@ -29,6 +33,11 @@ const rawIndex: SearchEntry[] = [
   { t: 'آخر الأنشطة', s: 'بنعمل ايه', h: '/work#activities' },
   { t: 'أرقام', s: 'الرئيسية', h: '/#numbers' },
   ...sections.flatMap((s) => s.children.map((c) => ({ t: c.label, s: s.label, h: c.href }))),
+  /* كل صف في سجل الأجيال مدخل لوحده */
+  ...generations.map((g, i) => ({ t: g.year, s: 'القيادات والأجيال', h: '/archive#timeline', k: `gen:${i}` })),
+  /* كل ألبوم وكل فيديو في الميديا مدخل لوحده */
+  ...albums.map((a, i) => ({ t: a.title, s: 'ميديا PLATO', h: '/archive/media', k: `alb:${i}` })),
+  ...videos.map((v, i) => ({ t: v.title, s: 'ميديا PLATO', h: '/archive/media', k: `vid:${i}` })),
 ];
 
 /* فهرس الموقع بيضم صفحات الموقع بس: اللينكات الخارجية مش صفحات،
@@ -36,8 +45,11 @@ const rawIndex: SearchEntry[] = [
 const seen = new Set<string>();
 export const searchIndex: SearchEntry[] = rawIndex.filter((entry) => {
   if (/^https?:/i.test(entry.h) || entry.h === '/404') return false;
-  /* وجهة واحدة بمدخل واحد: المدخل المكتوب فوق هو اللي بيفضل */
-  if (seen.has(entry.h)) return false;
-  seen.add(entry.h);
+  /* المدخل المكتوب فوق بيفضل على المدخل المولّد لنفس الوجهة،
+     لكن المدخلات المولّدة (k) بتفضل كلها: صف جيل لكل جيل، وألبوم لكل ألبوم. */
+  const key = entry.k ? `${entry.h}|${entry.k}` : entry.h;
+  if (!entry.k && seen.has(entry.h)) return false;
+  if (seen.has(key)) return false;
+  seen.add(key);
   return true;
 });

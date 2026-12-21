@@ -176,7 +176,8 @@ function edge(text: string, at: number, dir: 1 | -1) {
 }
 
 function snippet(text: string, q: string) {
-  const i = normalize(text).indexOf(q);
+  const spans = locate(text, q);
+  const i = spans.length ? spans[0][0] : -1;
   if (i < 0) {
     const end = edge(text, 90, 1);
     return text.slice(0, end).trim() + (end < text.length ? '…' : '');
@@ -186,24 +187,49 @@ function snippet(text: string, q: string) {
   return (from > 0 ? '…' : '') + text.slice(from, to).trim() + (to < text.length ? '…' : '');
 }
 
+/* الخريطة بترجّع مكان الكلمة في النص الأصلي: البحث بيشيل التشكيل ويوحّد الحروف،
+   فالمكان في النص المنظّف مش هو المكان في النص المكتوب. */
+function locate(text: string, word: string): [number, number][] {
+  const spans: [number, number][] = [];
+  const raw: number[] = [];
+  let clean = '';
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (/[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/.test(ch)) continue;
+    const mapped = ch.replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه');
+    if (/\s/.test(mapped)) {
+      if (clean.endsWith(' ')) continue;
+      clean += ' ';
+      raw.push(i);
+      continue;
+    }
+    clean += mapped;
+    raw.push(i);
+  }
+  let at = clean.indexOf(word);
+  while (at >= 0) {
+    spans.push([raw[at], raw[Math.min(at + word.length - 1, raw.length - 1)] + 1]);
+    at = clean.indexOf(word, at + word.length);
+  }
+  return spans;
+}
+
 function mark(text: string, q: string) {
   const frag = document.createDocumentFragment();
-  const norm = normalize(text);
-  let at = norm.indexOf(q);
-  if (at < 0) {
+  const spans = locate(text, q);
+  if (!spans.length) {
     frag.appendChild(document.createTextNode(text));
     return frag;
   }
   let cursor = 0;
-  while (at >= 0) {
-    frag.appendChild(document.createTextNode(text.slice(cursor, at)));
+  for (const [from, to] of spans) {
+    if (from > cursor) frag.appendChild(document.createTextNode(text.slice(cursor, from)));
     const m = document.createElement('mark');
-    m.textContent = text.slice(at, at + q.length);
+    m.textContent = text.slice(from, to);
     frag.appendChild(m);
-    cursor = at + q.length;
-    at = norm.indexOf(q, cursor);
+    cursor = to;
   }
-  frag.appendChild(document.createTextNode(text.slice(cursor)));
+  if (cursor < text.length) frag.appendChild(document.createTextNode(text.slice(cursor)));
   return frag;
 }
 
@@ -232,18 +258,22 @@ function render(query: string) {
 
   // مطابقات العنوان/القسم كلها تظهر. مطابقة النص العام بتظهر مرة واحدة لكل صفحة
   // عشان الصفحة الواحدة ما تتكررش بنفس المقتطف أربع مرات.
-  /* وجهة واحدة مرة واحدة، حتى لو أكتر من مدخل طابق */
-  const seenHref = new Set<string>();
-  const shown = hits
-    .map((hit) => hit.item)
-    .filter((item) => (seenHref.has(item.h) ? false : (seenHref.add(item.h), true)));
+  /* كل مطابق بيظهر: لو نفس النص متكرر في أكتر من مكان، بيتعرض كل مرة
+     بمقتطفه هو، عشان الواحد يختار من بينهم. */
+  const shown = hits.map((hit) => hit.item);
 
   emptyEl.hidden = shown.length > 0;
 
   shown.forEach((hit) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.href = BASE + hit.h.replace(/^\//, '');
+    /* الرابط بياخد الكلمة معاه، عشان الوجهة تنوّرها وتوقف عندها */
+    const [targetPath, targetHash] = hit.h.split('#');
+    a.href =
+      BASE +
+      targetPath.replace(/^\//, '') +
+      (query.trim() ? `?q=${encodeURIComponent(query.trim())}` : '') +
+      (targetHash ? `#${targetHash}` : '');
     a.className = 'search__row';
 
     const main = document.createElement('span');
@@ -270,18 +300,71 @@ function render(query: string) {
   });
 }
 
-/* لمّا يوصل من نتيجة بحث: يروح للعنصر نفسه وينوّره لحظة */
-function flashTarget() {
-  const hash = window.location.hash.replace('#', '');
-  if (!hash) return;
-  const el = document.getElementById(hash);
-  if (!el) return;
-  el.classList.add('is-search-hit');
-  window.setTimeout(() => el.classList.remove('is-search-hit'), 2700);
+/* لمّا يوصل من نتيجة بحث: الكلمة نفسها بتتعلّم، والصفحة بتوقف عندها
+   مش عند أول الصفحة. التمرير بيتكرر لحد ما الصفحة تستقر (الصور بتتمدّد). */
+function landFromSearch() {
+  const word = normalize(new URLSearchParams(window.location.search).get('q') || '');
+  const hash = decodeURIComponent(window.location.hash.replace('#', ''));
+  if (!word) return true;
+  const root = (hash && document.getElementById(hash)) || document.querySelector('main');
+  if (!root) return false;
+
+  let hit: HTMLElement | null = root.querySelector('mark.search__land');
+  if (!hit) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || /^(SCRIPT|STYLE|MARK|TEXTAREA)$/.test(parent.tagName)) return NodeFilter.FILTER_REJECT;
+        return normalize(node.nodeValue || '').includes(word) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      },
+    });
+    let node = walker.nextNode() as Text | null;
+    while (node && !hit) {
+      const spans = locate(node.nodeValue || '', word);
+      if (spans.length) {
+        const [from, to] = spans[0];
+        const range = document.createRange();
+        range.setStart(node, from);
+        range.setEnd(node, to);
+        const mark = document.createElement('mark');
+        mark.className = 'search__land';
+        try {
+          range.surroundContents(mark);
+          hit = mark;
+        } catch {
+          hit = null;
+        }
+      }
+      node = walker.nextNode() as Text | null;
+    }
+  }
+  if (!hit) return false;
+
+  const header = document.querySelector('header');
+  const offset = (header instanceof HTMLElement ? header.offsetHeight : 0) + 28;
+  let tries = 0;
+  const settle = () => {
+    const top = hit!.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo(0, Math.max(0, top));
+    if (++tries < 8) window.setTimeout(settle, 220);
+  };
+  settle();
+  hit.classList.add('is-search-land');
+  return true;
 }
-window.addEventListener('hashchange', flashTarget);
-window.addEventListener('load', flashTarget);
-if (document.readyState === 'complete') flashTarget();
+
+/* بعض الصفحات بتبني محتواها بعد التحميل (الأجيال مثلًا)، فالمحاولة بتتكرر
+   لحد ما الكلمة تتلاقى فعلًا، وبعدها بتقف. */
+let landTries = 0;
+const tryLand = () => {
+  if (landFromSearch() || landTries++ > 6) return;
+  window.setTimeout(tryLand, 450);
+};
+window.addEventListener('hashchange', tryLand);
+window.addEventListener('load', tryLand);
+if (document.readyState === 'complete') tryLand();
+/* بعض الصفحات بتبني قائمتها من جديد بعد التحميل، فالعلامة بتتحط تاني لو اتشالت */
+[700, 1600, 3000, 5000].forEach((ms) => window.setTimeout(tryLand, ms));
 
 function openSearch() {
   if (!searchEl) return;

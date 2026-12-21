@@ -5,6 +5,7 @@ import { about } from '../data/about';
 import { work } from '../data/work';
 import { archive } from '../data/archive';
 import { activities, followCards, generations } from '../data/content';
+import { albums, videos } from '../data/media';
 
 /* المفاتيح دي مش كلام بيتقري: مسارات وألوان وأنواع وأرقام. بتتشال من نص البحث. */
 const STRUCTURAL = new Set([
@@ -66,6 +67,10 @@ const bodies: Record<string, string> = {
   '/archive#timeline': body(generations),
   '/archive#identity': body(archive.identity),
   '/archive#impact': body(archive.impact),
+  /* صفوف الأجيال والألبومات والفيديوهات: نص كل مدخل من صفّه هو */
+  ...Object.fromEntries(generations.map((g, i) => [`gen:${i}`, body(g)])),
+  ...Object.fromEntries(albums.map((a, i) => [`alb:${i}`, body(a)])),
+  ...Object.fromEntries(videos.map((v, i) => [`vid:${i}`, body(v)])),
 };
 
 export const GET: APIRoute = () =>
@@ -75,7 +80,7 @@ export const GET: APIRoute = () =>
         t: item.t,
         s: item.s,
         h: item.h,
-        b: bodies[item.h] || '',
+        b: bodies[item.k || item.h] || bodies[item.h] || '',
       })),
     ),
     { headers: { 'content-type': 'application/json; charset=utf-8' } },
