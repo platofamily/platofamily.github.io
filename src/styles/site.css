@@ -3420,4 +3420,4 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .page-head,
 .sec,
 #main > section { scroll-margin-block-start: calc(var(--header-h) + 18px); }
-.grades__pct { text-align: start; }
+.grades__pct { text-align: start; direction: rtl; unicode-bidi: isolate; }
