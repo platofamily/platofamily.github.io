@@ -1606,60 +1606,71 @@ main { padding-block-start: var(--header-h); }
   .pvd__body { max-height: calc(92vh - 168px); }
 }
 
-/* ------------------------- التنقل قبل/بعد ------------------------- */
-/* أربع خانات ثابتة: صفحة قبله/بعده على محور، وقسم قبله/بعده على محور أهدى.
-   الخانة اللي ملهاش وجهة بتفضل في مكانها من غير ما تتشال، فمفيش حاجة بتتحرك. */
-.pagenav { margin-block-start: clamp(34px, 7vw, 70px); border-block-start: 1px solid var(--rule); }
-.pagenav__inner { padding-block: clamp(18px, 3.4vw, 30px); }
-.pagenav__meta {
-  margin: 0 0 clamp(10px, 1.6vw, 16px);
-  text-align: center;
+/* ------------------------- البيجر: انت فين، واللي بعده ------------------------- */
+/* خط واحد بيرسم المسار كله: علامة لكل صفحة، واللي انت واقف عليها مليانة وطويلة.
+   تحته سطر واحد: اللي قبلها، الموضع، واللي بعدها مسمّى بنوعه.
+   آخر الموقع مفيش «اللي بعدها» أصلاً: مفيش لينك ومفيش سهم، جملة ساكنة بس. */
+.pager { margin-block-start: clamp(38px, 7vw, 74px); border-block-start: 1px solid var(--rule); }
+.pager__inner { padding-block: clamp(16px, 3vw, 26px) clamp(20px, 4vw, 34px); }
+.pager__head {
+  display: grid;
+  gap: 10px;
+  margin-block-end: clamp(16px, 3vw, 26px);
+}
+.pager__where {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
   font-size: var(--t-7);
   color: var(--muted);
+}
+.pager__scope { letter-spacing: 0; }
+.pager__count {
+  font-variant-numeric: tabular-nums;
   letter-spacing: .02em;
+  white-space: nowrap;
 }
-.pagenav__meta[hidden] { display: none; }
-.pagenav__axes {
-  display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  gap: 0 clamp(14px, 3vw, 40px);
-  align-items: stretch;
+.pager__rail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  direction: rtl;
 }
-.pagenav__axis { background: var(--rule); width: 1px; }
-.pagenav__axes:has(.pagenav__group--section.is-off) { grid-template-columns: 1fr; }
-.pagenav__axes:has(.pagenav__group--section.is-off) .pagenav__axis { display: none; }
-.pagenav__group {
+.pager__mark {
+  flex: 1 1 0;
+  min-width: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.pager__mark.is-past { background: color-mix(in srgb, var(--ink) 42%, transparent); }
+.pager__mark.is-here {
+  flex: 2.2 1 0;
+  height: 4px;
+  background: var(--ink);
+}
+.pager__steps {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(10px, 2.4vw, 30px);
-  min-width: 0;
+  gap: clamp(14px, 3vw, 40px);
+  align-items: start;
 }
-.pagenav__group--section.is-off { display: none; }
-.pagenav__group--page.is-off { display: none; }
-.pagenav__axes:has(.pagenav__group--page.is-off) { grid-template-columns: 1fr; }
-.pagenav__axes:has(.pagenav__group--page.is-off) .pagenav__axis { display: none; }
-/* على صفحة عامة القسم لوحده هو خطوة التنقل الوحيدة، فبياخد وزن الصفحة */
-.pagenav__group--section.is-sole .pagenav__label { font-size: var(--t-7); opacity: 1; }
-.pagenav__group--section.is-sole .pagenav__title { font-size: var(--t-3); font-weight: 600; color: var(--ink); }
-.pagenav__group--section.is-sole .pagenav__item { padding-block: 14px; }
-/* خانة واحدة بس في الجوز: بتاخد عرض الجوز كله وبتتوسّط، فمفيش فراغ بيقري كإنه ناقص */
-.pagenav__group.is-single { grid-template-columns: 1fr; }
-.pagenav__group.is-single .pagenav__item { justify-items: center; text-align: center; }
-.pagenav__group.is-single .pagenav__item.is-empty { display: none; }
-.pagenav__item {
+.pager__step {
   display: grid;
   gap: 6px;
-  padding: 14px 2px;
-  border: 0;
+  min-width: 0;
+  padding-block: 6px;
   text-decoration: none;
   color: var(--ink);
-  min-width: 0;
 }
-.pagenav__item--prev { justify-items: start; text-align: start; }
-.pagenav__item--next { justify-items: end; text-align: end; }
-.pagenav__item--prev svg { transform: scaleX(-1); }
-.pagenav__item.is-empty { display: none; }
-.pagenav__label {
+.pager__step--next { justify-items: end; text-align: end; }
+.pager__step--back { justify-items: start; text-align: start; }
+.pager__kicker {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -1667,24 +1678,25 @@ main { padding-block-start: var(--header-h); }
   color: var(--muted);
   white-space: nowrap;
 }
-.pagenav__title {
+.pager__arrow { display: inline-block; }
+.pager__arrow--back { transform: scaleX(-1); }
+.pager__title {
   font-family: var(--font-head);
   font-weight: 600;
   font-size: var(--t-3);
   overflow-wrap: anywhere;
 }
-.pagenav__item:hover .pagenav__title { color: var(--accent); }
-/* محور القسم أهدى: أصغر وأخف، مش قائمة تانية */
-.pagenav__group--section .pagenav__label { font-size: calc(var(--t-7) * .92); opacity: .7; }
-.pagenav__group--section .pagenav__title { font-size: calc(var(--t-3) * .82); font-weight: 500; color: var(--muted); }
-.pagenav__group--section .pagenav__item { padding-block: 12px; }
-.pagenav__group--section .pagenav__item:hover .pagenav__title { color: var(--accent); }
-
+a.pager__step:hover .pager__title,
+a.pager__step:focus-visible .pager__title { color: var(--accent); }
+a.pager__step:hover .pager__kicker,
+a.pager__step:focus-visible .pager__kicker { color: var(--accent); }
+/* نهاية المسار: مفيش لينك، مفيش سهم، ولون أهدى — مش دعوة للانتقال */
+.pager__step.is-end { cursor: default; }
+.pager__step.is-end .pager__kicker { opacity: .75; }
 @media (max-width: 560px) {
-  .pagenav__axes { grid-template-columns: 1fr; gap: 12px; }
-  .pagenav__axis { display: none; }
-  .pagenav__group { gap: 10px; }
-  .pagenav__item { padding: 10px 2px; }
+  .pager__steps { grid-template-columns: 1fr; gap: 6px; }
+  .pager__step--next { justify-items: start; text-align: start; }
+  .pager__step { padding-block: 8px; }
 }
 
 /* --------------------------- الرفّ كبطل --------------------------- */
@@ -2357,13 +2369,6 @@ main > :last-child::before {
 .slogan__text { transition: opacity .2s linear, transform .2s linear; }
 
 /* الطريق بيرتّب الأبواب */
-.door:nth-child(1) { order: 1; }
-.door:nth-child(2) { order: 2; }
-.door:nth-child(3) { order: 3; }
-.door:nth-child(4) { order: 4; }
-body[data-path="ask"] .door:nth-child(4) { order: 1; }
-body[data-path="branch"] .door:nth-child(1),
-body[data-path="ask"] .door:nth-child(4) { background: color-mix(in srgb, var(--accent) 9%, transparent); }
 .admin__avatar { position: relative; overflow: hidden; }
 .admin__seal + .ring { display: none; }
 
@@ -2686,12 +2691,12 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 /* ================== مراجعة نهائية: القراءة واللمس ================== */
 
 /* أرضية حجم الخط: مفيش نص تحت 12.5px */
-.pagenav__label, .footer__nav h3, .footer__bottom span, .mosaic__count,
+.footer__nav h3, .footer__bottom span, .mosaic__count,
 .shubab__label, .shelf-hero__label, .nature__label, .num__label, .page-head__kicker, .crumbs li, .crumbs a, .tabs a, .tl__row span, .tl__row b, .fcard__title, .mosaic__title,
 .stage__block-body, .apply__closed, .album-card__count { font-size: var(--t-5); }
 .tl__row span, .tl__row b { font-size: var(--t-5); }
 @media (max-width: 759px) {
-  .pagenav__label, .footer__nav h3, .footer__bottom span, .mosaic__count,
+  .footer__nav h3, .footer__bottom span, .mosaic__count,
   .shubab__label, .sec__more, .book__year, .shelf-hero__label, .nature__label,
   .act__kind, .act__meta span, .num__label, .page-head__kicker, .crumbs li, .crumbs a,
   .subnav__item span, .tabs a, .tl__row span, .tl__row b, .fcard__title, .mosaic__title,
@@ -2703,13 +2708,8 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 
 /* مساحة لمس 44px */
 .crumbs a, .footer__sign-links a, .footer__nav a, .contact__copy,
-.site-header__logo, .site-header__brand, .icon-btn, .tabs a,
-.pagenav__item{ min-height: 44px; }
+.site-header__logo, .site-header__brand, .icon-btn, .tabs a{ min-height: 44px; }
 
-/* المساحة حوالين اللينك مش لينك: الضغط على المحتوى بس.
-   الشكل والمقاس والمسافات زي ما هي، اللي بيتغيّر هو مساحة الضغط. */
-.pagenav__item { pointer-events: none; }
-.pagenav__item > * { pointer-events: auto; }
 .crumbs a, .footer__sign-links a, .contact__copy, .footer__nav a {
   display: inline-flex; align-items: center;
 }
@@ -2786,7 +2786,7 @@ bdi { unicode-bidi: isolate; }
 /* مفيش letter-spacing على العناوين العربية */
 h1:not(.wordmark), h2, h3, h4, .gt__node, .num__label { letter-spacing: normal !important; }
 /* وكل نص عربي تاني: مفيش letter-spacing خالص، موجب أو سالب */
-.bye__ar, .figures__kicker, .figure__value, .door__title, .page-head__kicker, .slogan__by, .album-card__count, .contact__label, .pagenav__meta, .footer__current, .footer__sign-name, .invite__state, .ask__num, .footer__nav-h, .sec__date, .nature__label, .footer__sign-label, .stage__index, .sidebar__brand span, .hero__title, .lin__year, .lin__pass, .lin__base, .gen-frame__note, .shelf__note { letter-spacing: 0 !important; }
+.bye__ar, .figures__kicker, .figure__value, .door__title, .page-head__kicker, .slogan__by, .album-card__count, .contact__label, .footer__current, .footer__sign-name, .invite__state, .ask__num, .footer__nav-h, .sec__date, .nature__label, .footer__sign-label, .stage__index, .sidebar__brand span, .hero__title, .lin__year, .lin__pass, .lin__base, .gen-frame__note, .shelf__note { letter-spacing: 0 !important; }
 /* النص ياخد عرضه كله، مفيش عمود فاضي */
 .prose, .prose p, .prose q, .prose--lead, .prose__first { max-width: none !important; }
 /* كارت الشُّعبة زي باقي الكروت */

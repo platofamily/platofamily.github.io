@@ -1,111 +1,70 @@
 ---
 import Icon from './Icon.astro';
 import { BASE } from '../data/site';
-import {
-  cleanPath,
-  fixedIndexFor,
-  pagerLabels,
-  pagerState,
-  sectionFor,
-  sectionModels,
-  topLevels,
-} from '../data/nav';
+import { arDigits, chainFor, cleanPath, fixedIndexFor, pagerState } from '../data/nav';
 
 const path = cleanPath(Astro.url.pathname, BASE);
-const fixedIndex = fixedIndexFor(path);
-const initial = pagerState(path, fixedIndex);
+const chain = chainFor(path);
+const initial = pagerState(path, fixedIndexFor(path));
 const u = (href: string) => `${BASE}${href.replace(/^\//, '')}`;
-const model = {
-  top: topLevels,
-  sections: sectionModels.map((section) => ({
-    r: section.root,
-    l: section.label,
-    subs: section.subs,
-  })),
-};
-const anyStep = !!(initial.pagePrev || initial.pageNext || initial.secPrev || initial.secNext);
-const secOff = !initial.secPrev && !initial.secNext;
-const pageOff = !initial.pagePrev && !initial.pageNext;
-const slot = (key: 'pagePrev' | 'pageNext' | 'secPrev' | 'secNext', dir: 'prev' | 'next', axis: 'page' | 'section') => ({
-  key,
-  dir,
-  axis,
-  value: initial[key],
-});
-const slots = [
-  slot('pagePrev', 'prev', 'page'),
-  slot('pageNext', 'next', 'page'),
-  slot('secPrev', 'prev', 'section'),
-  slot('secNext', 'next', 'section'),
-];
+
+/* خطوة واحدة لكل اتجاه: أول واحدة موجودة من (صفحة/قسم). */
+const back = initial.pagePrev || initial.secPrev;
+const next = initial.pageNext || initial.secNext;
+const kindOf = (step: typeof back) => (step?.kind === 'section' && step.href !== '/' ? 'القسم' : 'الصفحة');
 ---
 
 {
-  anyStep && (
-    <nav
-      class="pagenav"
-      aria-label="التنقل بين الصفحات"
-      data-pager
-      data-path={path}
-      data-fixed={fixedIndex >= 0 ? String(fixedIndex) : ''}
-      data-model={JSON.stringify(model)}
-    >
-      <div class="wrap pagenav__inner">
-        <p class="pagenav__meta" data-pager-meta hidden={!initial.meta}>
-          {initial.meta}
-        </p>
-        <div class="pagenav__axes">
-          <div class:list={['pagenav__group', 'pagenav__group--page', (!!initial.pagePrev !== !!initial.pageNext) && 'is-single', pageOff && 'is-off']} data-pager-group="page">
-            {slots
-              .filter((s) => s.axis === 'page')
-              .map((s) => {
-                /* الخانة الفاضية مش لينك: عنصر ساكن بدل <a> من غير href */
-                const Slot = s.value ? 'a' : 'span';
-                return (
-                <Slot
-                  class:list={['pagenav__item', `pagenav__item--${s.dir}`, `pagenav__item--${s.key}`, !s.value && 'is-empty']}
-                  href={s.value ? u(s.value.href) : undefined}
-                  data-pager-slot={s.key}
-                  aria-hidden={!s.value}
-                  tabindex={s.value ? 0 : -1}
-                >
-                  <span class="pagenav__label">
-                    {s.dir === 'prev' && <Icon name="arrow" size={14} />}
-                    <span data-pager-label>{pagerLabels[s.axis][s.dir]}</span>
-                    {s.dir === 'next' && <Icon name="arrow" size={14} />}
-                  </span>
-                  <span class="pagenav__title" data-pager-title>{s.value?.title}</span>
-                </Slot>
-                );
-              })}
-          </div>
-          <span class="pagenav__axis" aria-hidden="true" />
-          <div class:list={['pagenav__group', 'pagenav__group--section', secOff && 'is-off', (!!initial.secPrev !== !!initial.secNext) && 'is-single', pageOff && 'is-sole']} data-pager-group="section">
-            {slots
-              .filter((s) => s.axis === 'section')
-              .map((s) => {
-                const Slot = s.value ? 'a' : 'span';
-                return (
-                <Slot
-                  class:list={['pagenav__item', `pagenav__item--${s.dir}`, `pagenav__item--${s.key}`, !s.value && 'is-empty']}
-                  href={s.value ? u(s.value.href) : undefined}
-                  data-pager-slot={s.key}
-                  aria-hidden={!s.value}
-                  tabindex={s.value ? 0 : -1}
-                >
-                  <span class="pagenav__label">
-                    {s.dir === 'prev' && <Icon name="arrow" size={12} />}
-                    <span data-pager-label>{pagerLabels[s.axis][s.dir]}</span>
-                    {s.dir === 'next' && <Icon name="arrow" size={12} />}
-                  </span>
-                  <span class="pagenav__title" data-pager-title>{s.value?.title}</span>
-                </Slot>
-                );
-              })}
-          </div>
+  chain && (
+    <nav class="pager" aria-label="التنقل بين الصفحات" data-pager>
+      <div class="wrap pager__inner">
+        <div class="pager__head">
+          <p class="pager__where">
+            <span class="pager__scope">{chain.title}</span>
+            <span class="pager__count">{arDigits(chain.index + 1)} من {arDigits(chain.total)}</span>
+          </p>
+          <ol class="pager__rail" aria-hidden="true">
+            {chain.items.map((item, i) => (
+              <li
+                class:list={[
+                  'pager__mark',
+                  item.current && 'is-here',
+                  i < chain.index && 'is-past',
+                  i > chain.index && 'is-ahead',
+                ]}
+              />
+            ))}
+          </ol>
+        </div>
+        <div class="pager__steps">
+          {back ? (
+            <a class="pager__step pager__step--back" href={u(back.href)}>
+              <span class="pager__kicker">
+                <Icon name="arrow" size={13} class="pager__arrow pager__arrow--back" />
+                {kindOf(back)} اللي قبلها
+              </span>
+              <span class="pager__title">{back.title}</span>
+            </a>
+          ) : (
+            <span class="pager__step pager__step--back is-end">
+              <span class="pager__kicker">أول صفحة في الموقع</span>
+            </span>
+          )}
+          {next ? (
+            <a class="pager__step pager__step--next" href={u(next.href)}>
+              <span class="pager__kicker">
+                {kindOf(next)} اللي بعدها
+                <Icon name="arrow" size={13} class="pager__arrow" />
+              </span>
+              <span class="pager__title">{next.title}</span>
+            </a>
+          ) : (
+            <span class="pager__step pager__step--next is-end">
+              <span class="pager__kicker">آخر صفحة في الموقع</span>
+            </span>
+          )}
         </div>
       </div>
     </nav>
   )
 }
-

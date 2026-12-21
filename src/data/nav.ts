@@ -307,3 +307,36 @@ export function pagerState(path: string, activeIndex: number): PagerState {
 
   return { level: 'sub', meta, pagePrev, pageNext, secPrev, secNext };
 }
+
+/* المسار اللي انت ماشي فيه: صفحات القسم اللي انت جوّاه (أو الأقسام الرئيسية لو انت برّه).
+   ده اللي بيترسم كعلامات في البيجر، ورقم الموضع بيتحسب منه. */
+export type Chain = {
+  title: string;
+  items: { href: string; label: string; current: boolean }[];
+  index: number;
+  total: number;
+};
+
+export function chainFor(path: string): Chain | null {
+  const key = (v: string) => v.replace(/\/$/, '') || '/';
+  const section = sectionFor(path);
+  if (section) {
+    const fixed = section.subs.filter((sub) => !sub.hash && sub.href.startsWith('/'));
+    const items = [{ href: section.root, label: section.label }, ...fixed];
+    const index = items.findIndex((item) => key(item.href.split('#')[0]) === key(path));
+    return {
+      title: section.label,
+      items: items.map((item, i) => ({ ...item, current: i === index })),
+      index: index < 0 ? 0 : index,
+      total: items.length,
+    };
+  }
+  const index = topLevels.findIndex((entry) => key(entry.href) === key(path));
+  if (index < 0) return null;
+  return {
+    title: pageName('/', 'الرئيسية'),
+    items: topLevels.map((entry, i) => ({ ...entry, current: i === index })),
+    index,
+    total: topLevels.length,
+  };
+}
