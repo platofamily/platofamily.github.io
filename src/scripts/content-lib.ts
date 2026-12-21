@@ -1,7 +1,7 @@
 /* محتوى قابل للتعديل: طبقة تجاوزات تُطبَّق على النصوص وقت العرض، من غير أي سيرفر. */
 
 export const CONTENT_KEY = 'plato-content';
-const SKIP = '#preloader, .search, .sidebar, #site-header, dialog, .skip-link, .theme-toast, script, style';
+const SKIP = '#preloader, .search, dialog, .skip-link, .theme-toast, script, style';
 const SEL = 'p, h1, h2, h3, h4, li, blockquote, figcaption, span, b, strong, a, button, label, small, em, i, td, th';
 
 export type Editable = { key: string; value: string; el: HTMLElement; group: string; label: string };
@@ -114,8 +114,11 @@ export function collectEditable(root: Element, prefix: string, page = ''): Edita
     const parts = [near && near !== group ? near : group, rowName, type].filter(Boolean);
     const label = parts.join(' — ');
     const raw = prefix + pathOf(el, root);
+    /* القائمة والهيدر والدوك في كل صفحة: بيتعدّلوا مرة واحدة ويطبقوا على
+       كل الصفحات، مش صفحة صفحة. */
+    const scope = el.closest('.sidebar, #site-header, .dock') ? '*' : page;
     el.dataset.editUnit = '1';
-    out.push({ key: page ? `${page}|${raw}` : raw, value, el, group, label });
+    out.push({ key: scope ? `${scope}|${raw}` : raw, value, el, group, label });
   });
   return out;
 }
@@ -186,12 +189,16 @@ export async function applyContent() {
     const res = await fetch(`${b}data/site.json`, { cache: 'no-cache' });
     if (res.ok) {
       const data = await res.json();
-      const published = data && data.pageText && data.pageText[page];
+      const all = (data && data.pageText) || {};
+      const shared = all['*'];
+      const published = all[page];
+      if (shared && typeof shared === 'object') applyMap(shared as Record<string, string>, '*');
       if (published && typeof published === 'object') applyMap(published as Record<string, string>, page);
     }
   } catch {
     /* مفيش شبكة: النص الأصلي بيفضل */
   }
   applyMap(readLocal(), page);
+  applyMap(readLocal(), '*');
 }
 
