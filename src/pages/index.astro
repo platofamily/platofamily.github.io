@@ -11,11 +11,11 @@ const sections: SectionDef[] = MODEL.home;
 ---
 
 <Base preloader description="إحنا مش مجرد أسرة طلابية. إحنا PLATO.">
-  <PathDialog />
-
   <div class="home-figures">
     {sections.filter((x) => x.type === 'numbers').map((section) => <Section section={section} />)}
   </div>
+
+  <PathDialog />
 
   <div class="home-top">
     {sections.filter((x) => x.type === 'hero').map((section) => <Section section={section} />)}
