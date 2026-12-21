@@ -59,12 +59,11 @@ const rows = [
               <th scope="row" data-label="التقدير">{r.grade}</th>
               <td class="grades__letter" data-label="التقدير في الشهادة" lang="en" dir="ltr">{r.letter}</td>
               <td class="grades__num" data-label="الرقم في الشهادة" lang="en" dir="ltr">{r.points}</td>
-              <td class="grades__pct" data-label="النسبة المئوية">
+              <td class="grades__pct" data-label="النسبة المئوية" data-digits="latin">
                 {(() => {
                   const m = r.pct.match(/^([0-9]+):([0-9]+)%$/);
                   if (!m) return r.pct;
-                  const ar = (v) => v.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
-                  return `من ${ar(m[2])}٪ إلى ${ar(m[1])}٪`;
+                  return `من ${m[2]}٪ إلى ${m[1]}٪`;
                 })()}
               </td>
             </tr>

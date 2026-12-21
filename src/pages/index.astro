@@ -13,11 +13,13 @@ const sections: SectionDef[] = MODEL.home;
 <Base preloader description="إحنا مش مجرد أسرة طلابية. إحنا PLATO.">
   <PathDialog />
 
-  {sections.filter((x) => x.type === 'hero').map((section) => <Section section={section} />)}
+  <div class="home-top">
+    {sections.filter((x) => x.type === 'hero').map((section) => <Section section={section} />)}
 
-  {sections.filter((x) => x.type === 'pullLines').map((section) => <Section section={section} />)}
+    {sections.filter((x) => x.type === 'pullLines').map((section) => <Section section={section} />)}
 
-  {sections.filter((x) => x.type === 'browseCta').map((section) => <Section section={section} />)}
+    {sections.filter((x) => x.type === 'browseCta').map((section) => <Section section={section} />)}
+  </div>
 
   {sections.filter((x) => x.type === 'numbers').map((section) => <Section section={section} />)}
 

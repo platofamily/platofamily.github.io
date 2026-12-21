@@ -22,7 +22,7 @@ const TOK = /<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]*>|[^<]+/gi;
 
 // النص المعلَّم lang="en" بيفضل زي ما هو: زي «الرقم في الشهادة» في جدول التقديرات،
 // الرقم مكتوب في الشهادة نفسها باللاتيني، وبالأرقام العربي-هندية بيبقى نقط مش رقم.
-const HOLD = /<([a-z][a-z0-9]*)[^>]*\blang="en"[^>]*>[\s\S]*?<\/\1>/gi;
+const HOLD = /<([a-z][a-z0-9]*)[^>]*(?:\blang="en"|\bdata-digits="latin")[^>]*>[\s\S]*?<\/\1>/gi;
 
 const walk = (dir) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

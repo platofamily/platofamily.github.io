@@ -103,6 +103,7 @@ export const navSections: NavSection[] = [
 export const bottomBar = [
   { label: 'القائمة', href: '#menu', icon: 'menu' },
   { label: 'الرئيسية', href: '/', icon: 'home' },
+  { label: 'ميديا PLATO', href: '/archive/media', icon: 'media' },
   { label: 'اتعرف علينا', href: '/about', icon: 'who' },
   { label: 'بنعمل ايه', href: '/work', icon: 'work' },
   { label: 'خليك معانا', href: '/join', icon: 'join' },
