@@ -184,9 +184,11 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   position: relative;
   z-index: 3;
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   justify-items: center;
-  gap: clamp(6px, 1.2vh, 12px);
-  padding: clamp(20px, 4vh, 44px) clamp(16px, 5vw, 56px) clamp(26px, 5vh, 50px);
+  align-content: stretch;
+  gap: 0;
+  padding: clamp(6px, 1.2vh, 14px) clamp(16px, 5vw, 56px) clamp(22px, 4vh, 44px);
 }
 
 /* العدّاد جنب الساعة، بيقرأ كإنه عدّادها */
@@ -194,8 +196,8 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 /* ---------- العدّ التايبوغرافي: رقم + قوس شعري + χρόνος ---------- */
 .pl__cd {
   position: relative;
-  width: clamp(96px, 9.5vw, 118px);
-  height: clamp(96px, 9.5vw, 118px);
+  width: clamp(64px, min(9.5vw, 13vh), 118px);
+  height: clamp(64px, min(9.5vw, 13vh), 118px);
   display: grid;
   place-items: center;
   flex: 0 0 auto;
@@ -431,13 +433,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 }
 
 /* العدّاد مرفوع لنص المسافة بين اللوكاب فوقه والسطر اللي تحته */
-.pl__dial { margin-block-start: -39px; }
-@media (max-width: 700px) {
-  .pl__dial { margin-block-start: -126px; }
-}
-@media (max-width: 420px) {
-  .pl__dial { margin-block-start: -114px; }
-}
+.pl__dial { place-self: center; margin: 0; }
 
 /* سطر الحاشية تحت بلاطة الدخول: صغير وهادي، مش ذهبي ومش عنوان رابع */
 .pl__note {
