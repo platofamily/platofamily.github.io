@@ -167,6 +167,26 @@ export const sectionModels: SectionModel[] = navSections
       }),
   }));
 
+/* الأقسام كلها بترتيب القائمة، بما فيها اللي مدخلها مرساة (زي «القيادات والأجيال»).
+   السلسلة بتمشي عليها، بس بتتخطى أي وجهة على نفس الصفحة اللي انت واقف عليها. */
+export const pagerSections: SectionModel[] = navSections.map((section, index) => {
+  const known = sectionModels.find((model) => model.root === section.href);
+  if (known) return known;
+  const numbered = navSections.filter((x) => !UNNUMBERED.includes(x.href));
+  return {
+    root: section.href,
+    label: UNNUMBERED.includes(section.href)
+      ? pageName(section.href, section.label)
+      : `${arNum(numbered.indexOf(section) + 1)} ${pageName(section.href, section.label)}`,
+    subs: section.children
+      .filter((child) => !child.href.startsWith('http'))
+      .map((child) => {
+        const [, hash = ''] = child.href.split('#');
+        return { href: child.href, hash: hash ? `#${hash}` : '', label: sectionMenuLabel(child.href, child.label) };
+      }),
+  };
+});
+
 export const topLevels: { href: string; label: string }[] = [
   { href: '/', label: pageName('/', 'الرئيسية') },
   ...sectionModels.map((section) => ({ href: section.root, label: section.label })),
@@ -238,9 +258,21 @@ export function pagerState(path: string, activeIndex: number): PagerState {
     return { level: 'top', meta, pagePrev, pageNext, secPrev, secNext };
   }
 
-  const sIndex = sectionModels.findIndex((entry) => entry.root === section.root);
-  const prevSection = sIndex > 0 ? sectionModels[sIndex - 1] : null;
-  const nextSection = sIndex >= 0 && sIndex < sectionModels.length - 1 ? sectionModels[sIndex + 1] : null;
+  const here = key(path.split('#')[0] || '/');
+  const pageOfRoot = (root: string) => key(root.split('#')[0] || '/');
+  const sIndex = pagerSections.findIndex((entry) => entry.root === section.root);
+  const prevSection = (() => {
+    for (let j = sIndex - 1; j >= 0; j -= 1) {
+      if (pageOfRoot(pagerSections[j].root) !== here) return pagerSections[j];
+    }
+    return null;
+  })();
+  const nextSection = (() => {
+    for (let j = sIndex + 1; j < pagerSections.length; j += 1) {
+      if (pageOfRoot(pagerSections[j].root) !== here) return pagerSections[j];
+    }
+    return null;
+  })();
   /* المراسي مش صفحات: السلسلة بتمشي على الصفحات اللي ليها مسار بس */
   const fixed = section.subs.filter((sub) => !sub.hash && sub.href.startsWith('/'));
   const isRoot = key(path) === key(section.root);
