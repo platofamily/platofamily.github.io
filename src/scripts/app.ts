@@ -86,14 +86,9 @@ if (dockEl) {
       const target = e.target as HTMLElement | null;
       const item = target?.closest('.dock__item') as HTMLElement | null;
       if (!item) return;
-      /* رد محسوس: اهتزاز لو الجهاز بيدعمه، وضغطة ظاهرة في كل الأحوال */
+      /* رد بصري خفيف بس — الاهتزاز محصور في زرار الدخول INTRA */
       item.classList.add('is-press');
       window.setTimeout(() => item.classList.remove('is-press'), 160);
-      try {
-        if (typeof navigator.vibrate === 'function') navigator.vibrate(12);
-      } catch {
-        /* المتصفح رافض أو مش مدعوم */
-      }
     },
     { passive: true },
   );

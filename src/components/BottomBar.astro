@@ -39,13 +39,10 @@ const target = (href: string) => BASE + href.replace(/^\//, '');
 <script>
   /* نقرة خفيفة في اليد على كل زرار في الشريط السفلي */
   document.querySelectorAll('#dock .dock__item').forEach((item) => {
-    item.addEventListener('pointerdown', () => {
-      try {
-        navigator.vibrate?.(18);
-      } catch {
-        /* الجهاز مش بيدعم الاهتزاز */
-      }
-    });
+    /* مفيش اهتزاز هنا: التأثير بصري بس. الاهتزاز محصور في زرار الدخول INTRA */
+    item.addEventListener('pointerdown', () => item.classList.add('is-pressed'));
+    item.addEventListener('pointerup', () => item.classList.remove('is-pressed'));
+    item.addEventListener('pointercancel', () => item.classList.remove('is-pressed'));
   });
 
   /* أيقونات بس بعد ما الصفحة تتسكرول */

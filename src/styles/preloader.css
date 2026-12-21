@@ -198,13 +198,13 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 /* ---------- العدّ التايبوغرافي: رقم + قوس شعري + χρόνος ---------- */
 .pl__cd {
   position: relative;
-  width: clamp(64px, min(9.5vw, 13vh), 118px);
-  height: clamp(64px, min(9.5vw, 13vh), 118px);
+  width: clamp(74px, min(11vw, 15vh), 136px);
+  height: clamp(74px, min(11vw, 15vh), 136px);
   display: grid;
   place-items: center;
   flex: 0 0 auto;
   color: var(--gold);
-  --cd-size: clamp(2.2rem, 3.6vw, 2.75rem);
+  --cd-size: clamp(2.5rem, 4.1vw, 3.1rem);
 }
 .pl__cd-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pl__cd-arc circle {
