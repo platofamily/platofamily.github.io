@@ -1643,7 +1643,7 @@ main { padding-block-start: var(--header-h); }
 .pagenav__item--prev { justify-items: start; text-align: start; }
 .pagenav__item--next { justify-items: end; text-align: end; }
 .pagenav__item--prev svg { transform: scaleX(-1); }
-.pagenav__item.is-empty { visibility: hidden; pointer-events: none; }
+.pagenav__item.is-empty { display: none; }
 .pagenav__label {
   display: inline-flex;
   align-items: center;
@@ -3601,8 +3601,11 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 }
 .lin__row.is-pass .lin__person b { text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--red) 55%, transparent); }
 @media (max-width: 759px) {
-  .lin__row { grid-template-columns: 14px minmax(0, 1fr) minmax(0, 1fr); }
-  .lin__pass { inset-inline-end: auto; inset-inline-start: 0; inset-block-start: -2px; }
+  .lin__row { grid-template-columns: 14px minmax(0, 1fr); row-gap: 4px; }
+  .lin__year, .lin__person { grid-column: 2; }
+  .lin__person small { font-size: var(--t-7); }
+  .lin__pass { position: static; grid-column: 2; justify-self: start; padding: 0; background: none; }
+  .lin__base { inset-inline-end: auto; inset-inline-start: 0; }
 }
 
 /* الأساس: أقدم جيل مش آخر سطر، هو اللي الخط كله قايم عليه */
