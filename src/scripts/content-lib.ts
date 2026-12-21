@@ -1,7 +1,7 @@
 /* محتوى قابل للتعديل: طبقة تجاوزات تُطبَّق على النصوص وقت العرض، من غير أي سيرفر. */
 
 export const CONTENT_KEY = 'plato-content';
-const SKIP = '#preloader, .search, .sidebar, .dock, #site-header, dialog, .skip-link, .theme-toast, .footer__nav, .footer__sign, script, style';
+const SKIP = '#preloader, .search, .sidebar, #site-header, dialog, .skip-link, .theme-toast, script, style';
 const SEL = 'p, h1, h2, h3, h4, li, blockquote, figcaption, span, b, strong, a, button, label, small, em, i, td, th';
 
 export type Editable = { key: string; value: string; el: HTMLElement; group: string; label: string };
@@ -73,7 +73,27 @@ export function collectEditable(root: Element, prefix: string): Editable[] {
     }
     const type = TYPE_LABEL[el.tagName.toLowerCase()] || 'نص';
     const near = headingNear(el, groupEl);
-    const label = near && near !== group ? `${near} — ${type}` : type;
+    /* اسم الصف اللي العنصر جواه: اسم المقرر في الأجيال، اسم الحكيم في الحكماء،
+       وعنوان العمود في الجداول. من غير كده كل حقل بيبقى «نص» ومش معروف لمين. */
+    const rowEl = el.closest('li, tr, article, .sages__card, .card, figure');
+    let rowName = '';
+    if (rowEl) {
+      const mark = rowEl.querySelector('b, strong, h3, h4');
+      const text = mark ? (mark.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      const own = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (text && text !== own) rowName = text.slice(0, 30);
+    }
+    if (!rowName && el.tagName.toLowerCase() === 'td') {
+      const row = el.closest('tr');
+      const table = el.closest('table');
+      if (row && table) {
+        const idx = Array.prototype.indexOf.call(row.children, el);
+        const head = table.querySelectorAll('thead th')[idx];
+        if (head) rowName = (head.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+      }
+    }
+    const parts = [near && near !== group ? near : group, rowName, type].filter(Boolean);
+    const label = parts.join(' — ');
     out.push({ key: prefix + pathOf(el, root), value, el, group, label });
   });
   return out;
