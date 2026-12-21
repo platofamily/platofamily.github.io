@@ -102,9 +102,9 @@ export const navSections: NavSection[] = [
 // الشريط السفلي: القائمة مفصولة بصرياً، وبعدها عناصر التنقل بالترتيب.
 export const bottomBar = [
   { label: 'القائمة', href: '#menu', icon: 'menu' },
+  { label: 'الرئيسية', href: '/', icon: 'home' },
   { label: 'اتعرف علينا', href: '/about', icon: 'who' },
   { label: 'بنعمل ايه', href: '/work', icon: 'work' },
-  { label: 'الأرشيف', href: '/archive', icon: 'archive' },
   { label: 'خليك معانا', href: '/join', icon: 'join' },
 ];
 
