@@ -282,7 +282,6 @@ html[data-theme="night"] .dock__inner {
 .sidebar__link:hover { color: var(--red); }
 [data-theme="night"] .sidebar__link:hover { color: var(--accent); }
 
-.sidebar__sub--deep { margin-inline-start: 12px; padding-inline-start: 8px; border-inline-start: 1px solid color-mix(in srgb, #17140f 12%, transparent); }
 .sidebar__sub {
   list-style: none;
   margin-block: 0 6px;
@@ -3677,4 +3676,54 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   letter-spacing: 0;
   color: var(--ink);
   text-align: center;
+}
+/* الضغط على اللوجو بيلفّه حول محوره ويرجع — حركة واحدة، من غير تنقل ومن غير اهتزاز. */
+.brandtop__flip {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  perspective: 900px;
+  -webkit-tap-highlight-color: transparent;
+}
+.brandtop__flip:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 8px; }
+.brandtop__face {
+  display: inline-block;
+  transform-style: preserve-3d;
+  transition: transform .62s cubic-bezier(.22,.68,.2,1);
+}
+.brandtop__flip.is-flipped .brandtop__face { transform: rotateY(360deg); }
+@media (prefers-reduced-motion: reduce) {
+  .brandtop__face { transition: none; }
+}
+/* مكان الفيديو: النسبة محجوزة من الأول، فالصفحة مش هتتحرك لما الفيديو ينزل. */
+.videoslot {
+  width: min(100%, 980px);
+  margin: clamp(6px, 2vw, 18px) auto clamp(18px, 5vw, 46px);
+  padding-inline: clamp(16px, 5vw, 40px);
+  aspect-ratio: 16 / 9;
+  max-height: 46vh;
+}
+.videoslot--reserved { background: none; }
+.videoslot__player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: #000;
+  object-fit: cover;
+}
+
+/* PLATO جوّه اسم في الدوك أو القائمة: نفس مقاس النص حواليه، ومش بيمنع اللف */
+.dock__label .wordmark,
+.sidebar__link .wordmark,
+.sidebar__sub .wordmark {
+  font-size: inherit;
+  letter-spacing: 0;
+  white-space: normal;
+  display: inline;
 }

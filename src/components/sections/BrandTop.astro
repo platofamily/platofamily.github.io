@@ -1,9 +1,30 @@
 ---
-/* اللوجو لوحده فوق الصفحة، عايم على الورق: مفيش إطار ولا خلفية ولا صورة. */
+/* اللوجو لوحده فوق الصفحة، عايم على الورق: مفيش إطار ولا خلفية ولا صورة.
+   مش لينك: الضغط بيلفّه ٣٦٠ درجة ويرجع مكانه، مفيش تنقل ولا اهتزاز. */
 type Props = { label?: string };
 const { label = 'PLATO' } = Astro.props;
 ---
 
 <section class="brandtop" aria-label="PLATO">
-  <h1 class="brandtop__mark wordmark">{label}</h1>
+  <h1 class="brandtop__mark wordmark">
+    <button type="button" class="brandtop__flip" aria-label="PLATO">
+      <span class="brandtop__face">{label}</span>
+    </button>
+  </h1>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.brandtop__flip').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (el.classList.contains('is-flipped')) return;
+      el.classList.add('is-flipped');
+      const face = el.querySelector('.brandtop__face');
+      const done = () => {
+        el.classList.remove('is-flipped');
+        face?.removeEventListener('transitionend', done);
+      };
+      face?.addEventListener('transitionend', done);
+      window.setTimeout(done, 900);
+    });
+  });
+</script>

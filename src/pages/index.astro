@@ -2,8 +2,10 @@
 import Base from '../layouts/Base.astro';
 import ShareButton from '../components/ShareButton.astro';
 import Section from '../components/Section.astro';
+import VideoSlot from '../components/sections/VideoSlot.astro';
 import { followCards } from '../data/content';
 import { MODEL } from '../data/model';
+import { video } from '../data/site';
 import type { Section as SectionDef } from '../data/sections';
 
 const sections: SectionDef[] = MODEL.home;
@@ -12,11 +14,13 @@ const sections: SectionDef[] = MODEL.home;
 <Base preloader description="إحنا مش مجرد أسرة طلابية. إحنا PLATO.">
   {sections.filter((x) => x.type === 'brandTop').map((section) => <Section section={section} />)}
 
+  <VideoSlot url={video?.url} poster={video?.poster} />
+
+  {sections.filter((x) => x.type === 'pullLines').map((section) => <Section section={section} />)}
+
   <div class="home-figures">
     {sections.filter((x) => x.type === 'numbers').map((section) => <Section section={section} />)}
   </div>
-
-  {sections.filter((x) => x.type === 'pullLines').map((section) => <Section section={section} />)}
 
   {sections.filter((x) => x.type === 'sages').map((section) => <Section section={section} />)}
 

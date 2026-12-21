@@ -39,19 +39,7 @@ export const sections: NavSection[] = [
     children: [
       { label: 'الاسم والحكاية', href: '/about#name' },
       { label: 'إحنا مين', href: '/about#who' },
-      {
-        label: 'بنعمل إيه',
-        href: '/work',
-        children: [
-          { label: 'الندوات العلمية', href: '/work#seminars' },
-          { label: 'تنظيم الامتحانات', href: '/work#exams' },
-          { label: 'الورش التدريبية', href: '/work#workshops' },
-          { label: 'التعاون مع اتحاد الطلاب والكليات', href: '/work#union' },
-          { label: 'الرحلات', href: '/work#trips' },
-          { label: 'الإيفنتات', href: '/work#events' },
-          { label: 'إفطار الفلاسفة السنوي', href: '/work#iftar' },
-        ],
-      },
+      { label: 'بنعمل إيه', href: '/work' },
       { label: 'النظام الإداري', href: '/about#system' },
       { label: 'طموحنا', href: '/about#ambition' },
       { label: 'واعدنا من أول يوم لحد التخرج', href: '/about#promise' },
@@ -178,5 +166,23 @@ export const season = {
   applicationsOpen: false,
   closesAt: null as string | null,
 };
+
+/* فيديو الصفحة الرئيسية: المكان محجوز من دلوقتي، فلو الفيديو نزل الصفحة مش هتتحرك.
+   البيانات في site.json → video: { url, poster } */
+const readVideo = (): { url: string; poster?: string } | null => {
+  try {
+    const file = path.join(process.cwd(), 'public', 'data', 'site.json');
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const v = data && data.video;
+    if (v && typeof v.url === 'string' && v.url.trim()) {
+      return { url: v.url.trim(), poster: typeof v.poster === 'string' ? v.poster : undefined };
+    }
+  } catch {
+    /* مفيش ملف: مفيش فيديو */
+  }
+  return null;
+};
+
+export const video = readVideo();
 
 export const buildDate = new Date();

@@ -73,17 +73,6 @@ const arNum = (n: number) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
                           <>{part}{k < all.length - 1 && <span class="wordmark">PLATO</span>}</>
                         ))}
                       </a>
-                      {c.children && c.children.length > 0 && (
-                        <ul class="sidebar__sub sidebar__sub--deep">
-                          {c.children.map((g) => (
-                            <li>
-                              <a class={isLeaf(g.href) ? 'is-current' : ''} href={u(g.href)}>
-                                {sectionMenuLabel(g.href, g.label)}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
                     </li>
                   );
                 })}

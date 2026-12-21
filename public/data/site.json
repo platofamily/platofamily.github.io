@@ -216,13 +216,7 @@
     "*|s:div1/nav1/div5/ul1/li6/a0": "تواصل مع مقرر الأسرة",
     "*|s:div2/button0/span1": "الإدارة",
     "*|s:div2/button1/span2": "تبديل الثيم",
-    "*|s:div2/button2/span1": "خروج",
-    "*|d:div0/button0/span1": "القائمة",
-    "*|d:div0/a2/span1": "الرئيسية",
-    "*|d:div0/a3/span1": "إحنا مين",
-    "*|d:div0/a4/span1": "بنعمل إيه",
-    "*|d:div0/a5/span1": "ميديا PLATO",
-    "*|d:div0/a6/span1": "خليك معانا وكون جزء من أسرتنا"
+    "*|s:div2/button2/span1": "خروج"
   },
   "apply": {
     "state": "closed",
@@ -309,37 +303,7 @@
         },
         {
           "label": "بنعمل إيه",
-          "href": "/work",
-          "children": [
-            {
-              "label": "الندوات العلمية",
-              "href": "/work#seminars"
-            },
-            {
-              "label": "تنظيم الامتحانات",
-              "href": "/work#exams"
-            },
-            {
-              "label": "الورش التدريبية",
-              "href": "/work#workshops"
-            },
-            {
-              "label": "التعاون مع اتحاد الطلاب والكليات",
-              "href": "/work#union"
-            },
-            {
-              "label": "الرحلات",
-              "href": "/work#trips"
-            },
-            {
-              "label": "الإيفنتات",
-              "href": "/work#events"
-            },
-            {
-              "label": "إفطار الفلاسفة السنوي",
-              "href": "/work#iftar"
-            }
-          ]
+          "href": "/work"
         },
         {
           "label": "النظام الإداري",

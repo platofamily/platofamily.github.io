@@ -22,20 +22,12 @@ const isCurrent = (href: string) => {
         {item.href === '#menu' ? (
           <button class="dock__item" type="button" data-sidebar-open aria-label={dockName(item.href, item.label)}>
             <Icon name={item.icon} size={20} />
-            <span class="dock__label">
-              {brand(dockName(item.href, item.label)).map((part, k, all) => (
-                <>{part}{k < all.length - 1 && <span class="wordmark">PLATO</span>}</>
-              ))}
-            </span>
+            <span class="dock__label">{dockName(item.href, item.label)}</span>
           </button>
         ) : (
           <a class="dock__item" href={target(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
             <Icon name={item.icon} size={20} />
-            <span class="dock__label">
-              {brand(dockName(item.href, item.label)).map((part, k, all) => (
-                <>{part}{k < all.length - 1 && <span class="wordmark">PLATO</span>}</>
-              ))}
-            </span>
+            <span class="dock__label">{dockName(item.href, item.label)}</span>
           </a>
         )}
         </>
