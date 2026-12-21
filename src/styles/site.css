@@ -3303,6 +3303,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   white-space: nowrap;
 }
 .grades__pct { color: var(--ink); }
+.grades__pct-a, .grades__pct-b { white-space: nowrap; }
 .grades__table th:first-child, .grades__table td:first-child { width: 32%; }
 .grades__table th:nth-child(2), .grades__table td:nth-child(2) { width: 11%; }
 .grades__table th:nth-child(3), .grades__table td:nth-child(3) { width: 27%; }
@@ -3313,11 +3314,10 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   .grades__table { font-size: 12px; }
   .grades__table th, .grades__table td { padding: 9px 6px; }
   .grades__letter, .grades__num { font-size: 12px; }
-  .grades__table th:first-child, .grades__table td:first-child { width: 29%; }
-  .grades__table th:nth-child(2), .grades__table td:nth-child(2) { width: 10%; }
-  .grades__table th:nth-child(3), .grades__table td:nth-child(3) { width: 24%; }
-  .grades__table th:nth-child(4), .grades__table td:nth-child(4) { width: 37%; }
-  .grades__pct { white-space: nowrap; }
+  .grades__table th:first-child, .grades__table td:first-child { width: 32%; }
+  .grades__table th:nth-child(2), .grades__table td:nth-child(2) { width: 11%; }
+  .grades__table th:nth-child(3), .grades__table td:nth-child(3) { width: 25%; }
+  .grades__table th:nth-child(4), .grades__table td:nth-child(4) { width: 32%; }
 }
 /* زرار «ابدأ التصفح في الموقع» تحت المقولات */
 .browse-cta { display: flex; justify-content: center; padding-block: clamp(14px, 2.4vh, 22px) 0; }

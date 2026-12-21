@@ -63,7 +63,13 @@ const rows = [
                 {(() => {
                   const m = r.pct.match(/^([0-9]+):([0-9]+)%$/);
                   if (!m) return r.pct;
-                  return `من ${m[2]}٪ إلى ${m[1]}٪`;
+                  /* مجموعتين مش بيتكسروا: السطر بيتقسم بينهم بس، مش جوه الرقم */
+                  return (
+                    <>
+                      <span class="grades__pct-a">{`من ${m[2]}٪`}</span>{' '}
+                      <span class="grades__pct-b">{`إلى ${m[1]}٪`}</span>
+                    </>
+                  );
                 })()}
               </td>
             </tr>
