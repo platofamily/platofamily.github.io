@@ -1821,8 +1821,6 @@ a.mosaic__card--link:focus-visible { outline: 2px solid color-mix(in srgb, var(-
 .shubab__label { margin: 6px 0 0; font-size: var(--t-7); color: var(--accent); }
 .shubab__nature { margin: 0; font-size: var(--t-5); line-height: 1.95; color: var(--ink-2); }
 .shubab__work { margin: 0; padding-inline-start: 18px; display: grid; gap: 5px; font-size: var(--t-5); line-height: 1.7; color: var(--ink-2); }
-.shubab__more { margin-block-start: 4px; font-size: var(--t-6); color: var(--accent); text-decoration: none; border-block-end: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); justify-self: start; padding-block-end: 2px; }
-.shubab__more:hover { color: var(--ink); }
 
 @media (min-width: 860px) {
   .shubab { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
@@ -1918,7 +1916,9 @@ html.js .reveal.is-in { opacity: 1; }
   .site-header__logo { min-width: 44px; justify-content: center; }
   .icon-btn { width: 44px; height: 44px; }
   
-  .tabs a, .shubab__more, .footer__nav a, .subnav__item, .admin__tabs button {
+  
+  
+  .tabs a, .footer__nav a, .admin__tabs button {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -2077,7 +2077,7 @@ main > :last-child::before {
 }
 @media (max-width: 759px) {
   .hero__art { max-height: 240px; aspect-ratio: 16 / 10; }
-  .act__thumb, .mosaic__cover, .fcard__cover { max-height: 240px; }
+   .mosaic__cover, .fcard__cover { max-height: 240px; }
   /* على الموبايل: آخر صف في الملصق لازم يخلص فوق الكارت الثابت */
   body[data-path] .hero__art { max-width: 280px; margin-inline: auto; }
   body[data-path] .hero__inner { row-gap: 14px; }
@@ -2416,7 +2416,6 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 .flow__ph { aspect-ratio: 4 / 3; }
 .flow__ph:nth-child(3n + 2) { aspect-ratio: 3 / 4; }
 .flow__ph:nth-child(5n) { aspect-ratio: 1 / 1; }
-.shubab__mark svg { width: 34px; height: 34px; opacity: .9; }
 
 /* الفوتر: مساحة للشريط السفلي */
 .footer { padding-block-end: calc(120px + env(safe-area-inset-bottom, 0px)); }
@@ -2637,15 +2636,15 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
   .hero__inner { row-gap: 10px; }
   .hero__cta { margin-block-start: 2px; }
 
+
+
 }
 
 /* ================== مراجعة نهائية: القراءة واللمس ================== */
 
 /* أرضية حجم الخط: مفيش نص تحت 12.5px */
 .pagenav__label, .footer__nav h3, .footer__bottom span, .mosaic__count,
-.shubab__label, .shelf-hero__label, .nature__label,
-.act__kind, .act__meta span, .num__label, .page-head__kicker, .crumbs li, .crumbs a,
-.subnav__item span, .tabs a, .tl__row span, .tl__row b, .fcard__title, .mosaic__title,
+.shubab__label, .shelf-hero__label, .nature__label, .num__label, .page-head__kicker, .crumbs li, .crumbs a, .tabs a, .tl__row span, .tl__row b, .fcard__title, .mosaic__title,
 .stage__block-body, .apply__closed, .album-card__count { font-size: var(--t-5); }
 .tl__row span, .tl__row b { font-size: var(--t-5); }
 @media (max-width: 759px) {
@@ -2655,12 +2654,14 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
   .subnav__item span, .tabs a, .tl__row span, .tl__row b, .fcard__title, .mosaic__title,
   .stage__block-body, .apply__closed, .album-card__count { font-size: var(--t-5); }
 
+
+
 }
 
 /* مساحة لمس 44px */
 .crumbs a, .footer__sign-links a, .footer__nav a, .contact__copy,
-.site-header__logo, .site-header__brand, .icon-btn, .tabs a, .subnav__item,
-.pagenav__item, .shubab__more { min-height: 44px; }
+.site-header__logo, .site-header__brand, .icon-btn, .tabs a,
+.pagenav__item{ min-height: 44px; }
 
 /* المساحة حوالين اللينك مش لينك: الضغط على المحتوى بس.
    الشكل والمقاس والمسافات زي ما هي، اللي بيتغيّر هو مساحة الضغط. */
@@ -2904,8 +2905,6 @@ body.is-preview { padding-block-start: 34px; }
 .pv .card h3 { margin: 0; font-family: var(--font-head); font-size: var(--t-5); }
 .pv .stage { border-block-end: 1px solid var(--rule-soft); padding-block: 16px; }
 .pv .contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-
-.preview-bar--static { position: static; }
 
 /* لوحة الإدارة: محرّر الألبومات (الإيفنتات) */
 .albe { display: grid; gap: 18px; }
