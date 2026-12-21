@@ -166,12 +166,24 @@ function loadIndex() {
   return indexPromise;
 }
 
+/* المقتطف بيتقطع عند حد كلمة: مفيش كلمة بتطلع نصين */
+function edge(text: string, at: number, dir: 1 | -1) {
+  if (at <= 0) return 0;
+  if (at >= text.length) return text.length;
+  const stop = dir === 1 ? Math.min(text.length, at + 24) : Math.max(0, at - 24);
+  for (let i = at; i !== stop; i += dir) if (text[i] === ' ') return i;
+  return at;
+}
+
 function snippet(text: string, q: string) {
   const i = normalize(text).indexOf(q);
-  if (i < 0) return text.slice(0, 90);
-  const from = Math.max(0, i - 34);
-  const to = Math.min(text.length, i + q.length + 56);
-  return (from > 0 ? '…' : '') + text.slice(from, to) + (to < text.length ? '…' : '');
+  if (i < 0) {
+    const end = edge(text, 90, 1);
+    return text.slice(0, end).trim() + (end < text.length ? '…' : '');
+  }
+  const from = edge(text, Math.max(0, i - 34), -1);
+  const to = edge(text, Math.min(text.length, i + q.length + 56), 1);
+  return (from > 0 ? '…' : '') + text.slice(from, to).trim() + (to < text.length ? '…' : '');
 }
 
 function mark(text: string, q: string) {

@@ -34,14 +34,26 @@ const body = (v: unknown) => collect(v).join(' ').slice(0, 1400);
 
 const workSection = (id: string) => work.sections.find((s) => (s as { id: string }).id === id);
 
+/* كل مدخل بياخد نصه هو بس. المدخل العام للصفحة مكانه النص اللي فوق الأقسام،
+   ومش بينسخ نص الأقسام، وإلا المدخل العام والمدخل المرساة يطلعوا بنفس المقتطف. */
+const pageLevel = (o: Record<string, unknown>, children: string[]) =>
+  Object.fromEntries(Object.entries(o).filter(([k]) => !children.includes(k)));
+
 const bodies: Record<string, string> = {
   '/': body({ followCards }),
-  '/philosophy': body(philosophy),
+  '/philosophy': body({ introTitle: philosophy.introTitle }),
   '/philosophy#general': body(philosophy.sections[0]),
   '/philosophy#science': body(philosophy.sections[1]),
   '/philosophy#politics': body(philosophy.sections[2]),
-  '/about': body(about),
-  '/work': body(work),
+  '/philosophy#nature': body({ line: philosophy.introLine }),
+  '/philosophy#system': body({ note: philosophy.note }),
+  '/about': body(pageLevel(about, ['sections'])),
+  '/about#name': body(about.sections[0]),
+  '/about#who': body(about.sections[1]),
+  '/about#system': body(about.sections[2]),
+  '/about#ambition': body(about.sections[3]),
+  '/about#promise': body(about.sections[4]),
+  '/work': body({ intro: work.intro }),
   '/work#activities': body(activities),
   '/work#seminars': body(workSection('seminars')),
   '/work#workshops': body(workSection('workshops')),
@@ -49,7 +61,8 @@ const bodies: Record<string, string> = {
   '/work#trips': body(workSection('trips')),
   '/work#events': body(workSection('events')),
   '/work#iftar': body(workSection('iftar')),
-  '/archive': body(archive),
+  '/archive': body(pageLevel(archive, ['identity', 'impact'])),
+  '/archive#shelf': body(archive.leadership),
   '/archive#timeline': body(generations),
   '/archive#identity': body(archive.identity),
   '/archive#impact': body(archive.impact),
@@ -62,7 +75,7 @@ export const GET: APIRoute = () =>
         t: item.t,
         s: item.s,
         h: item.h,
-        b: bodies[item.h] || bodies[item.h.split('#')[0]] || '',
+        b: bodies[item.h] || '',
       })),
     ),
     { headers: { 'content-type': 'application/json; charset=utf-8' } },
