@@ -255,5 +255,171 @@
         "/philosophy/sages"
       ]
     }
-  }
+  },
+  "nav": [
+    {
+      "label": "قسم الفلسفة",
+      "href": "/philosophy",
+      "children": [
+        {
+          "label": "الحكماء السبعة",
+          "href": "/philosophy/sages"
+        },
+        {
+          "label": "اعرف القسم اللي يناسبك",
+          "href": "/philosophy#matcher"
+        },
+        {
+          "label": "طبيعة الدراسة",
+          "href": "/philosophy#nature"
+        },
+        {
+          "label": "نظام الدراسة والتشعب",
+          "href": "/philosophy#system"
+        },
+        {
+          "label": "الشُّعبة العامة",
+          "href": "/philosophy#general"
+        },
+        {
+          "label": "شُعبة تاريخ العلوم وفلسفتها",
+          "href": "/philosophy#science"
+        },
+        {
+          "label": "شُعبة فلسفة السياسة",
+          "href": "/philosophy#politics"
+        },
+        {
+          "label": "حساب التقديرات والـGPA",
+          "href": "/philosophy#grades"
+        }
+      ]
+    },
+    {
+      "label": "اتعرف علينا",
+      "href": "/about",
+      "children": [
+        {
+          "label": "الاسم والحكاية",
+          "href": "/about#name"
+        },
+        {
+          "label": "إحنا مين",
+          "href": "/about#who"
+        },
+        {
+          "label": "بنعمل إيه",
+          "href": "/work",
+          "children": [
+            {
+              "label": "الندوات العلمية",
+              "href": "/work#seminars"
+            },
+            {
+              "label": "تنظيم الامتحانات",
+              "href": "/work#exams"
+            },
+            {
+              "label": "الورش التدريبية",
+              "href": "/work#workshops"
+            },
+            {
+              "label": "التعاون مع اتحاد الطلاب والكليات",
+              "href": "/work#union"
+            },
+            {
+              "label": "الرحلات",
+              "href": "/work#trips"
+            },
+            {
+              "label": "الإيفنتات",
+              "href": "/work#events"
+            },
+            {
+              "label": "إفطار الفلاسفة السنوي",
+              "href": "/work#iftar"
+            }
+          ]
+        },
+        {
+          "label": "النظام الإداري",
+          "href": "/about#system"
+        },
+        {
+          "label": "طموحنا",
+          "href": "/about#ambition"
+        },
+        {
+          "label": "وعدنا: من أول يوم لحد التخرج",
+          "href": "/about#promise"
+        }
+      ]
+    },
+    {
+      "label": "القيادات والأجيال",
+      "href": "/archive#shelf",
+      "children": [
+        {
+          "label": "القيادة الحالية",
+          "href": "/archive#shelf"
+        },
+        {
+          "label": "القيادات السابقة والأجيال",
+          "href": "/archive#timeline"
+        }
+      ]
+    },
+    {
+      "label": "أرشيف PLATO",
+      "href": "/archive",
+      "children": [
+        {
+          "label": "هويتنا",
+          "href": "/archive#identity"
+        },
+        {
+          "label": "أثرنا في القسم",
+          "href": "/archive#impact"
+        },
+        {
+          "label": "ميديا PLATO",
+          "href": "/archive/media"
+        }
+      ]
+    },
+    {
+      "label": "خليك معانا وكون جزء من أسرتنا",
+      "href": "/join",
+      "children": [
+        {
+          "label": "الصفحة الرسمية للأسرة",
+          "href": "https://facebook.com/profile.php?id=61555999348153"
+        },
+        {
+          "label": "جروب المستوى الأول",
+          "href": "https://facebook.com/groups/861883486916900"
+        },
+        {
+          "label": "جروب المستوى الثاني",
+          "href": "https://facebook.com/groups/1067812702210021"
+        },
+        {
+          "label": "جروب المستوى الثالث",
+          "href": "https://facebook.com/groups/844581291197090"
+        },
+        {
+          "label": "جروب المستوى الرابع",
+          "href": "https://facebook.com/groups/6992914364093530"
+        },
+        {
+          "label": "التقديمات لأسرة PLATO",
+          "href": "/apply"
+        },
+        {
+          "label": "تواصل مع مقرر الأسرة",
+          "href": "/join/contact"
+        }
+      ]
+    }
+  ]
 }

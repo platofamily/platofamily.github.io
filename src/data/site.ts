@@ -122,14 +122,32 @@ const orderBy = <T>(items: T[], keyOf: (item: T) => string, order?: string[]): T
 
 const navOrder = readNavOrder();
 
-export const navSections: NavSection[] = orderBy(
-  [...sections.slice(0, archiveAt), leadershipNav, ...sections.slice(archiveAt)],
-  (section) => section.href,
-  navOrder.sections,
-).map((section) => ({
-  ...section,
-  children: orderBy(section.children, (child) => child.href, (navOrder.children || {})[section.href]),
-}));
+/* الهيكل كله من ملف البيانات: الأقسام وأسماؤها وترتيبها وترتيب ما تحتها.
+   الكود هنا fallback بس لو الملف مافيهوش هيكل. */
+const readNavTree = (): NavSection[] | null => {
+  try {
+    const file = path.join(process.cwd(), 'public', 'data', 'site.json');
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const tree = data && data.nav;
+    if (!Array.isArray(tree) || !tree.length) return null;
+    return tree as NavSection[];
+  } catch {
+    return null;
+  }
+};
+
+const tree = readNavTree();
+
+export const navSections: NavSection[] = tree
+  ? tree
+  : orderBy(
+      [...sections.slice(0, archiveAt), leadershipNav, ...sections.slice(archiveAt)],
+      (section) => section.href,
+      navOrder.sections,
+    ).map((section) => ({
+      ...section,
+      children: orderBy(section.children, (child) => child.href, (navOrder.children || {})[section.href]),
+    }));
 
 // الشريط السفلي: القائمة مفصولة بصرياً، وبعدها عناصر التنقل بالترتيب.
 export const bottomBar = [
