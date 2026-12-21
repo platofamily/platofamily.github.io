@@ -100,10 +100,12 @@ html[data-theme="night"] .site-header__wordmark { filter: brightness(0) invert(1
 }
 .dock__inner {
   pointer-events: auto;
-  display: flex;
-  align-items: stretch;
+  /* صف واحد للأيقونات وصف واحد للنص، الاتنين مشتركين بين الستة:
+     كل الأيقونات على خط واحد، والنص بيلف تحتها وبينزل لتحت. */
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
   width: min(100%, 560px);
-  justify-content: space-between;
   gap: 2px;
   padding: 6px;
   border-radius: 16px;
@@ -118,12 +120,11 @@ html[data-theme="night"] .dock__inner {
 }
 .dock__item {
   /* أعمدة متساوية: كل عنصر بياخد نفس المساحة، فمفيش عنصر بيدخل في التاني */
-  flex: 1 1 0;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-rows: auto auto;
+  justify-items: center;
+  align-content: start;
   gap: 3px;
   padding: 6px 2px 5px;
   border: 0;
@@ -148,6 +149,11 @@ html[data-theme="night"] .dock__inner {
   word-break: normal;
   text-align: center;
   hyphens: none;
+}
+/* الصفوف مشتركة: أيقونة على خط واحد للستة، والنص كله بيبدأ من نفس السطر */
+@supports (grid-template-rows: subgrid) {
+  .dock__inner { grid-template-rows: auto auto; }
+  .dock__item { grid-template-rows: subgrid; grid-row: span 2; }
 }
 @media (max-width: 359px) { .dock__label { font-size: 8.5px; } }
 @media (min-width: 760px) { .dock__label { font-size: 11.5px; } }
@@ -3705,14 +3711,12 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   width: min(100%, 980px);
   margin: clamp(6px, 2vw, 18px) auto clamp(18px, 5vw, 46px);
   padding-inline: clamp(16px, 5vw, 40px);
-  aspect-ratio: 16 / 9;
-  max-height: 46vh;
 }
-.videoslot--reserved { background: none; }
 .videoslot__player {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: 16px;
   background: #000;
   object-fit: cover;

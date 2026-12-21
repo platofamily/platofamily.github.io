@@ -1,13 +1,15 @@
 ---
-/* مكان الفيديو: المساحة محجوزة بنسبة ثابتة، فالفيديو لما ينزل مفيش حاجة بتتحرك. */
+/* مكان الفيديو. مفيش مساحة محجوزة من غير فيديو: الصفحة بتطول مرة واحدة لما الفيديو ينزل. */
 type Props = { url?: string | null; poster?: string | null };
 const { url = null, poster = null } = Astro.props;
 ---
 
-<section class={url ? 'videoslot' : 'videoslot videoslot--reserved'} aria-label={url ? 'فيديو' : undefined} aria-hidden={url ? undefined : 'true'}>
-  {url && (
-    <video class="videoslot__player" controls preload="metadata" playsinline poster={poster || undefined}>
-      <source src={url} />
-    </video>
-  )}
-</section>
+{
+  url && (
+    <section class="videoslot" aria-label="فيديو">
+      <video class="videoslot__player" controls preload="metadata" playsinline poster={poster || undefined}>
+        <source src={url} />
+      </video>
+    </section>
+  )
+}
