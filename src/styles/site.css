@@ -3569,7 +3569,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 }
 
 /* ------------------- خط الأجيال: السكة والتسليم ------------------- */
-.lin { position: relative; max-width: 940px; }
+.lin { position: relative; max-width: 940px; margin-inline: auto; }
 .lin::before {
   content: "";
   position: absolute;
