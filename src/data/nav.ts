@@ -12,7 +12,7 @@ export const pages: Record<string, PageInfo> = {
   '/archive/media': { title: 'ميديا PLATO', section: 'أرشيف PLATO', sectionHref: '/archive' },
   '/join': { title: 'خليك معانا', section: 'خليك معانا', sectionHref: '/join' },
   '/join/contact': { title: 'تواصل مع مقرر الأسرة', section: 'خليك معانا', sectionHref: '/join' },
-  '/apply': { title: 'التقديمات', section: 'خليك معانا', sectionHref: '/join' },
+  '/apply': { title: 'التقديمات لأسرة PLATO', section: 'خليك معانا', sectionHref: '/join' },
   '/404': { title: 'الصفحة مش موجودة' },
 };
 

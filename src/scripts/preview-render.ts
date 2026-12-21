@@ -112,7 +112,7 @@ export const PREVIEW_LABELS: Record<string, string> = {
   archive: 'أرشيف PLATO',
   media: 'ميديا PLATO',
   join: 'خليك معانا',
-  apply: 'التقديمات',
+  apply: 'التقديمات لأسرة PLATO',
 };
 
 export function readPreviewModel(): Record<string, Sec[]> | null {

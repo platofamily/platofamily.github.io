@@ -136,9 +136,9 @@ const applySections: SectionDef[] = [
   {
     id: 'apply',
     type: 'applyBlock',
-    title: 'التقديمات',
+    title: 'التقديمات لأسرة PLATO',
     line: 'جاهز تبدأ رحلتك معانا؟ استنى مواعيد فتح التقديم لأسرة PLATO قريبًا.',
-    shareTitle: 'التقديمات',
+    shareTitle: 'التقديمات لأسرة PLATO',
     open: season.applicationsOpen,
     closedText: 'التقديم واقف دلوقتي.',
   },

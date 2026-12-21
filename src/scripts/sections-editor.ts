@@ -11,7 +11,7 @@ const PAGE_LABEL: Record<string, string> = {
   archive: 'أرشيف PLATO',
   media: 'ميديا PLATO',
   join: 'خليك معانا',
-  apply: 'التقديمات',
+  apply: 'التقديمات لأسرة PLATO',
 };
 
 const TYPE_LABEL: Record<string, string> = {
