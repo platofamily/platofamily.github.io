@@ -67,7 +67,7 @@ export const sections: NavSection[] = [
     ],
   },
   {
-    label: 'خليك معانا',
+    label: 'خليك معانا وكون جزء من أسرتنا',
     href: '/join',
     children: [
       { label: 'الصفحة الرسمية للأسرة', href: links.facebookPage },
@@ -84,7 +84,7 @@ export const sections: NavSection[] = [
 // «القيادات»: عنصر تنقل مستقل بيوصل لبلوك القيادة اللي موجود في الأرشيف
 // (القيادة الحالية + القيادات والأجيال). مفيش صفحة جديدة ومفيش نص جديد.
 export const leadershipNav: NavSection = {
-  label: 'القيادات',
+  label: 'القيادات والأجيال',
   href: '/archive#shelf',
   children: [
     { label: 'القيادة الحالية', href: '/archive#shelf' },
