@@ -27,6 +27,21 @@ const rows = [
       <span class="rule" aria-hidden="true" />
     </div>
 
+    <div class="gpa-calc">
+      <label class="gpa-calc__label" for="gpa-input">احسب الـGPA بتاعك</label>
+      <input
+        class="gpa-calc__input"
+        id="gpa-input"
+        type="text"
+        inputmode="decimal"
+        dir="ltr"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="3,33"
+        aria-describedby="gpa-out"
+      />
+      <p class="gpa-calc__out" id="gpa-out" aria-live="polite"></p>
+    </div>
     <div class="grades" role="region" aria-label={heading} tabindex="0">
       <table class="grades__table">
         <thead>
@@ -57,21 +72,6 @@ const rows = [
       </table>
     </div>
 
-    <div class="gpa-calc">
-      <label class="gpa-calc__label" for="gpa-input">احسب الـGPA بتاعك</label>
-      <input
-        class="gpa-calc__input"
-        id="gpa-input"
-        type="text"
-        inputmode="decimal"
-        dir="ltr"
-        autocomplete="off"
-        spellcheck="false"
-        placeholder="3,33"
-        aria-describedby="gpa-out"
-      />
-      <p class="gpa-calc__out" id="gpa-out" aria-live="polite"></p>
-    </div>
 
     <script>
       const input = document.getElementById('gpa-input') as HTMLInputElement | null;
