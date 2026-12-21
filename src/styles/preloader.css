@@ -452,3 +452,29 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   opacity: .58;
 }
 html[data-theme="night"] .pl__note { opacity: .7; }
+
+/* ============ ثلاثة معالجات لبلوك النقش، للاختيار بينها ============ */
+.pl__quote { display: grid; justify-items: center; }
+.pl__quote-text--gr { margin: 0; }
+
+/* أ — نقش كلاسيكي: يوناني صغير فوق، «اعرف نفسك» هو البطل، بند صغير تحته */
+html[data-pl-style="a"] .pl__quote { gap: 0; }
+html[data-pl-style="a"] .pl__quote-text--gr { font-size: clamp(1.25rem, 2.4vw, 1.85rem); opacity: .62; letter-spacing: .06em; }
+html[data-pl-style="a"] .pl__quote-tr { margin-block-start: clamp(10px, 1.8vh, 18px); font-size: clamp(2.05rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+html[data-pl-style="a"] .pl__quote-by { margin-block-start: clamp(12px, 2vh, 20px); font-size: .72rem; letter-spacing: .22em; text-transform: none; opacity: .5; }
+html[data-pl-style="a"] .pl__note { margin-block-start: clamp(14px, 2.2vh, 22px); max-width: 38ch; font-size: .68rem; line-height: 1.8; opacity: .46; }
+
+/* ب — تحريري: محاذاة بداية، خط فاصل رفيع بين اليوناني والعربي */
+html[data-pl-style="b"] .pl__quote { justify-items: stretch; text-align: start; max-width: 44ch; margin-inline: auto; padding-inline: clamp(18px, 5vw, 40px); }
+html[data-pl-style="b"] .pl__quote-text--gr { font-size: clamp(1.15rem, 2vw, 1.6rem); opacity: .55; letter-spacing: .04em; }
+html[data-pl-style="b"] .pl__quote-tr { margin-block-start: clamp(8px, 1.4vh, 14px); padding-block-start: clamp(8px, 1.4vh, 14px); border-block-start: 1px solid rgba(51, 39, 15, .18); font-size: clamp(1.9rem, 4.4vw, 3.1rem); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
+html[data-pl-style="b"] .pl__quote-by { margin-block-start: clamp(8px, 1.2vh, 12px); font-size: .7rem; letter-spacing: .16em; opacity: .48; }
+html[data-pl-style="b"] .pl__note { margin-block-start: clamp(10px, 1.6vh, 16px); max-width: none; text-align: start; font-size: .66rem; line-height: 1.75; opacity: .42; }
+html[data-theme="night"][data-pl-style="b"] .pl__quote-tr { border-block-start-color: rgba(243, 238, 228, .22); }
+
+/* ج — متدرّج: يوناني عريض التتبيع، البطل كبير جداً، البند داخل سطر واحد رفيع */
+html[data-pl-style="c"] .pl__quote { gap: 0; }
+html[data-pl-style="c"] .pl__quote-text--gr { font-size: clamp(1.1rem, 2.1vw, 1.55rem); letter-spacing: .32em; opacity: .5; }
+html[data-pl-style="c"] .pl__quote-tr { margin-block-start: clamp(6px, 1vh, 10px); font-size: clamp(2.3rem, 5.8vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
+html[data-pl-style="c"] .pl__quote-by { margin-block-start: clamp(10px, 1.6vh, 16px); font-size: .64rem; letter-spacing: .3em; opacity: .55; }
+html[data-pl-style="c"] .pl__note { margin-block-start: clamp(16px, 2.4vh, 24px); max-width: 34ch; font-size: .64rem; line-height: 1.85; opacity: .4; }
