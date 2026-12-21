@@ -3422,25 +3422,22 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 #main > section { scroll-margin-block-start: calc(var(--header-h) + 18px); }
 .grades__pct { text-align: start; }
 @media (max-width: 700px) {
-  .sec--grades .grades { overflow-x: visible; }
-  .grades__table { min-width: 0; width: 100%; }
+  .sec--grades .grades { overflow: visible; border: 0; background: none; }
+  .grades__table { display: block; width: 100%; min-width: 0; }
   .grades__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .grades__table, .grades__table tbody, .grades__table tr, .grades__table th, .grades__table td { display: block; width: auto; }
+  .grades__table tbody { display: block; width: 100%; }
   .grades__table tr {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
     width: 100%;
-    gap: 6px 12px;
+    box-sizing: border-box;
     padding: 12px 14px;
     border-block-end: 1px solid var(--rule-soft);
   }
   .grades__table tr:last-child { border-block-end: 0; }
-  .grades__table th, .grades__table td { padding: 0; border: 0; }
-  .grades__table tbody th {
-    grid-column: 1 / -1;
-    font-size: var(--t-5);
-    font-weight: 600;
-  }
+  .grades__table th, .grades__table td { flex: 1 1 40%; min-width: 0; padding: 0; border: 0; }
+  .grades__table tbody th { flex: 1 1 100%; font-size: var(--t-5); font-weight: 600; }
   .grades__table td::before {
     content: attr(data-label);
     display: block;
