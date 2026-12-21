@@ -56,8 +56,16 @@
           "href": "/philosophy"
         },
         {
+          "title": "اتعرف علينا",
+          "href": "/about"
+        },
+        {
           "title": "بنعمل ايه",
           "href": "/work"
+        },
+        {
+          "title": "القيادات",
+          "href": "/archive#shelf"
         },
         {
           "title": "أرشيف PLATO",
@@ -65,8 +73,11 @@
         },
         {
           "title": "خليك معانا",
-          "href": "/join",
-          "join": true
+          "href": "/join"
+        },
+        {
+          "title": "تواصل مع مقرر الأسرة",
+          "href": "/join/contact"
         }
       ]
     }

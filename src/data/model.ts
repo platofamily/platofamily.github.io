@@ -202,9 +202,12 @@ const homeSections: SectionDef[] = [
     label: 'أقسام الموقع',
     doors: [
       { title: 'قسم الفلسفة', href: '/philosophy' },
+      { title: 'اتعرف علينا', href: '/about' },
       { title: 'بنعمل ايه', href: '/work' },
+      { title: 'القيادات', href: '/archive#shelf' },
       { title: 'أرشيف PLATO', href: '/archive' },
       { title: 'خليك معانا', href: '/join', join: true },
+      { title: 'تواصل مع مقرر الأسرة', href: '/join/contact' },
     ],
   },
 ];
