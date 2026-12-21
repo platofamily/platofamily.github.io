@@ -249,7 +249,17 @@ export function pagerState(path: string, activeIndex: number): PagerState {
   if (isRoot) {
     if (fixed.length) pageNext = stepOf('page', fixed[0].href, fixed[0].label);
     else if (nextSection) secNext = stepOf('section', nextSection.root, nextSection.label);
-    if (prevSection) secPrev = stepOf('section', prevSection.root, prevSection.label);
+    /* الرجوع لآخر صفحة في القسم اللي قبله، ولو مفيش، لجذر القسم.
+       وأول قسم بيرجع للرئيسية، مش بيفضل من غير رجوع. */
+    if (prevSection) {
+      const prevFixed = prevSection.subs.filter((sub) => !sub.hash && sub.href.startsWith('/'));
+      const last = prevFixed[prevFixed.length - 1];
+      secPrev = last
+        ? stepOf('page', last.href, last.label)
+        : stepOf('section', prevSection.root, prevSection.label);
+    } else if (sIndex === 0) {
+      secPrev = stepOf('section', '/', pageName('/', 'الرئيسية'));
+    }
     return { level: 'sub', meta, pagePrev, pageNext, secPrev, secNext };
   }
 
