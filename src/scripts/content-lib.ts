@@ -197,8 +197,24 @@ export async function applyContent() {
     if (res.ok) {
       const data = await res.json();
       const all = (data && data.pageText) || {};
-      const shared = all['*'];
-      const published = all[page];
+      /* تعديلات الصفحات اللي اتكتبت في خريطة النصوص (مفاتيحها «/صفحة|مفتاح»)
+         بتتطبق برضه، مش بس اللي في pageText. */
+      const legacy = (data && data.text) || {};
+      const split: Record<string, Record<string, string>> = {};
+      Object.keys(legacy).forEach((key) => {
+        const bar = key.indexOf('|');
+        if (bar <= 0 || !key.startsWith('/') && !key.startsWith('*')) return;
+        const pageKey = key.slice(0, bar);
+        const field = key.slice(bar + 1);
+        if (!field) return;
+        split[pageKey] = { ...(split[pageKey] || {}), [field]: legacy[key] };
+      });
+      const merged: Record<string, Record<string, string>> = { ...all };
+      Object.keys(split).forEach((pageKey) => {
+        merged[pageKey] = { ...(split[pageKey] || {}), ...(merged[pageKey] || {}) };
+      });
+      const shared = merged['*'];
+      const published = merged[page];
       if (shared && typeof shared === 'object') applyMap(shared as Record<string, string>, '*');
       if (published && typeof published === 'object') applyMap(published as Record<string, string>, page);
     }
