@@ -1,0 +1,18 @@
+---
+/* سطر واحد بيودّي على صفحة تانية: السطر كله هو اللينك، ومساحة اللمس ٤٤px. */
+import Icon from '../Icon.astro';
+import { BASE } from '../../data/site';
+
+type Props = { label: string; href: string };
+const { label, href } = Astro.props;
+const u = (p: string) => (p.startsWith('http') ? p : `${BASE}${p.replace(/^\//, '')}`);
+---
+
+<section class="sec sec--flush linkline">
+  <div class="wrap">
+    <a class="linkline__a" href={u(href)}>
+      <span class="linkline__label">{label}</span>
+      <Icon name="arrow" size={20} cls="linkline__arrow" />
+    </a>
+  </div>
+</section>

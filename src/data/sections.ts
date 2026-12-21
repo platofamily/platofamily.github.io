@@ -15,6 +15,7 @@ type Common = { id: string; heading?: string; flush?: boolean; back?: BackLink; 
 export type Section =
   | (Common & { type: 'cardGrid'; cards: Card[] })
   | (Common & { type: 'contactList'; items: ContactItem[] })
+  | (Common & { type: 'linkLine'; label: string; href: string })
   | (Common & { type: 'applyBlock'; title: string; line: string; shareTitle: string; open: boolean; closedText: string })
   | (Common & { type: 'farewellBlock'; text: string; shareTitle: string; back: BackLink })
   | (Common & { type: 'slogan'; sloganId: string })

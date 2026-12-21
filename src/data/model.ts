@@ -122,13 +122,10 @@ const joinSections: SectionDef[] = [
   { id: 'page', type: 'cardGrid', anchor: 'page', flush: true, cards: followCards.map((c, i) => ({ ...c, image: [covers.page, ...covers.levels][i] ?? covers.page })) },
   {
     id: 'contact',
-    type: 'contactList',
+    type: 'linkLine',
     anchor: 'contact',
-    heading: 'تواصل مع مقرر الأسرة',
-    items: [
-      { label: 'واتساب', value: '+20 127 457 4555', href: 'https://wa.me/201274574555', ltr: true, copy: '+201274574555', icon: 'whatsapp' },
-      { label: 'فيسبوك', value: 'شهد وليد', href: 'https://facebook.com/shahd.walid.911062', icon: 'facebook' },
-    ],
+    label: 'تواصل مع مقرر الأسرة',
+    href: '/join/contact/',
   },
 ];
 

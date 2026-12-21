@@ -824,26 +824,10 @@
     },
     {
       "id": "contact",
-      "type": "contactList",
+      "type": "linkLine",
       "anchor": "contact",
-      "heading": "تواصل مع مقرر الأسرة",
-      "items": [
-        {
-          "label": "واتساب",
-          "value": "+20 127 457 4555",
-          "href": "https://wa.me/201274574555",
-          "ltr": true,
-          "copy": "+201274574555",
-          "icon": "whatsapp"
-        },
-        {
-          "label": "فيسبوك",
-          "value": "شهد وليد",
-          "href": "https://facebook.com/shahd.walid.911062",
-          "icon": "facebook"
-        }
-      ],
-      "menuLabel": ""
+      "label": "تواصل مع مقرر الأسرة",
+      "href": "/join/contact/"
     }
   ],
   "apply": [

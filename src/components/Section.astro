@@ -1,6 +1,7 @@
 ---
 import CardGrid from './sections/CardGrid.astro';
 import ContactList from './sections/ContactList.astro';
+import LinkLine from './sections/LinkLine.astro';
 import ApplyBlock from './sections/ApplyBlock.astro';
 import FarewellBlock from './sections/FarewellBlock.astro';
 import SloganBlock from './sections/SloganBlock.astro';
@@ -34,6 +35,7 @@ const { section } = Astro.props;
 
 {section.type === 'cardGrid' && <CardGrid {...section} id={section.anchor} />}
 {section.type === 'contactList' && <ContactList {...section} id={section.anchor} />}
+{section.type === 'linkLine' && <LinkLine {...section} />}
 {section.type === 'applyBlock' && <ApplyBlock {...section} />}
 {section.type === 'farewellBlock' && <FarewellBlock {...section} />}
 {section.type === 'slogan' && <SloganBlock {...section} />}

@@ -708,6 +708,12 @@ main { padding-block-start: var(--header-h); }
   overflow: hidden;
 }
 .figures__inner { display: grid; gap: clamp(20px, 3.4vw, 38px); }
+/* الليل: الشريط الغامق كان بيغرق في خلفية غامقة. بياخد سطح أفتح درجة وحد أوضح،
+   فبيفضل شريط مقصود زي النهار. */
+[data-theme="night"] .figures {
+  background: var(--paper-2);
+  border-block-color: color-mix(in srgb, var(--ink) 20%, transparent);
+}
 .figures__head { display: flex; align-items: center; gap: 14px; }
 .figures__kicker {
   font-family: var(--font-head);
@@ -1289,6 +1295,26 @@ main { padding-block-start: var(--header-h); }
 
 .contact__label { font-size: var(--t-7); color: var(--muted); letter-spacing: .04em; }
 .contact__value { font-family: var(--font-head); font-weight: 600; font-size: var(--t-5); }
+
+/* سطر واحد بيودّي على صفحة: اللينك كله، ومساحة اللمس ٤٤px */
+.linkline { padding-block: clamp(10px, 2.4vw, 18px); }
+.linkline__a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 2px;
+  border-block: 1px solid var(--rule);
+  text-decoration: none;
+  color: inherit;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: var(--t-4);
+}
+.linkline__a:hover .linkline__arrow, .linkline__a:focus-visible .linkline__arrow { color: var(--accent); transform: translateX(-4px); }
+.linkline__arrow { color: var(--muted); transition: transform .25s var(--ease), color .25s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .linkline__arrow { transition: none; } }
 
 /* --------------------------- التقديمات --------------------------- */
 .apply {
