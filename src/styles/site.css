@@ -3206,6 +3206,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .gpa-calc__label { font-size: var(--t-6); font-weight: 700; color: var(--ink); }
 .gpa-calc__input {
   width: min(320px, 100%);
+  text-align: right;
   font-family: var(--font-body);
   font-size: var(--t-4);
   font-variant-numeric: tabular-nums;
@@ -3218,8 +3219,6 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .gpa-calc__input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* التلميح جوه الخانة: عربي زي الصفحة، والخانة نفسها بتفضل LTR للأرقام */
 .gpa-calc__input::placeholder {
-  direction: rtl;
-  text-align: right;
   color: color-mix(in srgb, var(--ink) 45%, transparent);
   font-size: var(--t-6);
 }

@@ -17,6 +17,9 @@ const rows = [
   { grade: 'راسب', letter: 'F', points: '0.000', pct: 'أقل من 50%' },
   { grade: 'راسب', letter: '(F)', points: '0.000', pct: 'أقل من 30% في الامتحان النهائي' },
 ];
+
+/* تلميح الخانة بكلامه، والمعزولات بتحافظ على ترتيب «GPA» و«4.00» جوه جملة عربية */
+const gpaHint = 'اكتب الـ \u2067GPA\u2069 بتاعك من \u20664.00\u2069';
 ---
 
 <section class="sec sec--grades" id={anchor}>
@@ -34,10 +37,10 @@ const rows = [
         id="gpa-input"
         type="text"
         inputmode="decimal"
-        dir="ltr"
+        dir="rtl"
         autocomplete="off"
         spellcheck="false"
-        placeholder="اكتب الـ GPA بتاعك من 4.00"
+        placeholder={gpaHint}
         aria-describedby="gpa-out"
       />
       <p class="gpa-calc__out" id="gpa-out" aria-live="polite"></p>
