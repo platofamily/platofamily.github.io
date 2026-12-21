@@ -12,7 +12,6 @@ type Stage = {
 type Props = { stages: Stage[] };
 const { stages } = Astro.props;
 const tones = ['red', 'gray', 'gold', 'gray', 'red', 'gold'];
-const nums = ['٠١', '٠٢', '٠٣', '٠٤', '٠٥', '٠٦'];
 ---
 
 {
@@ -25,7 +24,6 @@ const nums = ['٠١', '٠٢', '٠٣', '٠٤', '٠٥', '٠٦'];
           </div>
         )}
         <div class="stage__text">
-          {!s.image && <span class="stage__index" aria-hidden="true">{nums[i]}</span>}
           <h2 class="stage__title">{s.title}</h2>
           <span class="rule rule--accent" aria-hidden="true" />
 

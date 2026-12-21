@@ -50,10 +50,10 @@ const workSections: SectionDef[] = [
     paragraphs: work.intro.body.map((p) => (typeof p === 'string' ? { text: p } : p)),
   },
   /* الترتيب: أكاديمي (الندوات) ← تعليمي (الامتحانات والورش) ← تنظيمي (الاتحاد) ← ترفيهي (الرحلات والإيفنتات والإفطار) */
-  { id: 'stages', type: 'stageList', stages: work.sections.filter((s) => s.id === 'seminars').map((s) => ({ id: s.id, title: s.title, paragraphs: s.paragraphs, blocks: s.blocks })) },
+  { id: 'stages', type: 'stageList', stages: work.sections.filter((s) => s.id === 'seminars' || s.id === 'workshops').map((s) => ({ id: s.id, title: s.title, paragraphs: s.paragraphs, blocks: s.blocks })) },
   { id: 'exams', type: 'examMosaic', anchor: 'exams', heading: 'تنظيم الامتحانات', photos: exams.album.slice(0, 1), total: exams.album.length },
   { id: 'slogan', type: 'slogan', sloganId: 'work' },
-  { id: 'stages', type: 'stageList', stages: work.sections.filter((s) => s.id !== 'seminars').map((s) => ({ id: s.id, title: s.title, paragraphs: s.paragraphs, blocks: s.blocks })) },
+  { id: 'stages', type: 'stageList', stages: work.sections.filter((s) => ['union', 'trips', 'events', 'iftar'].includes(s.id)).map((s) => ({ id: s.id, title: s.title, paragraphs: s.paragraphs, blocks: s.blocks })) },
   { id: 'activities', type: 'latestList', anchor: 'activities', heading: 'آخر الأنشطة', items: activities },
 ];
 
