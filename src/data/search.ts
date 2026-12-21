@@ -1,6 +1,9 @@
 import { sections } from './site';
 import { generations } from './content';
-import { albums, videos } from './media';
+import { loadAlbums } from './albums';
+
+/* سنوات الأجيال بتظهر بالأرقام العربية على الصفحة، فبتتكتب كده في البحث */
+const arDigits = (s: string) => s.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
 
 /* k = مفتاح المدخل لما أكتر من مدخل بيوصل لنفس الوجهة (صف جيل، ألبوم، فيديو).
    النص بيتجاب بالمفتاح، فكل مدخل بياخد مقتطفه هو مش مقتطف الصفحة. */
@@ -34,10 +37,12 @@ const rawIndex: SearchEntry[] = [
   { t: 'أرقام', s: 'الرئيسية', h: '/#numbers' },
   ...sections.flatMap((s) => s.children.map((c) => ({ t: c.label, s: s.label, h: c.href }))),
   /* كل صف في سجل الأجيال مدخل لوحده */
-  ...generations.map((g, i) => ({ t: g.year, s: 'القيادات والأجيال', h: '/archive#timeline', k: `gen:${i}` })),
-  /* كل ألبوم وكل فيديو في الميديا مدخل لوحده */
-  ...albums.map((a, i) => ({ t: a.title, s: 'ميديا PLATO', h: '/archive/media', k: `alb:${i}` })),
-  ...videos.map((v, i) => ({ t: v.title, s: 'ميديا PLATO', h: '/archive/media', k: `vid:${i}` })),
+  ...generations.map((g, i) => ({ t: arDigits(g.year), s: 'القيادات والأجيال', h: '/archive#timeline', k: `gen:${i}` })),
+  /* كل ألبوم وكل فيديو في الميديا مدخل لوحده — من نفس مصدر صفحة الميديا */
+  ...loadAlbums().map((a) => ({ t: a.title, s: 'ميديا PLATO', h: '/archive/media', k: `alb:${a.id}` })),
+  ...loadAlbums().flatMap((a) =>
+    (a.videos || []).map((v, j) => ({ t: arDigits(v.title), s: 'ميديا PLATO', h: '/archive/media', k: `vid:${a.id}:${j}` })),
+  ),
 ];
 
 /* فهرس الموقع بيضم صفحات الموقع بس: اللينكات الخارجية مش صفحات،

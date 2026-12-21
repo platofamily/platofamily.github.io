@@ -2449,8 +2449,8 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 .flow__ph:nth-child(3n + 2) { aspect-ratio: 3 / 4; }
 .flow__ph:nth-child(5n) { aspect-ratio: 1 / 1; }
 
-/* الفوتر: مساحة للشريط السفلي */
-.footer { padding-block-end: calc(2.6em + env(safe-area-inset-bottom, 0px)); }
+/* الفوتر: سطرين فاضيين تحت آخر سطر، والشريط السفلي بيتنحى لوحده */
+.footer { padding-block-end: calc(3.55 * var(--t-6) + env(safe-area-inset-bottom, 0px)); }
 
 /* الرئيسية: تقفيل الفراغات الميتة */
 .ask { padding-block-end: 6px; }

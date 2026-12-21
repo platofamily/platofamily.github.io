@@ -342,9 +342,12 @@ function landFromSearch() {
 
   const header = document.querySelector('header');
   const offset = (header instanceof HTMLElement ? header.offsetHeight : 0) + 28;
+  /* الكلمة ممكن تكون جوه خطوة مخفية (زي أسئلة اعرف القسم): بنوقف على البلوك نفسه */
+  const box = hit.getBoundingClientRect();
+  const anchor: HTMLElement = box.width === 0 && box.height === 0 ? root : hit;
   let tries = 0;
   const settle = () => {
-    const top = hit!.getBoundingClientRect().top + window.scrollY - offset;
+    const top = anchor.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo(0, Math.max(0, top));
     if (++tries < 8) window.setTimeout(settle, 220);
   };
@@ -353,18 +356,25 @@ function landFromSearch() {
   return true;
 }
 
-/* بعض الصفحات بتبني محتواها بعد التحميل (الأجيال مثلًا)، فالمحاولة بتتكرر
-   لحد ما الكلمة تتلاقى فعلًا، وبعدها بتقف. */
+/* بعض الصفحات بتبني محتواها بعد التحميل (الأجيال، الميديا)، والبناء ده بيمسح
+   العلامة. فالمحاولة بتتكرر شوية ثواني، وكل مرة بتحط العلامة لو مش موجودة. */
 let landTries = 0;
+let landRunning = false;
 const tryLand = () => {
-  if (landFromSearch() || landTries++ > 6) return;
-  window.setTimeout(tryLand, 450);
+  if (landRunning) return;
+  landRunning = true;
+  landTries = 0;
+  const again = () => {
+    landFromSearch();
+    landTries += 1;
+    if (landTries < 16) window.setTimeout(again, 500);
+    else landRunning = false;
+  };
+  again();
 };
 window.addEventListener('hashchange', tryLand);
 window.addEventListener('load', tryLand);
 if (document.readyState === 'complete') tryLand();
-/* بعض الصفحات بتبني قائمتها من جديد بعد التحميل، فالعلامة بتتحط تاني لو اتشالت */
-[700, 1600, 3000, 5000].forEach((ms) => window.setTimeout(tryLand, ms));
 
 function openSearch() {
   if (!searchEl) return;

@@ -5,7 +5,8 @@ import { about } from '../data/about';
 import { work } from '../data/work';
 import { archive } from '../data/archive';
 import { activities, followCards, generations } from '../data/content';
-import { albums, videos } from '../data/media';
+import { loadAlbums } from '../data/albums';
+import { matcherCopy, gradesCopy, mediaCopy, joinCopy, contactCopy, applyCopy, numbersCopy } from '../data/search-copy';
 
 /* المفاتيح دي مش كلام بيتقري: مسارات وألوان وأنواع وأرقام. بتتشال من نص البحث. */
 const STRUCTURAL = new Set([
@@ -17,10 +18,13 @@ const STRUCTURAL = new Set([
 /* توكِن لاتيني بحت زي مسار أو اسم لون أو معرّف: مش جملة، فمش بيدخل البحث */
 const TOKEN = /^[a-z0-9#\-_.\/]+$/i;
 
+/* على الموقع مفيش أرقام لاتينية، فمفيش أرقام لاتينية في نص البحث كمان */
+const HAS_LATIN_DIGIT = /[0-9]/;
+
 function collect(value: unknown, out: string[] = []): string[] {
   if (typeof value === 'string') {
     const t = value.trim();
-    if (t.length > 1 && !(TOKEN.test(t) && !/[A-Z]/.test(t))) out.push(t);
+    if (t.length > 1 && !HAS_LATIN_DIGIT.test(t) && !(TOKEN.test(t) && !/[A-Z]/.test(t))) out.push(t);
   } else if (Array.isArray(value)) {
     value.forEach((v) => collect(v, out));
   } else if (value && typeof value === 'object') {
@@ -67,10 +71,20 @@ const bodies: Record<string, string> = {
   '/archive#timeline': body(generations),
   '/archive#identity': body(archive.identity),
   '/archive#impact': body(archive.impact),
+  /* نص المكوّنات: منسوخ حرفيًا من مكانه في المكوّن */
+  '/philosophy#matcher': matcherCopy.join(' '),
+  '/philosophy#grades': gradesCopy.join(' '),
+  '/archive/media': mediaCopy.join(' '),
+  '/join': joinCopy.join(' '),
+  '/join/contact': contactCopy.join(' '),
+  '/apply': applyCopy.join(' '),
+  '/#numbers': numbersCopy.join(' '),
   /* صفوف الأجيال والألبومات والفيديوهات: نص كل مدخل من صفّه هو */
   ...Object.fromEntries(generations.map((g, i) => [`gen:${i}`, body(g)])),
-  ...Object.fromEntries(albums.map((a, i) => [`alb:${i}`, body(a)])),
-  ...Object.fromEntries(videos.map((v, i) => [`vid:${i}`, body(v)])),
+  ...Object.fromEntries(loadAlbums().map((a) => [`alb:${a.id}`, body(a)])),
+  ...Object.fromEntries(
+    loadAlbums().flatMap((a) => (a.videos || []).map((v, j) => [`vid:${a.id}:${j}`, body(v)] as const)),
+  ),
 };
 
 export const GET: APIRoute = () =>
