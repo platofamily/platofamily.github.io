@@ -3422,12 +3422,14 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 #main > section { scroll-margin-block-start: calc(var(--header-h) + 18px); }
 .grades__pct { text-align: start; }
 @media (max-width: 700px) {
-  .grades__table { min-width: 0; }
+  .sec--grades .grades { overflow-x: visible; }
+  .grades__table { min-width: 0; width: 100%; }
   .grades__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .grades__table, .grades__table tbody, .grades__table tr, .grades__table th, .grades__table td { display: block; width: auto; }
   .grades__table tr {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    width: 100%;
     gap: 6px 12px;
     padding: 12px 14px;
     border-block-end: 1px solid var(--rule-soft);
