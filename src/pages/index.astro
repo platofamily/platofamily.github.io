@@ -4,6 +4,7 @@ import Section from '../components/Section.astro';
 import VideoSlot from '../components/sections/VideoSlot.astro';
 import HomeHeadline from '../components/sections/HomeHeadline.astro';
 import VideoCaption from '../components/sections/VideoCaption.astro';
+import ClosingLine from '../components/sections/ClosingLine.astro';
 import { followCards } from '../data/content';
 import { MODEL } from '../data/model';
 import { video } from '../data/site';
@@ -28,6 +29,8 @@ const sections: SectionDef[] = MODEL.home;
   </div>
 
   {sections.filter((x) => x.type === 'doors').map((section) => <Section section={section} />)}
+
+  <ClosingLine />
 
 
   {sections.filter((x) => x.type === 'seasonBar').map((section) => <Section section={section} />)}
