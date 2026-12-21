@@ -31,7 +31,7 @@ export const sections: NavSection[] = [
     ],
   },
   {
-    label: 'تعرف علينا',
+    label: 'اتعرف علينا',
     href: '/about',
     children: [
       { label: 'الاسم والحكاية', href: '/about#name' },
@@ -107,7 +107,7 @@ export const navSections: NavSection[] = [
 export const bottomBar = [
   { label: 'القائمة', href: '#menu', icon: 'menu' },
   { label: 'الصفحة الرئيسية', href: '/', icon: 'home' },
-  { label: 'تعرف علينا', href: '/about', icon: 'who' },
+  { label: 'اتعرف علينا', href: '/about', icon: 'who' },
   { label: 'بنعمل ايه', href: '/work', icon: 'work' },
   { label: 'ميديا PLATO', href: '/archive/media', icon: 'media' },
   { label: 'خليك معانا وكون جزء من أسرتنا', href: '/join', icon: 'join' },
