@@ -190,14 +190,6 @@ const slots = [
         }
       }
 
-      /* أول صفحة في أول قسم: مفيش قسم قبله ولا بعده — الحدّ بيتشال مش بيتعطّل */
-      if (section && inSection) {
-        const first = model.sections.findIndex((s) => s.r === section.r);
-        if (first === 0 && index <= 0) {
-          secPrev = null;
-          secNext = null;
-        }
-      }
       if (secPrev && pagePrev && secPrev.href === pagePrev.href) secPrev = null;
       if (secNext && pageNext && secNext.href === pageNext.href) secNext = null;
 
