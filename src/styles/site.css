@@ -3373,10 +3373,8 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .page-head,
 .sec,
 #main > section { scroll-margin-block-start: calc(var(--header-h) + 18px); }
-/* الشريط السفلي مبيغطيش آخر الصفحة */
-@media (max-width: 900px) {
-  body { padding-block-end: calc(96px + env(safe-area-inset-bottom, 0px)); }
-}
+/* الشريط السفلي: الفوتر نفسه هو اللي بياخد مساحته تحت حقوق النشر
+   (padding-block-end = طول الدوك)، فمفيش padding تاني على body يكررها. */
 
 /* حاسبة الـGPA تحت الجدول */
 .gpa-calc {
