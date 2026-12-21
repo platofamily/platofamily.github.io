@@ -134,8 +134,9 @@ html[data-theme="night"] .dock__inner {
   border-radius: 10px;
   transition: background-color .12s var(--ease), color .12s var(--ease), transform .09s var(--ease);
 }
-.dock__item--wide .dock__label { font-size: 9px; }
-@media (min-width: 760px) { .dock__item--wide .dock__label { font-size: 10px; } }
+.dock__item--wide .dock__label { font-size: 10.5px; }
+@media (max-width: 359px) { .dock__item--wide .dock__label { font-size: 9px; } }
+@media (min-width: 760px) { .dock__item--wide .dock__label { font-size: 11.5px; } }
 .dock__label {
   display: block;
   max-width: 100%;
