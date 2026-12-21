@@ -761,9 +761,6 @@ main { padding-block-start: var(--header-h); }
   gap: 10px;
 }
 
-.book-panel__row span { color: var(--muted); font-size: var(--t-6); }
-.book-panel__row b { font-family: var(--font-head); font-weight: 600; font-size: var(--t-5); }
-
 /* --------------------------- خليك معانا --------------------------- */
 .follow {
   display: grid;
@@ -1031,25 +1028,6 @@ main { padding-block-start: var(--header-h); }
 
 .shu[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); }
 .shu[open] .shu__chev { transform: rotate(180deg); }
-
-.shu__work li {
-  position: relative;
-  padding-inline-start: 18px;
-  font-size: var(--t-5);
-  line-height: 1.8;
-  color: var(--ink-2);
-}
-
-.shu__work li::before {
-  content: "";
-  position: absolute;
-  inset-block-start: .68em;
-  inset-inline-start: 0;
-  width: 6px;
-  height: 6px;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-}
 
 /* ------------------------------ 404 ------------------------------ */
 .notfound {
@@ -1939,7 +1917,8 @@ html.js .reveal.is-in { opacity: 1; }
   .site-header__logo, .site-header__brand { min-height: 44px; display: inline-flex; align-items: center; }
   .site-header__logo { min-width: 44px; justify-content: center; }
   .icon-btn { width: 44px; height: 44px; }
-  .tabs a, .sec__more, .shubab__more, .footer__nav a, .subnav__item, .admin__tabs button {
+  
+  .tabs a, .shubab__more, .footer__nav a, .subnav__item, .admin__tabs button {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -2657,13 +2636,14 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
   .hero__rule { margin-block: 10px 12px; }
   .hero__inner { row-gap: 10px; }
   .hero__cta { margin-block-start: 2px; }
+
 }
 
 /* ================== مراجعة نهائية: القراءة واللمس ================== */
 
 /* أرضية حجم الخط: مفيش نص تحت 12.5px */
 .pagenav__label, .footer__nav h3, .footer__bottom span, .mosaic__count,
-.shubab__label, .sec__more, .book__year, .shelf-hero__label, .nature__label,
+.shubab__label, .shelf-hero__label, .nature__label,
 .act__kind, .act__meta span, .num__label, .page-head__kicker, .crumbs li, .crumbs a,
 .subnav__item span, .tabs a, .tl__row span, .tl__row b, .fcard__title, .mosaic__title,
 .stage__block-body, .apply__closed, .album-card__count { font-size: var(--t-5); }
@@ -2674,12 +2654,13 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
   .act__kind, .act__meta span, .num__label, .page-head__kicker, .crumbs li, .crumbs a,
   .subnav__item span, .tabs a, .tl__row span, .tl__row b, .fcard__title, .mosaic__title,
   .stage__block-body, .apply__closed, .album-card__count { font-size: var(--t-5); }
+
 }
 
 /* مساحة لمس 44px */
 .crumbs a, .footer__sign-links a, .footer__nav a, .contact__copy,
 .site-header__logo, .site-header__brand, .icon-btn, .tabs a, .subnav__item,
-.pagenav__item, .sec__more, .shubab__more { min-height: 44px; }
+.pagenav__item, .shubab__more { min-height: 44px; }
 
 /* المساحة حوالين اللينك مش لينك: الضغط على المحتوى بس.
    الشكل والمقاس والمسافات زي ما هي، اللي بيتغيّر هو مساحة الضغط. */
@@ -2707,7 +2688,8 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 
 /* RTL: الأرقام والسنين والكلمات اللاتينية معزولة عن اتجاه الجملة */
 .tl__year, .book__year, .tl__row b, .footer__bottom span, .apply__closed { unicode-bidi: isolate; }
-.tl__year, .book__year { direction: ltr; }
+
+.tl__year{ direction: ltr; }
 bdi { unicode-bidi: isolate; }
 
 /* البنود بلا صور: رقم البند كفهرس جانب العنوان، ومفيش دايرة فاضية */
