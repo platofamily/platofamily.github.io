@@ -16,6 +16,11 @@ export const pages: Record<string, PageInfo> = {
   '/404': { title: 'الصفحة مش موجودة' },
 };
 
+
+/* أرقام الأقسام الرئيسية بترتيب القائمة (الشريط الجانبي) — نفس الأرقام في كل مكان */
+const AR_NUM = '٠١٢٣٤٥٦٧٨٩';
+export const arNum = (n: number) => String(n).replace(/[0-9]/g, (d) => AR_NUM[+d]);
+
 export type Tab = { label: string; href: string };
 
 export const sectionTabs: Record<string, Tab[]> = {
@@ -147,7 +152,7 @@ export const sectionModels: SectionModel[] = navSections
   .filter((section) => !section.href.includes('#'))
   .map((section) => ({
     root: section.href,
-    label: pageName(section.href, section.label),
+    label: `${arNum(navSections.indexOf(section) + 1)} ${pageName(section.href, section.label)}`,
     subs: section.children
       .filter((child) => !child.href.startsWith('http'))
       .map((child) => {

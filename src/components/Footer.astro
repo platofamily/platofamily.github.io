@@ -1,8 +1,9 @@
 ---
 import LogoMark from './LogoMark.astro';
-import { sections, BASE, buildDate } from '../data/site';
+import { navSections, BASE, buildDate } from '../data/site';
 import { footer } from '../data/content';
 import { copy, pageName, signData } from '../data/copy';
+import { arNum } from '../data/nav';
 
 const u = (p: string) => BASE + p.replace(/^\//, '');
 const updated = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
@@ -37,8 +38,8 @@ const sign = signData();
       <nav class="footer__nav" aria-label="روابط سريعة">
         <h2 class="footer__nav-h">{copy('nav.quick', 'روابط سريعة')}</h2>
         {
-          sections.map((s) => (
-            <a href={u(s.href)}>{pageName(s.href, s.label)}</a>
+          navSections.map((s, i) => (
+            <a href={u(s.href)}><span class="footer__num" aria-hidden="true">{arNum(i + 1)}</span>{pageName(s.href, s.label)}</a>
           ))
         }
       </nav>

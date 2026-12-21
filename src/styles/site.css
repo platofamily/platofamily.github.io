@@ -3488,3 +3488,10 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .dock__label { transition: opacity .16s var(--ease), max-width .16s var(--ease); max-width: 12ch; overflow: hidden; white-space: nowrap; }
 .dock.is-scrolled .dock__label { opacity: 0; max-width: 0; }
 .dock.is-scrolled .dock__item { padding-inline: 6px; }
+
+/* ضغطة محسوسة بصرياً على عناصر الشريط: ٩٠ مللي، مش هابتيك */
+.dock__item { transition: transform .09s var(--ease), color .09s var(--ease), background-color .09s var(--ease); }
+.dock__item:active { transform: scale(.94); background-color: color-mix(in srgb, #17140f 8%, transparent); }
+
+/* رقم القسم في قائمة الفوتر، زي القائمة */
+.footer__num { opacity: .45; margin-inline-end: .45em; font-variant-numeric: tabular-nums; }
