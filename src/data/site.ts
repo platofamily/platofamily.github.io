@@ -104,7 +104,7 @@ export const bottomBar = [
   { label: 'القائمة', href: '#menu', icon: 'menu' },
   { label: 'اتعرف علينا', href: '/about', icon: 'who' },
   { label: 'بنعمل ايه', href: '/work', icon: 'work' },
-  { label: 'أرشيف PLATO', href: '/archive', icon: 'archive' },
+  { label: 'الأرشيف', href: '/archive', icon: 'archive' },
   { label: 'خليك معانا', href: '/join', icon: 'join' },
 ];
 
