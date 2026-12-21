@@ -27,17 +27,18 @@ export const sections: NavSection[] = [
       { label: 'الشُّعبة العامة', href: '/philosophy#general' },
       { label: 'شُعبة تاريخ العلوم وفلسفتها', href: '/philosophy#science' },
       { label: 'شُعبة فلسفة السياسة', href: '/philosophy#politics' },
+      { label: 'التقديرات والـGPA', href: '/philosophy#grades' },
     ],
   },
   {
-    label: 'احنا مين',
+    label: 'تعرف علينا',
     href: '/about',
     children: [
       { label: 'الاسم والحكاية', href: '/about#name' },
       { label: 'إحنا مين', href: '/about#who' },
       { label: 'النظام الإداري', href: '/about#system' },
       { label: 'طموحنا', href: '/about#ambition' },
-      { label: 'وعدنا: من أول يوم لحد التخرج', href: '/about#promise' },
+      { label: 'واعدنا من أول يوم لحد التخرج', href: '/about#promise' },
     ],
   },
   {
@@ -71,7 +72,7 @@ export const sections: NavSection[] = [
       { label: 'جروب المستوى الثاني', href: links.group2 },
       { label: 'جروب المستوى الثالث', href: links.group3 },
       { label: 'جروب المستوى الرابع', href: links.group4 },
-      { label: 'التقديمات', href: '/apply' },
+      { label: 'التقديمات لأسرة PLATO', href: '/apply' },
       { label: 'تواصل مع مقرر الأسرة', href: '/join/contact' },
     ],
   },
@@ -84,7 +85,7 @@ export const leadershipNav: NavSection = {
   href: '/archive#shelf',
   children: [
     { label: 'القيادة الحالية', href: '/archive#shelf' },
-    { label: 'قيادات الأجيال', href: '/archive#timeline' },
+    { label: 'قيادات وأجيال PLATO', href: '/archive#timeline' },
   ],
 };
 export const leadershipHashes = ['#shelf', '#timeline'];
@@ -102,10 +103,10 @@ export const navSections: NavSection[] = [
 export const bottomBar = [
   { label: 'القائمة', href: '#menu', icon: 'menu' },
   { label: 'الصفحة الرئيسية', href: '/', icon: 'home' },
-  { label: 'احنا مين', href: '/about', icon: 'who' },
+  { label: 'تعرف علينا', href: '/about', icon: 'who' },
   { label: 'بنعمل ايه', href: '/work', icon: 'work' },
   { label: 'ميديا PLATO', href: '/archive/media', icon: 'media' },
-  { label: 'خليك معانا وابقى جزء من أسرتنا', href: '/join', icon: 'join' },
+  { label: 'خليك معانا وكون جزء من أسرتنا', href: '/join', icon: 'join' },
 ];
 
 

@@ -85,6 +85,7 @@ const philosophySections: SectionDef[] = [
       workLabel: philosophy.workTitle,
     })),
   },
+  { id: 'grades', type: 'grades', anchor: 'grades', heading: 'التقديرات والـGPA' },
 ];
 
 const archiveSections: SectionDef[] = [
@@ -180,7 +181,7 @@ const mediaSections: SectionDef[] = [
 
 
 const homeSections: SectionDef[] = [
-  { id: 'hero', type: 'hero', tagline, primary: { label: 'احنا مين', href: '/about' }, secondary: { label: 'قدّم معانا', href: '/apply' } },
+  { id: 'hero', type: 'hero', tagline, secondary: { label: 'قدّم معانا', href: '/apply' } },
   { id: 'quotes', type: 'pullLines', label: 'من كلام الأسرة', lines: sidebarQuote, hero: true },
   {
     id: 'numbers',

@@ -1,0 +1,19 @@
+---
+/* التقديرات والـGPA: خانة الصورة جاهزة، والمحتوى بييجي من لوحة الإدارة. */
+type Props = { anchor?: string; heading?: string; src?: string; alt?: string; note?: string };
+const { anchor, heading = 'التقديرات والـGPA', src, alt = '', note } = Astro.props;
+---
+
+<section class="sec sec--grades" id={anchor}>
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="ring" aria-hidden="true" />
+      <h2>{heading}</h2>
+      <span class="rule" aria-hidden="true" />
+    </div>
+    <figure class="grades">
+      {src && <img class="grades__img" src={src} alt={alt} loading="lazy" decoding="async" />}
+      {note && <figcaption class="grades__note">{note}</figcaption>}
+    </figure>
+  </div>
+</section>

@@ -354,8 +354,6 @@ const applyPath = (value: string) => {
   document.querySelectorAll<HTMLElement>('[data-path]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.path === value));
   });
-  const reset = document.querySelector<HTMLElement>('[data-path-reset]');
-  if (reset) reset.hidden = !value;
 };
 
 if (pathValue) applyPath(pathValue);
@@ -387,15 +385,6 @@ document.querySelectorAll<HTMLElement>('[data-path]').forEach((btn) => {
       }
     }
   });
-});
-document.querySelector('[data-path-reset]')?.addEventListener('click', () => {
-  try {
-    sessionStorage.removeItem(PATH_KEY);
-  } catch {
-    /* التخزين مقفول */
-  }
-  applyPath('');
-  document.getElementById('ask')?.classList.remove('is-answered');
 });
 
 /* ------------------- «أنت من شُعبة إيه؟» ------------------- */

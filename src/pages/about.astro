@@ -17,7 +17,7 @@ const desc =
   about.sections.find((s) => s.id === 'who')?.blocks.find((b) => b.type === 'p')?.text || firstParagraph(sections);
 ---
 
-<Base title="PLATO — احنا مين" description={desc} derived>
-  <PageHead title="احنا مين" kicker={about.title} />
+<Base title="PLATO — تعرف علينا" description={desc} derived>
+  <PageHead title="تعرف علينا" kicker={about.title} />
   {sections.map((section) => <Section section={section} />)}
 </Base>

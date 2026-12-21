@@ -2,7 +2,7 @@
 import Photo from '../Photo.astro';
 import { BASE, season } from '../../data/site';
 
-type Props = { tagline: string; primary: { label: string; href: string }; secondary?: { label: string; href: string }; art?: string; artAlt?: string };
+type Props = { tagline: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string }; art?: string; artAlt?: string };
 const { tagline, primary, secondary, art, artAlt = '' } = Astro.props;
 const u = (p: string) => BASE + p.replace(/^\//, '');
 ---
@@ -13,10 +13,12 @@ const u = (p: string) => BASE + p.replace(/^\//, '');
       <h1 class="hero__title wordmark">PLATO</h1>
       <span class="hero__rule" aria-hidden="true" />
       <p class="hero__tagline">{tagline}</p>
-      <div class="hero__cta">
-        <a class="btn btn--solid" href={u(primary.href)}>{primary.label}</a>
-        {season.applicationsOpen && secondary && <a class="btn btn--ghost" href={u(secondary.href)}>{secondary.label}</a>}
-      </div>
+      {(primary || (season.applicationsOpen && secondary)) && (
+        <div class="hero__cta">
+          {primary && <a class="btn btn--solid" href={u(primary.href)}>{primary.label}</a>}
+          {season.applicationsOpen && secondary && <a class="btn btn--ghost" href={u(secondary.href)}>{secondary.label}</a>}
+        </div>
+      )}
     </div>
 
     {art && <Photo src={art} class="hero__art" alt={artAlt} eager />}

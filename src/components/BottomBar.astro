@@ -37,6 +37,17 @@ const target = (href: string) => BASE + href.replace(/^\//, '');
 </nav>
 
 <script>
+  /* نقرة خفيفة في اليد على كل زرار في الشريط السفلي */
+  document.querySelectorAll('#dock .dock__item').forEach((item) => {
+    item.addEventListener('pointerdown', () => {
+      try {
+        navigator.vibrate?.(8);
+      } catch {
+        /* الجهاز مش بيدعم الاهتزاز */
+      }
+    });
+  });
+
   const dock = document.getElementById('dock');
   const footer = document.querySelector('footer');
   if (dock && footer && 'IntersectionObserver' in window) {

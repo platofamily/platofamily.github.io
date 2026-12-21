@@ -6,7 +6,7 @@ export type PageInfo = { title: string; section?: string; sectionHref?: string }
 export const pages: Record<string, PageInfo> = {
   '/': { title: 'الرئيسية' },
   '/philosophy': { title: 'قسم الفلسفة', section: 'قسم الفلسفة', sectionHref: '/philosophy' },
-  '/about': { title: 'احنا مين' },
+  '/about': { title: 'تعرف علينا' },
   '/work': { title: 'بنعمل ايه', section: 'بنعمل ايه', sectionHref: '/work' },
   '/archive': { title: 'أرشيف PLATO', section: 'أرشيف PLATO', sectionHref: '/archive' },
   '/archive/media': { title: 'ميديا PLATO', section: 'أرشيف PLATO', sectionHref: '/archive' },

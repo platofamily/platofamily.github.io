@@ -479,6 +479,12 @@
           "menuLabel": ""
         }
       ]
+    },
+    {
+      "id": "grades",
+      "type": "grades",
+      "anchor": "grades",
+      "heading": "التقديرات والـGPA"
     }
   ],
   "archive": [
