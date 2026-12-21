@@ -37,7 +37,8 @@ const rows = [
         dir="ltr"
         autocomplete="off"
         spellcheck="false"
-        placeholder="3,33"
+        value="4,00"
+        placeholder="4,00"
         aria-describedby="gpa-out"
       />
       <p class="gpa-calc__out" id="gpa-out" aria-live="polite"></p>
@@ -91,7 +92,7 @@ const rows = [
       const say = (text: string) => {
         if (out) out.textContent = text;
       };
-      input?.addEventListener('input', () => {
+      const update = () => {
         const raw = input.value.replace(/,/g, '.').replace(/[^0-9.]/g, '');
         if (!raw || raw === '.') return say('');
         const n = Number(raw);
@@ -99,7 +100,10 @@ const rows = [
         if (n > 4) return say('الرقم ده أعلى من سلم التقديرات');
         const hit = steps.find((s) => n >= s.min);
         say(hit ? `${hit.name} — ${hit.letter}` : 'راسب — F');
-      });
+      };
+      input?.addEventListener('input', update);
+      /* البداية على 4,00 — التوب — والزائر يعدّل لتحت */
+      update();
     </script>
   </div>
 </section>
