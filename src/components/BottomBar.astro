@@ -24,7 +24,7 @@ const isCurrent = (href: string) => {
             <span class="dock__label">{dockName(item.href, item.label)}</span>
           </button>
         ) : (
-          <a class:list={['dock__item', item.href === '/join' && 'dock__item--wide']} href={target(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          <a class="dock__item" href={target(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
             <Icon name={item.icon} size={20} />
             <span class="dock__label">{dockName(item.href, item.label)}</span>
           </a>

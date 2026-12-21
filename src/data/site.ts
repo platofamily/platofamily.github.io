@@ -102,6 +102,7 @@ export const navSections: NavSection[] = [
 // الشريط السفلي: القائمة مفصولة بصرياً، وبعدها عناصر التنقل بالترتيب.
 export const bottomBar = [
   { label: 'القائمة', href: '#menu', icon: 'menu' },
+  { label: 'الرئيسية', href: '/', icon: 'home' },
   { label: 'احنا مين', href: '/about', icon: 'who' },
   { label: 'بنعمل ايه', href: '/work', icon: 'work' },
   { label: 'ميديا PLATO', href: '/archive/media', icon: 'media' },
