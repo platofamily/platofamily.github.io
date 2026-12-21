@@ -3531,3 +3531,33 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .hero__text { text-align: center; }
 .hero__title, .hero__tagline, .hero__rule { margin-inline: auto; }
 .hero__tagline::before { margin-inline: auto; }
+
+/* الجدول كوحدة واحدة محددة، والحاسبة جزء من نفس الآلة */
+.sec--grades .grades {
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.grades__table thead th {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: var(--ink);
+  font-size: var(--t-7);
+  font-weight: 700;
+  letter-spacing: .01em;
+  border-block-end: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.grades__table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--ink) 2.5%, transparent); }
+.grades__table td, .grades__table tbody th { border-block-end: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); }
+.grades__num, .grades__letter, .grades__pct { font-variant-numeric: tabular-nums; }
+.grades__table th:nth-child(2), .grades__table td:nth-child(2),
+.grades__table th:nth-child(3), .grades__table td:nth-child(3),
+.grades__table th:nth-child(4), .grades__table td:nth-child(4) { text-align: center; }
+.gpa-calc {
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.gpa-calc__label { font-size: var(--t-6); font-weight: 700; }
+.gpa-calc__input { border-color: color-mix(in srgb, var(--ink) 22%, transparent); background: var(--surface); }
