@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const pages = JSON.parse(readFileSync(join(process.cwd(), 'public/data/pages.json'), 'utf-8'));
+const gens = pages.archive.find((s: any) => s.type === 'generations').items as any[];
+const note = pages.archive.find((s: any) => s.type === 'generations').note as string;
+const ar = (v: string) => String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+const years = (g: any) => (g.yearTo ? `${ar(g.yearFrom)} — ${ar(g.yearTo)}` : ar(g.yearFrom));
+---
+
+<Base title="PLATO — اتجاه أ" description="اتجاه أ لصفحة القيادات والأجيال.">
+  <section class="la">
+    <div class="wrap">
+      <header class="la__head">
+        <span class="la__kicker">القيادات والأجيال</span>
+        <h1 class="la__title">الخيط</h1>
+        <p class="la__sub">خط واحد نازل من أول يوم لحد النهارده. كل سنة عقدة في الخيط، وكل عقدة سلّمت اللي بعدها.</p>
+      </header>
+
+      <ol class="la__list">
+        {gens.map((g: any, i: number) => (
+          <li class:list={['la__item', g.current && 'is-now', i === 0 && 'is-base']}>
+            <span class="la__node" aria-hidden="true" />
+            <div class="la__body">
+              <span class="la__year">{years(g)}</span>
+              <span class="la__head-name">{g.head}</span>
+              <span class="la__vice">مع {g.vice}</span>
+              {g.current && <span class="la__now">القيادة الحالية</span>}
+            </div>
+            {i === 0 && <span class="la__base-plate" aria-hidden="true">القاعدة</span>}
+          </li>
+        ))}
+      </ol>
+
+      <p class="la__note">{note}</p>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .la { padding-block: clamp(48px, 8vw, 96px) clamp(64px, 10vw, 120px); background: var(--paper); }
+  .la__head { max-width: 46ch; }
+  .la__kicker { display: block; font-size: var(--t-5); color: var(--muted); letter-spacing: 0; }
+  .la__title { font-family: var(--font-head); font-size: clamp(34px, 6vw, 64px); line-height: 1.1; letter-spacing: -.01em; margin: 10px 0 0; }
+  .la__sub { margin: 14px 0 0; color: var(--muted); line-height: 1.7; }
+
+  .la__list {
+    list-style: none; margin: clamp(40px, 7vw, 72px) 0 0; padding: 0;
+    display: flex; flex-direction: column-reverse;   /* الأقدم تحت، الأحدث فوق */
+    position: relative;
+  }
+  /* الخيط نفسه */
+  .la__list::before {
+    content: ""; position: absolute; inset-block: 14px; inset-inline-start: 7px;
+    width: 1px; background: var(--rule);
+  }
+  .la__item { position: relative; padding: 0 0 clamp(26px, 4vw, 44px) 0; padding-inline-start: 34px; }
+  .la__item:first-child { padding-block-end: 0; }
+  .la__node {
+    position: absolute; inset-inline-start: 0; inset-block-start: 10px;
+    width: 15px; height: 15px; border-radius: 50%;
+    border: 1px solid var(--rule); background: var(--paper);
+    transition: border-color .35s var(--ease), background-color .35s var(--ease), transform .35s var(--ease);
+  }
+  .la__item:hover .la__node { border-color: var(--ink); transform: scale(1.12); }
+  .la__item.is-now .la__node { background: var(--accent); border-color: var(--accent); }
+
+  .la__body { display: grid; gap: 4px; }
+  .la__year { font-size: var(--t-5); color: var(--muted); letter-spacing: 0; }
+  .la__head-name { font-family: var(--font-head); font-weight: 700; font-size: clamp(20px, 3.2vw, 28px); line-height: 1.25; letter-spacing: 0; }
+  .la__vice { font-size: var(--t-4); color: var(--muted); letter-spacing: 0; }
+  .la__now { justify-self: start; font-size: var(--t-5); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 999px; padding: 2px 10px; }
+
+  /* لوح القاعدة: أوسع، يفتح الخيط */
+  .la__item.is-base { margin-block-start: clamp(18px, 3vw, 28px); }
+  .la__item.is-base::before {
+    content: ""; position: absolute; inset-inline-start: 7px; inset-block-start: 0; width: 1px; height: 10px; background: var(--rule);
+  }
+  .la__item.is-base .la__body {
+    border: 1px solid var(--rule); border-radius: 2px; padding: clamp(16px, 3vw, 24px);
+    background: color-mix(in srgb, var(--paper-2) 60%, var(--paper));
+  }
+  .la__base-plate {
+    position: absolute; inset-inline-end: 14px; inset-block-start: 14px;
+    font-size: var(--t-5); color: var(--muted); letter-spacing: 0;
+  }
+  .la__note { margin: clamp(40px, 6vw, 64px) 0 0; color: var(--muted); line-height: 1.8; max-width: 60ch; }
+
+  @media (min-width: 760px) {
+    .la__head, .la__list, .la__note { max-width: 780px; margin-inline: auto; }
+    .la__item { padding-inline-start: 46px; }
+    .la__list::before, .la__item.is-base::before { inset-inline-start: 9px; }
+    .la__node { width: 19px; height: 19px; }
+  }
+</style>
