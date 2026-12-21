@@ -117,7 +117,8 @@ html[data-theme="night"] .dock__inner {
   box-shadow: 0 2px 12px rgba(0, 0, 0, .28);
 }
 .dock__item {
-  flex: 0 0 auto;
+  /* أعمدة متساوية: كل عنصر بياخد نفس المساحة، فمفيش عنصر بيدخل في التاني */
+  flex: 1 1 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -138,10 +139,14 @@ html[data-theme="night"] .dock__inner {
   display: block;
   max-width: 100%;
   font-size: 9.5px;
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: 0;
-  white-space: nowrap;
+  /* الاسم الطويل بيلف على سطرين تلاتة بدل ما يزق اللي جنبه */
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
   text-align: center;
+  hyphens: none;
 }
 @media (max-width: 359px) { .dock__label { font-size: 8.5px; } }
 @media (min-width: 760px) { .dock__label { font-size: 11.5px; } }
@@ -152,8 +157,23 @@ html[data-theme="night"] .dock__inner {
   margin: 5px 3px;
   background: color-mix(in srgb, #17140f 16%, transparent);
 }
-.dock__item:active { transform: scale(.95); background-color: color-mix(in srgb, #17140f 7%, transparent); }
-.dock__item[aria-current="page"] { color: var(--accent); background-color: color-mix(in srgb, var(--accent) 10%, transparent); }
+.dock__item:active { background-color: color-mix(in srgb, #17140f 10%, transparent); }
+/* علامة المكان اللي انت واقف فيه: شرطة فوق العنصر + لون + خلفية خفيفة.
+   مفيش اهتزاز ولا حركة، العلامة ثابتة. */
+.dock__item[aria-current="page"] {
+  position: relative;
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.dock__item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline: 28%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
 @media (prefers-reduced-motion: reduce) {
   .dock__item { transition: none; }
   .dock__item:active { transform: none; }

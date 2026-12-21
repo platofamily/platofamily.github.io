@@ -266,7 +266,6 @@ const pre = preloadCopy();
     const crack = () => {
       play(crackAudio);
       try {
-        if (typeof navigator.vibrate === 'function') navigator.vibrate([12, 40, 18]);
       } catch {
         /* مش مدعوم */
       }
