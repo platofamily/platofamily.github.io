@@ -58,12 +58,9 @@ const pre = preloadCopy();
       <span class="pl__cd-grk" lang="el" dir="ltr">χρόνος</span>
     </div>
     </div>
-    <audio id="pl-audio-crack" src={a('preload/crack.wav')} preload="auto"></audio>
-    <audio id="pl-audio-tick" src={a('preload/tick1.wav')} preload="auto"></audio>
-    <audio id="pl-audio-tick2" src={a('preload/tick2.wav')} preload="auto"></audio>
-    <audio id="pl-audio-tick3" src={a('preload/tick3.wav')} preload="auto"></audio>
-    <audio id="pl-audio-tock" src={a('preload/tock.wav')} preload="auto"></audio>
-    <audio id="pl-audio-final" src={a('preload/final.wav')} preload="auto"></audio>
+    <audio id="pl-audio-crack" src={a('preload/crack.wav')} preload="auto" playsinline></audio>
+    <audio id="pl-audio-tick" src={a('preload/tick1.wav')} preload="auto" playsinline></audio>
+    <audio id="pl-audio-final" src={a('preload/final.wav')} preload="auto" playsinline></audio>
     {pre.gate && (
       <div class="pl__gate">
         <p class="pl__entry">{pre.entry}</p>
@@ -85,13 +82,9 @@ const pre = preloadCopy();
   const enterBtn = document.getElementById('pl-enter') as HTMLButtonElement | null;
   const crackAudio = document.getElementById('pl-audio-crack') as HTMLAudioElement | null;
   const tickAudio = document.getElementById('pl-audio-tick') as HTMLAudioElement | null;
-  const tick2Audio = document.getElementById('pl-audio-tick2') as HTMLAudioElement | null;
-  const tick3Audio = document.getElementById('pl-audio-tick3') as HTMLAudioElement | null;
-  const tockAudio = document.getElementById('pl-audio-tock') as HTMLAudioElement | null;
   const nextEl = document.getElementById('pl-next');
   const arcEl = document.getElementById('pl-arc') as SVGCircleElement | null;
   const cdWin = document.querySelector('.pl__cd-win') as HTMLElement | null;
-  const ticks = [tickAudio, tick2Audio, tick3Audio];
   const finalAudio = document.getElementById('pl-audio-final') as HTMLAudioElement | null;
 
   /* علامة الجلسة: sessionStorage عشان الشاشة تيجي مرة واحدة في الزيارة وتتصفّر لوحدها */
@@ -164,40 +157,40 @@ const pre = preloadCopy();
       sweepTimer = window.setTimeout(() => cdWin.classList.remove('is-sweep'), 210);
     };
 
-    /* ---------- التكات: بتتولد في المتصفح، مش ملفات، ومابتأخرش أول رسم ---------- */
-    let actx: AudioContext | null = null;
-    const tick = (freq: number, gain = 0.16, dur = 0.045) => {
-      try {
-        const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!actx && AC) actx = new AC();
-        if (!actx) return;
-        if (actx.state === 'suspended') void actx.resume();
-        const t0 = actx.currentTime;
-        const osc = actx.createOscillator();
-        const amp = actx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, t0);
-        osc.frequency.exponentialRampToValueAtTime(Math.max(60, freq * 0.55), t0 + dur);
-        amp.gain.setValueAtTime(0.0001, t0);
-        amp.gain.exponentialRampToValueAtTime(gain, t0 + 0.004);
-        amp.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-        osc.connect(amp).connect(actx.destination);
-        osc.start(t0);
-        osc.stop(t0 + dur + 0.02);
-      } catch {
-        /* الصوت مش مدعوم */
-      }
-    };
-
+    /* ---------- الصوت: ملفات جاهزة، كلها من نفس المسار اللي ضغطة «ادخل» بتشتغل بيه ----------
+       مفيش WebAudio هنا. في متصفحات الموبايل اللي جوه التطبيقات (فيسبوك مثلًا)
+       الـAudioContext بيفضل موقوف فالتكات مش بتتسمع، والملفات بتشتغل عادي. */
     const play = (el: HTMLAudioElement | null) => {
       if (!el) return;
       try {
         el.currentTime = 0;
+        el.volume = 1;
         const pr = el.play();
         if (pr && typeof pr.catch === 'function') pr.catch(() => {});
       } catch {
         /* المتصفح رفض التشغيل */
       }
+    };
+
+    /* فتح الصوت في نفس لمحة الضغط: كل ملف بيتشغل صامت لجزء من الثانية ويتقفل.
+       من غير كده iOS بيرفض أي play() بعد كده لأنه مش جوه لمسة. */
+    const prime = () => {
+      [tickAudio, finalAudio].forEach((el) => {
+        if (!el) return;
+        try {
+          el.muted = true;
+          const pr = el.play();
+          const reset = () => {
+            el.pause();
+            el.currentTime = 0;
+            el.muted = false;
+          };
+          if (pr && typeof pr.then === 'function') pr.then(reset, () => { el.muted = false; });
+          else reset();
+        } catch {
+          el.muted = false;
+        }
+      });
     };
 
     /* ---------- الرمل: النص العلوي بيفضى والسفلي بيتملي ---------- */
@@ -253,7 +246,7 @@ const pre = preloadCopy();
           last = value;
           setCount(value);
           /* آخر خطوة (الصفر) صوتها النقرة الأعمق بس، من غير تكرار */
-          if (p < 1) tick(760, 0.22, 0.06); /* الأربعة تكات بنفس الصوت بالظبط */
+          if (p < 1) play(tickAudio); /* الأربعة تكات: نفس الملف بالظبط */
         }
         if (p < 1) raf = window.requestAnimationFrame(frame);
         else {
@@ -261,7 +254,7 @@ const pre = preloadCopy();
           root.classList.add('is-ready');
           root.style.setProperty('--blur', '0px');
           setCount(0);
-          tick(196, 0.3, 0.22); /* صوت الدخول: أعمق وأطول، مختلف عن التكات */
+          play(finalAudio); /* صوت الدخول: أعمق وأطول، مختلف عن التكات */
           window.setTimeout(leave, 800);
         }
       };
@@ -272,7 +265,6 @@ const pre = preloadCopy();
     /* ---------- الشرخ: صوت + اهتزاز + خطوط على الزجاج، في نفس اللحظة ---------- */
     const crack = () => {
       play(crackAudio);
-      tick(1180, 0.24, 0.07);
       try {
         if (typeof navigator.vibrate === 'function') navigator.vibrate([12, 40, 18]);
       } catch {
@@ -290,6 +282,7 @@ const pre = preloadCopy();
     const onEnter = () => {
       if (pressed) return;
       pressed = true;
+      prime();
       if (enterBtn) enterBtn.hidden = true;
       if (reduce) {
         root.classList.add('is-focus');
