@@ -9,20 +9,21 @@ type Props = {
   names: Sage[];
   note?: string;
   more?: { label: string; href: string };
+  showTitle?: boolean;
 };
-const { anchor, kicker, heading, lede, paragraphs = [], names, note, more } = Astro.props;
+const { anchor, kicker, heading, lede, paragraphs = [], names, note, more, showTitle = true } = Astro.props;
 const href = (p: string) => (import.meta.env.BASE_URL || '/') + p.replace(/^\//, '');
 /* أرقام عربية-هندية زي باقي الموقع */
 const ar = (value: number) => String(value).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
 ---
 
-<section class="sages" id={anchor} aria-labelledby="sages-title">
+<section class="sages" id={anchor} aria-labelledby={showTitle ? 'sages-title' : undefined}>
   <div class="wrap sages__inner">
     <div class="sages__head">
       <span class="sages__kicker">{kicker}</span>
       <span class="sages__line" aria-hidden="true"></span>
     </div>
-    <h2 class="sages__title" id="sages-title">{heading}</h2>
+    {showTitle && <h2 class="sages__title" id="sages-title">{heading}</h2>}
     {lede && <p class="sages__lede">{lede}</p>}
     {paragraphs.map((p) => <p class="sages__p">{p}</p>)}
     <ol class="sages__list">
