@@ -438,3 +438,17 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 @media (max-width: 420px) {
   .pl__dial { margin-block-start: -114px; }
 }
+
+/* سطر الحاشية تحت بلاطة الدخول: صغير وهادي، مش ذهبي ومش عنوان رابع */
+.pl__note {
+  margin: 0;
+  max-width: 36ch;
+  font-family: var(--font-body);
+  font-size: clamp(.66rem, 1.05vw, .78rem);
+  line-height: 1.7;
+  letter-spacing: .01em;
+  text-align: center;
+  color: var(--ink);
+  opacity: .58;
+}
+html[data-theme="night"] .pl__note { opacity: .7; }
