@@ -12,7 +12,7 @@ import AdminDialog from '../components/AdminDialog.astro';
 import Preloader from '../components/Preloader.astro';
 import ExitScreen from '../components/ExitScreen.astro';
 import SiteNav from '../components/SiteNav.astro';
-import PageNav from '../components/PageNav.astro';
+import PageSteps from '../components/PageSteps.astro';
 import { BASE, site } from '../data/site';
 import { seo } from '../data/copy';
 
@@ -126,7 +126,7 @@ const canonical = `${site}${path}/`;
     <main id="main">
       {nav && <SiteNav />}
       <slot />
-      {nav && <PageNav />}
+      {nav && <PageSteps />}
     </main>
     {footer && <Footer />}
     {dock && <BottomBar />}

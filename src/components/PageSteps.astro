@@ -1,0 +1,42 @@
+---
+/* التنقل بين الصفحات: سهمين بس، من غير أي كتابة.
+   الاتجاه واحد: قائمة مسارات مرتّبة (sequence)، والسهمين بيمشوا عليها
+   خطوة خطوة. أول المدخلات مالوش سهم ورا، وآخرها مالوش سهم قدام. */
+import Icon from './Icon.astro';
+import { BASE } from '../data/site';
+import { cleanPath, sequence } from '../data/nav';
+
+const path = cleanPath(Astro.url.pathname, BASE);
+const at = sequence.findIndex((entry) => entry.path === path && !entry.hash);
+const here = at >= 0 ? at : sequence.findIndex((entry) => entry.path === path);
+const prev = here > 0 ? sequence[here - 1] : null;
+const next = here >= 0 && here < sequence.length - 1 ? sequence[here + 1] : null;
+const u = (href: string) => `${BASE}${href.replace(/^\//, '')}`;
+---
+
+{
+  here >= 0 && (
+    <nav class="steps" aria-label="التنقل بين الصفحات">
+      <div class="wrap steps__inner">
+        {prev ? (
+          <a class="steps__btn steps__btn--prev" href={u(prev.href)} aria-label="الصفحة السابقة" rel="prev">
+            <Icon name="arrow" size={24} />
+          </a>
+        ) : (
+          <span class="steps__btn steps__btn--prev is-off" aria-hidden="true">
+            <Icon name="arrow" size={24} />
+          </span>
+        )}
+        {next ? (
+          <a class="steps__btn steps__btn--next" href={u(next.href)} aria-label="الصفحة التالية" rel="next">
+            <Icon name="arrow" size={24} />
+          </a>
+        ) : (
+          <span class="steps__btn steps__btn--next is-off" aria-hidden="true">
+            <Icon name="arrow" size={24} />
+          </span>
+        )}
+      </div>
+    </nav>
+  )
+}

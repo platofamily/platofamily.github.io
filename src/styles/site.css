@@ -1628,86 +1628,37 @@ main { padding-block-start: var(--header-h); }
 /* خط واحد بيرسم المسار كله: علامة لكل صفحة، واللي انت واقف عليها مليانة وطويلة.
    تحته سطر واحد: اللي قبلها، الموضع، واللي بعدها مسمّى بنوعه.
    آخر الموقع مفيش «اللي بعدها» أصلاً: مفيش لينك ومفيش سهم، جملة ساكنة بس. */
-.pager { margin-block-start: clamp(38px, 7vw, 74px); border-block-start: 1px solid var(--rule); }
-.pager__inner { padding-block: clamp(16px, 3vw, 26px) clamp(20px, 4vw, 34px); }
-.pager__head {
-  display: grid;
-  gap: 10px;
-  margin-block-end: clamp(16px, 3vw, 26px);
-}
-.pager__where {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0;
-  font-size: var(--t-7);
-  color: var(--muted);
-}
-.pager__scope { letter-spacing: 0; }
-.pager__count {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .02em;
-  white-space: nowrap;
-}
-.pager__rail {
+/* --------------------------- سهمين للتنقل --------------------------- */
+/* من غير أي كتابة. السهمين بيمشوا على قائمة المسارات المرتّبة. */
+.steps { margin-block-start: clamp(38px, 7vw, 74px); border-block-start: 1px solid var(--rule); }
+.steps__inner {
   display: flex;
   align-items: center;
-  gap: 6px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  direction: rtl;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: clamp(16px, 3vw, 26px) clamp(20px, 4vw, 34px);
 }
-.pager__mark {
-  flex: 1 1 0;
-  min-width: 6px;
-  height: 2px;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--ink) 14%, transparent);
-}
-.pager__mark.is-past { background: color-mix(in srgb, var(--ink) 42%, transparent); }
-.pager__mark.is-here {
-  flex: 2.2 1 0;
-  height: 4px;
-  background: var(--ink);
-}
-.pager__steps {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(14px, 3vw, 40px);
-  align-items: start;
-}
-.pager__step {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-  padding-block: 6px;
-  text-decoration: none;
-  color: var(--ink);
-}
-.pager__step--next { justify-items: end; text-align: end; }
-.pager__step--back { justify-items: start; text-align: start; }
-.pager__kicker {
+.steps__btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: var(--t-7);
-  color: var(--muted);
-  white-space: nowrap;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink);
+  background: none;
+  text-decoration: none;
+  transition: border-color .2s var(--ease), color .2s var(--ease), background-color .2s var(--ease);
 }
-.pager__arrow { display: inline-block; }
-.pager__arrow--back { transform: scaleX(-1); }
-.pager__title {
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: var(--t-3);
-  overflow-wrap: anywhere;
-}
-a.pager__step:hover .pager__title,
-a.pager__step:focus-visible .pager__title { color: var(--accent); }
-a.pager__step:hover .pager__kicker,
-a.pager__step:focus-visible .pager__kicker { color: var(--accent); }
+.steps__btn:hover { border-color: var(--ink); color: var(--accent); }
+.steps__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.steps__btn svg { width: 24px; height: 24px; }
+/* في RTL: «السابق» ناحية اليمين، فالسهم بيتقلب */
+.steps__btn--prev svg { transform: scaleX(-1); }
+.steps__btn.is-off { opacity: .32; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .steps__btn { transition: none; } }
+
 /* نهاية المسار: مفيش لينك، مفيش سهم، ولون أهدى — مش دعوة للانتقال */
 .pager__step.is-end { cursor: default; }
 .pager__step.is-end .pager__kicker { opacity: .75; }
@@ -2895,6 +2846,44 @@ h1:not(.wordmark), h2, h3, h4, .gt__node, .num__label { letter-spacing: normal !
 .lin__person b { font-family: var(--font-head); font-weight: 600; font-size: var(--t-4); color: var(--ink); line-height: 1.35; }
 .lin__person small { font-size: var(--t-7); color: var(--muted); }
 .lin__person--vice b { color: var(--ink-2); }
+/* العلامة والتسليم والأساس: النود، والخط الأحمر المتقطّع، وبادج «تسليم».
+   دي كانت اتشالت بالغلط مع بلوك تاني، ورجعت من ستايل الموقع المنشور. */
+.lin__row { grid-template-columns: 14px 168px minmax(0, .9fr) minmax(0, 1.1fr); column-gap: clamp(10px, 1.6vw, 22px); position: relative; }
+.lin__node { width: 9px; height: 9px; border: 1px solid color-mix(in srgb, #17140f 55%, transparent); border-radius: 50%; background: var(--surface); place-self: center; }
+.lin__row.is-current .lin__node { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
+.lin__row.is-pass .lin__node { border-color: var(--red); }
+.lin__pass {
+  position: absolute;
+  inset-block-start: -7px;
+  inset-inline-start: 18px;
+  padding-inline: 4px;
+  background: var(--surface);
+  color: var(--red);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.lin__row.is-pass .lin__person b { text-decoration: underline 1px dotted color-mix(in srgb, var(--red) 55%, transparent); text-underline-offset: 4px; }
+.lin__base { position: absolute; inset-block-start: clamp(4px, 1vw, 8px); inset-inline-start: 18px; font-family: var(--font-head); font-size: var(--t-7); color: var(--red); letter-spacing: 0; }
+.lin__row.is-base { margin-block-start: 8px; border-block-start: 1px solid color-mix(in srgb, #17140f 45%, transparent); background: linear-gradient(color-mix(in srgb, #17140f 0%, transparent) 22%, color-mix(in srgb, #17140f 4%, transparent)); padding-block: clamp(18px, 3vw, 26px) clamp(10px, 2vw, 16px); }
+.lin__row.is-base .lin__person b { font-size: var(--t-4); }
+.lin__row.is-base .lin__year { color: var(--ink); font-size: var(--t-6); }
+.lin__row.is-base .lin__node { width: 13px; height: 13px; background: var(--red); border-color: var(--red); }
+.lin__row .lin__person b { transition: color .18s var(--ease), text-decoration-color .18s var(--ease); }
+.lin__row .lin__node { transition: transform .18s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease); }
+.lin__row:hover .lin__node,
+.lin__row:focus-within .lin__node { background: var(--red); border-color: var(--red); transform: scale(1.35); }
+.lin__row:hover .lin__person b { color: var(--red); }
+@media (prefers-reduced-motion: reduce) {
+  .lin__row .lin__person b, .lin__row .lin__node, .gen-frame__corner { transition: none; }
+  .lin__row:hover .lin__node, .lin__row:focus-within .lin__node { transform: none; }
+}
+@media (max-width: 759px) {
+  .lin__row { grid-template-columns: 14px minmax(0, 1fr); row-gap: 4px; }
+  .lin__year, .lin__person { grid-column: 2; }
+  .lin__pass { padding-inline: 3px; inset-block-start: -7px; inset-inline-start: 16px; }
+}
+
 @media (max-width: 759px) {
   .lin__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 6px; }
   .lin__year { grid-column: 1 / -1; }
