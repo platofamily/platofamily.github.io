@@ -1177,8 +1177,6 @@ main { padding-block-start: var(--header-h); }
 /* --------------------------- الأرشيف --------------------------- */
 #intro .prose p + p,
 .prose p + p { margin-block-start: 14px; }
-.lead-card__row span { color: var(--muted); font-size: var(--t-6); }
-.lead-card__row b { font-family: var(--font-head); font-weight: 600; font-size: var(--t-5); }
 
 .shelf__row--wrap .book {
   width: clamp(58px, 13vw, 74px);
@@ -1304,7 +1302,6 @@ main { padding-block-start: var(--header-h); }
   flex-wrap: wrap;
   gap: 10px;
 }
-.subnav__item svg { color: var(--accent); }
 
 .subnav__back {
   display: inline-block;
@@ -1532,9 +1529,6 @@ main { padding-block-start: var(--header-h); }
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   font-weight: 600;
 }
-.next-page a { display: inline-grid; gap: 6px; text-decoration: none; color: var(--ink); }
-.next-page a:hover .next-page__title { color: var(--accent); }
-.next-page__title svg { width: 16px; height: 16px; transform: scaleX(-1); }
 
 .sidebar__link.is-current { color: var(--accent); }
 .sidebar__sub a.is-current { color: var(--accent); font-weight: 600; }
@@ -2302,9 +2296,6 @@ main > :last-child::before {
 }
 .askpanel__link:hover { color: var(--accent); }
 
-.ask__change { justify-self: start; min-height: 44px; padding: 8px 2px; border: 0; border-block-end: 1px solid var(--rule); background: transparent; color: var(--muted); font: inherit; font-size: var(--t-6); cursor: pointer; }
-.ask__change:hover { color: var(--ink); border-block-end-color: var(--accent); }
-
 /* =================== أنت من شُعبة إيه =================== */
 .matcher { padding-block: clamp(30px, 6vw, 54px); border-block-start: 1px solid var(--rule-soft); }
 .matcher__stage { border: 1px solid var(--rule); padding: clamp(16px, 3.4vw, 26px); background: color-mix(in srgb, var(--paper-2) 45%, transparent); }
@@ -2893,7 +2884,6 @@ body.is-preview { padding-block-start: 34px; }
 
 /* محرّر الأقسام */
 .ed { display: grid; gap: 10px; margin-block-start: 12px; }
-.ed__group > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; cursor: pointer; font-family: var(--font-head); }
 .ed__items { display: grid; gap: 8px; padding: 0 12px 12px; }
 .ed__item { display: grid; grid-template-columns: 22px 1fr 1fr 1fr auto auto; gap: 8px; align-items: end; padding: 10px; border: 1px solid var(--rule-soft); border-radius: 3px; background: var(--paper); }
 .ed__item.is-drag { opacity: .5; }
