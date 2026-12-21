@@ -3521,3 +3521,86 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   padding-block-end: 2px;
 }
 .sages__more:hover { border-block-end-color: var(--ink); }
+
+/* ------------------- إطار القيادات والأجيال ------------------- */
+/* الفريم: خط واحد رفيع وأربع زوايا مرسومة، وزن خفيف عشان مايتقلش */
+.gen-frame {
+  position: relative;
+  border: 1px solid color-mix(in srgb, #17140f 22%, transparent);
+  padding: clamp(20px, 4.4vw, 48px) clamp(14px, 3.6vw, 44px) clamp(18px, 3.4vw, 36px);
+  background: color-mix(in srgb, #17140f 2.5%, var(--surface));
+}
+.gen-frame__corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 0 solid var(--ink);
+  opacity: .55;
+}
+.gen-frame__corner--a { inset-block-start: -1px; inset-inline-end: -1px; border-block-start-width: 1px; border-inline-end-width: 1px; }
+.gen-frame__corner--b { inset-block-start: -1px; inset-inline-start: -1px; border-block-start-width: 1px; border-inline-start-width: 1px; }
+.gen-frame__corner--c { inset-block-end: -1px; inset-inline-end: -1px; border-block-end-width: 1px; border-inline-end-width: 1px; }
+.gen-frame__corner--d { inset-block-end: -1px; inset-inline-start: -1px; border-block-end-width: 1px; border-inline-start-width: 1px; }
+.gen-frame .sec__head { margin-block-end: clamp(16px, 3vw, 28px); }
+.gen-frame__note { margin-block-start: clamp(16px, 3vw, 26px); padding-block-start: clamp(12px, 2.2vw, 18px); border-block-start: 1px solid var(--rule); }
+
+/* خط التسليم: من نائب جيل لمقرر الجيل اللي بعده */
+.tl__item--pass { padding-block-start: 14px; }
+.tl__pass {
+  position: absolute;
+  inset-inline-start: 4px;
+  inset-block-start: -6px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  color: color-mix(in srgb, var(--red) 78%, var(--ink));
+}
+.tl__pass em {
+  font-style: normal;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.tl__item--pass .tl__dot { border-color: var(--red); }
+@media (max-width: 520px) {
+  .tl__pass { inset-inline-start: 0; }
+  .tl__pass em { display: none; }
+}
+
+/* ------------------- خط الأجيال: السكة والتسليم ------------------- */
+.lin { position: relative; }
+.lin::before {
+  content: "";
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-start: 5px;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, #17140f 26%, transparent) 12%, color-mix(in srgb, #17140f 26%, transparent) 88%, transparent);
+}
+.lin__row { position: relative; grid-template-columns: 14px 168px minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(10px, 1.6vw, 24px); }
+.lin__node {
+  width: 9px; height: 9px; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, #17140f 55%, transparent);
+  background: var(--surface);
+  align-self: center;
+  justify-self: center;
+}
+.lin__row.is-current .lin__node { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
+.lin__row.is-pass .lin__node { border-color: var(--red); }
+.lin__pass {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: -1px;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--red);
+  letter-spacing: 0;
+  padding-inline-start: 6px;
+  background: var(--surface);
+}
+.lin__row.is-pass .lin__person b { text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--red) 55%, transparent); }
+@media (max-width: 759px) {
+  .lin__row { grid-template-columns: 14px minmax(0, 1fr) minmax(0, 1fr); }
+  .lin__pass { inset-inline-end: auto; inset-inline-start: 0; inset-block-start: -2px; }
+}

@@ -8,12 +8,18 @@ const { anchor, heading, items, note } = Astro.props;
 
 <section class="sec sec--tl" id={anchor}>
   <div class="wrap">
-    <div class="sec__head sec__head--big">
-      <span class="ring" aria-hidden="true" />
-      <h2>{heading}</h2>
-      <span class="rule" aria-hidden="true" />
+    <div class="gen-frame">
+      <span class="gen-frame__corner gen-frame__corner--a" aria-hidden="true"></span>
+      <span class="gen-frame__corner gen-frame__corner--b" aria-hidden="true"></span>
+      <span class="gen-frame__corner gen-frame__corner--c" aria-hidden="true"></span>
+      <span class="gen-frame__corner gen-frame__corner--d" aria-hidden="true"></span>
+      <div class="sec__head sec__head--big">
+        <span class="ring" aria-hidden="true" />
+        <h2>{heading}</h2>
+        <span class="rule" aria-hidden="true" />
+      </div>
+      <Timeline items={items} />
+      <p class="prose prose--note gen-frame__note">{note}</p>
     </div>
-    <Timeline items={items} />
-    <p class="prose prose--note">{note}</p>
   </div>
 </section>

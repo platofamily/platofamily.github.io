@@ -3,12 +3,23 @@ import type { Generation } from '../data/content';
 
 type Props = { items: Generation[] };
 const { items } = Astro.props;
+/* التسليم: اللي كان نائب في جيل بيبقى مقرر في الجيل اللي بعده — الخط بيربط الاتنين */
+const isPass = (i: number) => i > 0 && items[i].head === items[i - 1].vice;
 ---
 
 <ol class="tl">
   {
-    items.map((g) => (
-      <li class={`tl__item${g.current ? ' tl__item--current' : ''}`}>
+    items.map((g, i) => (
+      <li class={`tl__item${g.current ? ' tl__item--current' : ''}${isPass(i) ? ' tl__item--pass' : ''}`}>
+        {isPass(i) && (
+          <span class="tl__pass" aria-hidden="true">
+            <svg viewBox="0 0 24 26" width="18" height="20" fill="none" stroke="currentColor" stroke-width="1">
+              <path d="M12 25V13a5 5 0 0 1 5-5h4" stroke-dasharray="2 2" />
+              <path d="M18 5l3 3-3 3" />
+            </svg>
+            <em>تسليم</em>
+          </span>
+        )}
         <span class="tl__dot" aria-hidden="true" />
         <span class="tl__year">{g.year}</span>
         <div class="tl__card">

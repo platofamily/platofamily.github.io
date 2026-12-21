@@ -25,12 +25,16 @@ export async function renderGenerations() {
   const rows = [...gens].reverse();
 
   if (list) {
+    /* نفس قاعدة الإطار: اللي كان نائب بقى مقرر في الجيل اللي بعده */
+    const passes = (i: number) => i + 1 < rows.length && rows[i].head === rows[i + 1].vice;
     list.innerHTML = rows
       .map(
-        (g) =>
-          `<li class="lin__row${g.current ? ' is-current' : ''}"><span class="lin__year">${yearHtml(g)}</span><span class="lin__person"><b>${esc(g.head)}</b><small>مقرر الأسرة</small></span><span class="lin__person lin__person--vice"><b>${esc(
+        (g, i) =>
+          `<li class="lin__row${g.current ? ' is-current' : ''}${passes(i) ? ' is-pass' : ''}"><span class="lin__node" aria-hidden="true"></span><span class="lin__year">${yearHtml(
+            g
+          )}</span><span class="lin__person"><b>${esc(g.head)}</b><small>مقرر الأسرة</small></span><span class="lin__person lin__person--vice"><b>${esc(
             g.vice
-          )}</b><small>نائب مقرر الأسرة</small></span></li>`
+          )}</b><small>نائب مقرر الأسرة</small></span>${passes(i) ? '<span class="lin__pass">تسليم</span>' : ''}</li>`
       )
       .join('');
   }
