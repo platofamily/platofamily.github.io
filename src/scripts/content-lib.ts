@@ -57,7 +57,18 @@ function pathOf(el: Element, root: Element) {
   return parts.join('/');
 }
 
-export function collectEditable(root: Element, prefix: string): Editable[] {
+/* مفتاح كل نص لازم يحمل اسم الصفحة، وإلا نصين في نفس المكان في صفحتين
+   مختلفتين بيتلخبطوا في نفس المفتاح. */
+export const pageOf = () => {
+  const base = document.documentElement.dataset.base || '/';
+  const b = base.endsWith('/') ? base : `${base}/`;
+  let path = location.pathname;
+  if (path.startsWith(b)) path = `/${path.slice(b.length)}`;
+  path = path.replace(/\/index\.html$/, '/').replace(/\/$/, '');
+  return path || '/';
+};
+
+export function collectEditable(root: Element, prefix: string, page = ''): Editable[] {
   const out: Editable[] = [];
   root.querySelectorAll<HTMLElement>(SEL).forEach((el) => {
     if (el.children.length > 0) return;
@@ -94,7 +105,8 @@ export function collectEditable(root: Element, prefix: string): Editable[] {
     }
     const parts = [near && near !== group ? near : group, rowName, type].filter(Boolean);
     const label = parts.join(' — ');
-    out.push({ key: prefix + pathOf(el, root), value, el, group, label });
+    const raw = prefix + pathOf(el, root);
+    out.push({ key: page ? `${page}|${raw}` : raw, value, el, group, label });
   });
   return out;
 }
@@ -117,13 +129,13 @@ export function writeLocal(map: Record<string, string>) {
   }
 }
 
-function applyMap(map: Record<string, string>) {
-  if (!Object.keys(map).length) return;
+function applyMap(map: Record<string, string>, page = '') {
+  if (!map || !Object.keys(map).length) return;
   const main = document.getElementById('main');
   const footer = document.querySelector('footer');
   const nodes: Editable[] = [];
-  if (main) nodes.push(...collectEditable(main, 'm:'));
-  if (footer) nodes.push(...collectEditable(footer, 'f:'));
+  if (main) nodes.push(...collectEditable(main, 'm:', page));
+  if (footer) nodes.push(...collectEditable(footer, 'f:', page));
   nodes.forEach((node) => {
     const next = map[node.key];
     if (typeof next === 'string' && next.trim() && next !== node.value) {
@@ -133,7 +145,21 @@ function applyMap(map: Record<string, string>) {
 }
 
 export async function applyContent() {
-  /* مصدر واحد للنص: site.json وقت البناء. اللي هنا معاينة محلية بس، مش نشر. */
-  applyMap(readLocal());
+  /* ترتيب الأولوية: اللي على المتصفح (معاينة) يغلب اللي منشور،
+     والمنشور (site.json → pageText) يغلب النص الأصلي في الصفحة. */
+  const page = pageOf();
+  try {
+    const base = document.documentElement.dataset.base || '/';
+    const b = base.endsWith('/') ? base : `${base}/`;
+    const res = await fetch(`${b}data/site.json`, { cache: 'no-cache' });
+    if (res.ok) {
+      const data = await res.json();
+      const published = data && data.pageText && data.pageText[page];
+      if (published && typeof published === 'object') applyMap(published as Record<string, string>, page);
+    }
+  } catch {
+    /* مفيش شبكة: النص الأصلي بيفضل */
+  }
+  applyMap(readLocal(), page);
 }
 

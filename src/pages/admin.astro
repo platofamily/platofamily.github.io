@@ -424,8 +424,9 @@ const PREVIEW_PAGES = [
       const main = doc.getElementById('main');
       const footer = doc.querySelector('footer');
       const items: Editable[] = [];
-      if (main) items.push(...collectEditable(main, 'm:'));
-      if (footer) items.push(...collectEditable(footer, 'f:'));
+      /* المفتاح مربوط بالصفحة، فالنص بيتنشر لصفحته بس */
+      if (main) items.push(...collectEditable(main, 'm:', path));
+      if (footer) items.push(...collectEditable(footer, 'f:', path));
       fieldsEl.innerHTML = '';
       const groups: { name: string; items: Editable[] }[] = [];
       items.forEach((item) => {
@@ -583,7 +584,20 @@ const PREVIEW_PAGES = [
     const fromEd: SiteData | null = typeof ed === 'function' ? ed() : null;
     const base: SiteData = fromEd || siteModel || { generations: [], members: [], text: {}, apply: { formUrl: '', opensAt: '', closesAt: '' }, albums: [], events: [] };
     const text = { ...(base.text || {}), ...collectFields() };
-    return { ...base, text };
+    /* كل تعديلات الصفحات المحفوظة على المتصفح بتتنشر مع بعضها:
+       المفتاح شكله «/archive|m:...» فبنفصل الصفحة عن العنصر. */
+    const pageText: Record<string, Record<string, string>> = { ...(base.pageText || {}) };
+    const local = readLocal();
+    Object.keys(local).forEach((key) => {
+      const bar = key.indexOf('|');
+      if (bar < 0) return;
+      const page = key.slice(0, bar);
+      const field = key.slice(bar + 1);
+      const value = (local[key] || '').trim();
+      if (!page || !field || !value) return;
+      pageText[page] = { ...(pageText[page] || {}), [field]: value };
+    });
+    return { ...base, text, pageText };
   }
 
   async function publish() {

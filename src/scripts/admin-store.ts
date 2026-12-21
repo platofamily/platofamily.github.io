@@ -64,7 +64,13 @@ export async function publishSite(model: SiteData): Promise<PublishResult> {
   } catch {
     current = {};
   }
-  const payload = { ...emptyData, ...current, ...model, text: { ...(current.text as object || {}), ...(model.text || {}) } };
+  const payload = {
+    ...emptyData,
+    ...current,
+    ...model,
+    text: { ...((current.text as object) || {}), ...(model.text || {}) },
+    pageText: { ...((current.pageText as object) || {}), ...((model as any).pageText || {}) },
+  };
   const body = JSON.stringify(payload, null, 2);
   const bytes = new TextEncoder().encode(body);
   let bin = '';

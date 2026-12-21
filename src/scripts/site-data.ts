@@ -10,6 +10,8 @@ export type SiteData = {
   apply: { state: string; openText?: string; soonText?: string; formUrl: string; opensAt: string; closesAt: string };
   albums: { id: string; title: string; cover: string; photos: string[] }[];
   events: { id: string; title: string; kind: string; count: string; href: string }[];
+  /* نص الصفحات المنشور من الإدارة: مسار الصفحة → مفتاح العنصر → النص */
+  pageText?: Record<string, Record<string, string>>;
 };
 
 export const PREVIEW_KEY = 'plato-preview';
@@ -21,6 +23,7 @@ export const emptyData: SiteData = {
   apply: { state: 'closed', openText: 'التقديم مفتوح حاليًا', soonText: 'التقديم سيفتح قريبًا', formUrl: '', opensAt: '', closesAt: '' },
   albums: [],
   events: [],
+  pageText: {},
 };
 
 const baseUrl = () => {
