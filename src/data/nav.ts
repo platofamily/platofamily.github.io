@@ -8,6 +8,7 @@ export const pages: Record<string, PageInfo> = {
   '/philosophy': { title: 'قسم الفلسفة', section: 'قسم الفلسفة', sectionHref: '/philosophy' },
   '/about': { title: 'اتعرف علينا' },
   '/work': { title: 'بنعمل ايه', section: 'بنعمل ايه', sectionHref: '/work' },
+  '/philosophy/sages': { title: 'الحكماء السبعة', section: 'قسم الفلسفة', sectionHref: '/philosophy' },
   '/archive': { title: 'أرشيف PLATO', section: 'أرشيف PLATO', sectionHref: '/archive' },
   '/archive/media': { title: 'ميديا PLATO', section: 'أرشيف PLATO', sectionHref: '/archive' },
   '/join': { title: 'خليك معانا', section: 'خليك معانا', sectionHref: '/join' },
@@ -42,10 +43,11 @@ export const order: string[] = [
   '/about',
   '/work',
   '/archive',
+  '/philosophy/sages',
   '/archive/media',
   '/join',
-  '/join/contact',
   '/apply',
+  '/join/contact',
 ];
 
 export function cleanPath(pathname: string, base: string) {
@@ -214,34 +216,18 @@ const stepOf = (kind: 'page' | 'section', href: string, title: string): PagerSte
    - الوجهة صفحة دخول قسم: «القسم اللي قبله / بعده»، سواء كنت جوّه قسم أو على صفحة عامة.
    - مفيش خانتين بيروحوا نفس المكان، والخانة اللي ملهاش وجهة مش بتترسم. */
 export function pagerState(path: string, activeIndex: number): PagerState {
-  const section = sectionFor(path);
-  const inSection = !!section && activeIndex >= 0;
   let pagePrev: PagerStep | null = null;
   let pageNext: PagerStep | null = null;
   let secPrev: PagerStep | null = null;
   let secNext: PagerStep | null = null;
   let meta = '';
+  const key = (v: string) => v.replace(/\/$/, '') || '/';
+  const section = sectionFor(path);
 
-  if (inSection && section) {
-    const subs = section.subs;
-    const i = activeIndex;
-    if (i > 0) pagePrev = stepOf('page', subs[i - 1].href, subs[i - 1].label);
-    if (i < subs.length - 1) pageNext = stepOf('page', subs[i + 1].href, subs[i + 1].label);
-    meta = `${section.label} · ${arDigits(i + 1)} من ${arDigits(subs.length)}`;
-    const sIndex = sectionModels.findIndex((entry) => entry.root === section.root);
-    if (sIndex > 0) secPrev = stepOf('section', sectionModels[sIndex - 1].root, sectionModels[sIndex - 1].label);
-    if (sIndex >= 0 && sIndex < sectionModels.length - 1)
-      secNext = stepOf('section', sectionModels[sIndex + 1].root, sectionModels[sIndex + 1].label);
-  } else {
-    /* صفحة عامة: الجار هو صفحة دخول قسم تاني، فبيتقري كخطوة قسم */
+  if (!section) {
+    /* صفحة بره الأقسام (الرئيسية): اللي بعدها أول قسم، ومفيش اللي قبلها */
     const tIndex = topLevels.findIndex((entry) => entry.href === path);
     if (tIndex >= 0) {
-      for (let j = tIndex - 1; j >= 0; j -= 1) {
-        if (sectionModels.some((entry) => entry.root === topLevels[j].href)) {
-          secPrev = stepOf('section', topLevels[j].href, topLevels[j].label);
-          break;
-        }
-      }
       for (let j = tIndex + 1; j < topLevels.length; j += 1) {
         if (sectionModels.some((entry) => entry.root === topLevels[j].href)) {
           secNext = stepOf('section', topLevels[j].href, topLevels[j].label);
@@ -249,23 +235,33 @@ export function pagerState(path: string, activeIndex: number): PagerState {
         }
       }
     }
+    return { level: 'top', meta, pagePrev, pageNext, secPrev, secNext };
   }
 
-  /* جذر القسم صفحة كمان: أول صفحة جوّاه هي اللي بعده، وأول صفحة جوّاه ترجع له.
-     الفراغ ده هو اللي كان بيقطّع السلسلة عند /join. */
-  if (section) {
-    const key = (v: string) => v.replace(/\/$/, '') || '/';
-    const inner = section.subs.filter((sub) => sub.href.startsWith('/'));
-    if (key(path) === key(section.root) && !pageNext && inner.length) {
-      pageNext = stepOf('page', inner[0].href, inner[0].label);
-    }
-    const at = inner.findIndex((sub) => key(sub.href.split('#')[0]) === key(path));
-    if (at === 0 && !pagePrev) pagePrev = stepOf('page', section.root, section.label);
+  const sIndex = sectionModels.findIndex((entry) => entry.root === section.root);
+  const prevSection = sIndex > 0 ? sectionModels[sIndex - 1] : null;
+  const nextSection = sIndex >= 0 && sIndex < sectionModels.length - 1 ? sectionModels[sIndex + 1] : null;
+  /* المراسي مش صفحات: السلسلة بتمشي على الصفحات اللي ليها مسار بس */
+  const fixed = section.subs.filter((sub) => !sub.hash && sub.href.startsWith('/'));
+  const isRoot = key(path) === key(section.root);
+  const at = fixed.findIndex((sub) => key(sub.href.split('#')[0]) === key(path));
+
+  if (isRoot) {
+    if (fixed.length) pageNext = stepOf('page', fixed[0].href, fixed[0].label);
+    else if (nextSection) secNext = stepOf('section', nextSection.root, nextSection.label);
+    if (prevSection) secPrev = stepOf('section', prevSection.root, prevSection.label);
+    return { level: 'sub', meta, pagePrev, pageNext, secPrev, secNext };
   }
 
-  /* لو الخانتين بيروحوا نفس المكان، القسم مش بيتكرّر: خانة الصفحة هي اللي بتحمله */
-  if (secPrev && pagePrev && secPrev.href === pagePrev.href) secPrev = null;
-  if (secNext && pageNext && secNext.href === pageNext.href) secNext = null;
+  if (at >= 0) {
+    pagePrev =
+      at > 0
+        ? stepOf('page', fixed[at - 1].href, fixed[at - 1].label)
+        : stepOf('page', section.root, section.label);
+    if (at < fixed.length - 1) pageNext = stepOf('page', fixed[at + 1].href, fixed[at + 1].label);
+    else if (nextSection) secNext = stepOf('section', nextSection.root, nextSection.label);
+    meta = `${section.label} · ${arDigits(at + 1)} من ${arDigits(fixed.length)}`;
+  }
 
-  return { level: inSection ? 'sub' : 'top', meta, pagePrev, pageNext, secPrev, secNext };
+  return { level: 'sub', meta, pagePrev, pageNext, secPrev, secNext };
 }
