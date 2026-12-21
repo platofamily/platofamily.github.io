@@ -142,6 +142,11 @@ export const season = {
 
 /* فيديو الصفحة الرئيسية: المكان محجوز من دلوقتي، فلو الفيديو نزل الصفحة مش هتتحرك.
    البيانات في site.json → video: { url, poster } */
+const DEFAULT_VIDEO = {
+  url: '/assets/video/plato-intro.mp4',
+  poster: '/assets/video/plato-intro-poster.jpg',
+};
+
 const readVideo = (): { url: string; poster?: string } | null => {
   try {
     const file = path.join(process.cwd(), 'public', 'data', 'site.json');
@@ -151,9 +156,9 @@ const readVideo = (): { url: string; poster?: string } | null => {
       return { url: v.url.trim(), poster: typeof v.poster === 'string' ? v.poster : undefined };
     }
   } catch {
-    /* مفيش ملف: مفيش فيديو */
+    /* مفيش ملف: الفيلم الافتراضي */
   }
-  return null;
+  return DEFAULT_VIDEO;
 };
 
 export const video = readVideo();
