@@ -110,7 +110,7 @@ const archiveSections: SectionDef[] = [
     firstClass: 'prose__first',
     paragraphs: archive.intro.map((t) => ({ text: t })),
   },
-  { id: 'timeline', type: 'generations', anchor: 'timeline', heading: 'قيادات الأجيال', items: teamGenerations, note: archive.generationsNote },
+  { id: 'timeline', type: 'generations', anchor: 'timeline', heading: 'القيادات والأجيال', items: teamGenerations, note: archive.generationsNote },
   { id: 'identity', type: 'textBlock', anchor: 'identity', heading: 'هويتنا', paragraphs: archive.identity.map((t) => ({ text: t })) },
   { id: 'thanks', type: 'pullQuote', anchor: 'thanks', text: archive.thanks, mark: true },
   { id: 'impact', type: 'textBlock', anchor: 'impact', heading: 'أثرنا في القسم', paragraphs: archive.impact.map((t) => ({ text: t })) },

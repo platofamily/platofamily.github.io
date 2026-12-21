@@ -36,7 +36,7 @@ const TYPE_LABEL: Record<string, string> = {
   natureBlock: 'بلوك طبيعة الدراسة',
   branchMatcher: 'محدد الشُّعبة',
   shelfHero: 'القيادة الحالية',
-  generations: 'قيادات الأجيال',
+  generations: 'القيادات والأجيال',
   contactList: 'بيانات تواصل',
   applyBlock: 'بلوك التقديم',
 };

@@ -83,13 +83,13 @@ export const sections: NavSection[] = [
 ];
 
 // «القيادات»: عنصر تنقل مستقل بيوصل لبلوك القيادة اللي موجود في الأرشيف
-// (القيادة الحالية + الأجيال والقيادات). مفيش صفحة جديدة ومفيش نص جديد.
+// (القيادة الحالية + القيادات والأجيال). مفيش صفحة جديدة ومفيش نص جديد.
 export const leadershipNav: NavSection = {
   label: 'القيادات',
   href: '/archive#shelf',
   children: [
     { label: 'القيادة الحالية', href: '/archive#shelf' },
-    { label: 'قيادات وأجيال PLATO', href: '/archive#timeline' },
+    { label: 'القيادات والأجيال', href: '/archive#timeline' },
   ],
 };
 export const leadershipHashes = ['#shelf', '#timeline'];
