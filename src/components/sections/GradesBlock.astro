@@ -56,5 +56,50 @@ const rows = [
         </tbody>
       </table>
     </div>
+
+    <div class="gpa-calc">
+      <label class="gpa-calc__label" for="gpa-input">احسب الـGPA بتاعك</label>
+      <input
+        class="gpa-calc__input"
+        id="gpa-input"
+        type="text"
+        inputmode="decimal"
+        dir="ltr"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="3,33"
+        aria-describedby="gpa-out"
+      />
+      <p class="gpa-calc__out" id="gpa-out" aria-live="polite"></p>
+    </div>
+
+    <script>
+      const input = document.getElementById('gpa-input') as HTMLInputElement | null;
+      const out = document.getElementById('gpa-out');
+      const steps: { min: number; name: string; letter: string }[] = [
+        { min: 4.0, name: 'امتياز', letter: 'A' },
+        { min: 3.666, name: 'امتياز منخفض', letter: 'A-' },
+        { min: 3.333, name: 'جيد جداً مرتفع', letter: 'B+' },
+        { min: 3.0, name: 'جيد جداً', letter: 'B' },
+        { min: 2.666, name: 'جيد جداً منخفض', letter: 'B-' },
+        { min: 2.333, name: 'جيد مرتفع', letter: 'C+' },
+        { min: 2.0, name: 'جيد', letter: 'C' },
+        { min: 1.666, name: 'جيد منخفض', letter: 'C-' },
+        { min: 1.333, name: 'مقبول', letter: 'D+' },
+        { min: 1.0, name: 'مقبول منخفض', letter: 'D' },
+      ];
+      const say = (text: string) => {
+        if (out) out.textContent = text;
+      };
+      input?.addEventListener('input', () => {
+        const raw = input.value.replace(/,/g, '.').replace(/[^0-9.]/g, '');
+        if (!raw || raw === '.') return say('');
+        const n = Number(raw);
+        if (!Number.isFinite(n)) return say('');
+        if (n > 4) return say('الرقم ده أعلى من سلم التقديرات');
+        const hit = steps.find((s) => n >= s.min);
+        say(hit ? `${hit.name} — ${hit.letter}` : 'راسب — F');
+      });
+    </script>
   </div>
 </section>
