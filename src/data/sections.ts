@@ -41,7 +41,6 @@ export type Section =
   | (Common & { type: 'pullLines'; label: string; lines: string[]; hero?: boolean })
   | (Common & { type: 'seasonBar'; href: string; label: string })
   | (Common & { type: 'doors'; label: string; doors: { title: string; href: string; join?: boolean }[] })
-  | (Common & { type: 'sages'; kicker: string; heading: string; lede?: string; paragraphs?: string[]; names: { name: string; line: string }[]; note?: string });
 
 export type PageDef = {
   id: string;

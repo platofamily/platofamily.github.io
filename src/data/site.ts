@@ -30,7 +30,6 @@ export const sections: NavSection[] = [
       { label: 'شُعبة تاريخ العلوم وفلسفتها', href: '/philosophy#science' },
       { label: 'شُعبة فلسفة السياسة', href: '/philosophy#politics' },
       { label: 'حساب التقديرات والـGPA', href: '/philosophy#grades' },
-      { label: 'الحكماء السبعة', href: '/philosophy/sages' },
     ],
   },
   {

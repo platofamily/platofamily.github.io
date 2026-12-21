@@ -1,4 +1,6 @@
 ---
+/* الشريط: من اليمين العلامة (لينك للرئيسية من أي صفحة)، وفي النص كلمة PLATO
+   كزرّ بيرجّعك لأول الصفحة اللي انت عليها، وعلى الشمال الثيم والبحث. */
 import LogoMark from './LogoMark.astro';
 import Icon from './Icon.astro';
 import { BASE } from '../data/site';
@@ -9,13 +11,14 @@ const isHome = cleanPath(Astro.url.pathname, BASE) === '/';
 
 <header class:list={['site-header', isHome && 'site-header--home']} id="site-header">
   <a class="site-header__logo" href={BASE} data-home-top aria-label="PLATO — الرئيسية">
-    <LogoMark size={34} cls="site-header__mark" />
+    <LogoMark size={32} cls="site-header__mark" />
   </a>
 
+  <button class="site-header__word" type="button" data-to-top aria-label="الرجوع لأول الصفحة">
+    <span class="wordmark">PLATO</span>
+  </button>
+
   <div class="site-header__actions">
-    <button class="icon-btn" type="button" data-search-open aria-label="البحث">
-      <Icon name="search" size={22} />
-    </button>
     <button
       class="icon-btn site-header__theme"
       type="button"
@@ -25,6 +28,9 @@ const isHome = cleanPath(Astro.url.pathname, BASE) === '/';
     >
       <span class="i-sun"><Icon name="sun" size={22} /></span>
       <span class="i-moon"><Icon name="moon" size={22} /></span>
+    </button>
+    <button class="icon-btn" type="button" data-search-open aria-label="البحث">
+      <Icon name="search" size={22} />
     </button>
   </div>
 </header>
@@ -42,4 +48,10 @@ const isHome = cleanPath(Astro.url.pathname, BASE) === '/';
     }
   });
 
+  /* كلمة PLATO في النص: مش لينك. بترجّعك لأول الصفحة اللي انت عليها */
+  document.querySelectorAll<HTMLElement>('[data-to-top]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
 </script>

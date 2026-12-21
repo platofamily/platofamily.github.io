@@ -92,9 +92,9 @@ export function collectEditable(root: Element, prefix: string, page = ''): Edita
     }
     const type = TYPE_LABEL[el.tagName.toLowerCase()] || 'نص';
     const near = headingNear(el, groupEl);
-    /* اسم الصف اللي العنصر جواه: اسم المقرر في الأجيال، اسم الحكيم في الحكماء،
+    /* اسم الصف اللي العنصر جواه: اسم المقرر في الأجيال، اسم الصفحة في القوائم،
        وعنوان العمود في الجداول. من غير كده كل حقل بيبقى «نص» ومش معروف لمين. */
-    const rowEl = el.closest('li, tr, article, .sages__card, .card, figure');
+    const rowEl = el.closest('li, tr, article, .card, figure');
     let rowName = '';
     if (rowEl) {
       const mark = rowEl.querySelector('b, strong, h3, h4');

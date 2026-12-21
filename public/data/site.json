@@ -98,25 +98,6 @@
     "/|m:section1/div0/p0/span0": "من يهتم، يسأل.",
     "/|m:section1/div0/p0/span1": "ومن يسأل، يبدأ.",
     "/|m:section1/div0/p0/span2": "ومن يبدأ، يصل.",
-    "/|m:section2/div0/div0/span0": "من نقش دلفي",
-    "/|m:section2/div0/h21": "الحكماء السبعة",
-    "/|m:section2/div0/p2": "قبل أفلاطون، وقبل أن تُكتب كلمة «فلسفة»، كان في اليونان سبعة رجال عُرفوا بالحكمة، ونُسبت إليهم نقوش معبد دلفي: «اعرف نفسك» و«لا شيء أكثر من اللازم».",
-    "/|m:section2/div0/ol3/li0/span1/span0": "طاليس المليطي",
-    "/|m:section2/div0/ol3/li0/span1/span1": "أول من عُرف بلقب الحكيم، وأول فيلسوف في اليونان.",
-    "/|m:section2/div0/ol3/li1/span1/span0": "بيتاكوس الميتيليني",
-    "/|m:section2/div0/ol3/li1/span1/span1": "حاكم ميتيلينه، وقف مع العامّة ضد النبلاء.",
-    "/|m:section2/div0/ol3/li2/span1/span0": "بياس البرييني",
-    "/|m:section2/div0/ol3/li2/span1/span1": "مشرّع وقاضٍ، عُرف بحزمه وعدله.",
-    "/|m:section2/div0/ol3/li3/span1/span0": "صولون الأثيني",
-    "/|m:section2/div0/ol3/li3/span1/span1": "المشرّع الذي قامت على قوانينه الديمقراطية الأثينية.",
-    "/|m:section2/div0/ol3/li4/span1/span0": "كليوبولوس الليندي",
-    "/|m:section2/div0/ol3/li4/span1/span1": "حاكم ليندوس، وتُنسب إليه حِكم كثيرة.",
-    "/|m:section2/div0/ol3/li5/span1/span0": "ميسون الخيني",
-    "/|m:section2/div0/ol3/li5/span1/span1": "فلّاح من قرية خيناي، اختاره أفلاطون سابع السبعة.",
-    "/|m:section2/div0/ol3/li6/span1/span0": "خيلون الإسبرطي",
-    "/|m:section2/div0/ol3/li6/span1/span1": "من أشهر من نُسبت إليه «اعرف نفسك».",
-    "/|m:section2/div0/p4/span0": "اسم الأسرة من أفلاطون، والسؤال من دلفي، والطريق بينهما هو ما نمشيه كل عام.",
-    "/|m:section2/div0/a5": "الحكاية كاملة",
     "/|m:div3/section0/div0/div0/h10/span0": "PLATO",
     "/|m:div3/section0/div0/div0/p2": "إحنا مش مجرد أسرة طلابية. إحنا PLATO.",
     "/|m:div3/div1/a0": "ابدأ التصفح في الموقع",
@@ -175,12 +156,5 @@
     "label": "",
     "facebook": "https://facebook.com/shahd.walid.911062",
     "whatsapp": "https://wa.me/201274574555"
-  },
-  "navOrder": {
-    "children": {
-      "/philosophy": [
-        "/philosophy/sages"
-      ]
-    }
   }
 }

@@ -12,7 +12,6 @@ import { teamGenerations } from './team';
 import { slogans } from './slogans';
 import { work } from './work';
 import type { Section as SectionDef } from './sections';
-import { SAGES_HOME } from './sages';
 
 const yearsServing = buildDate.getFullYear() - foundingYear;
 
@@ -211,7 +210,6 @@ const homeSections: SectionDef[] = [
       { title: 'خليك معانا', href: '/join', join: true },
     ],
   },
-  { ...SAGES_HOME, id: 'sages', anchor: 'sages' },
 ];
 
 export const PAGES: Record<string, SectionDef[]> = {
