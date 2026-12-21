@@ -30,11 +30,11 @@ export async function renderGenerations() {
     list.innerHTML = rows
       .map(
         (g, i) =>
-          `<li class="lin__row${g.current ? ' is-current' : ''}${passes(i) ? ' is-pass' : ''}"><span class="lin__node" aria-hidden="true"></span><span class="lin__year">${yearHtml(
+          `<li class="lin__row${g.current ? ' is-current' : ''}${passes(i) ? ' is-pass' : ''}${i === rows.length - 1 ? ' is-base' : ''}"><span class="lin__node" aria-hidden="true"></span><span class="lin__year">${yearHtml(
             g
           )}</span><span class="lin__person"><b>${esc(g.head)}</b><small>مقرر الأسرة</small></span><span class="lin__person lin__person--vice"><b>${esc(
             g.vice
-          )}</b><small>نائب مقرر الأسرة</small></span>${passes(i) ? '<span class="lin__pass">تسليم</span>' : ''}</li>`
+          )}</b><small>نائب مقرر الأسرة</small></span>${passes(i) ? '<span class="lin__pass">تسليم</span>' : ''}${i === rows.length - 1 ? '<span class="lin__base">الأساس</span>' : ''}</li>`
       )
       .join('');
   }

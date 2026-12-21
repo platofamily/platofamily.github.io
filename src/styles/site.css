@@ -3604,3 +3604,40 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   .lin__row { grid-template-columns: 14px minmax(0, 1fr) minmax(0, 1fr); }
   .lin__pass { inset-inline-end: auto; inset-inline-start: 0; inset-block-start: -2px; }
 }
+
+/* الأساس: أقدم جيل مش آخر سطر، هو اللي الخط كله قايم عليه */
+.lin__row.is-base {
+  margin-block-start: 8px;
+  padding-block: clamp(18px, 3vw, 26px) clamp(10px, 2vw, 16px);
+  border-block-start: 1px solid color-mix(in srgb, #17140f 45%, transparent);
+  background: linear-gradient(to top, color-mix(in srgb, #17140f 4%, transparent), transparent 78%);
+}
+.lin__row.is-base .lin__person b { font-size: var(--t-3); }
+.lin__row.is-base .lin__year { color: var(--ink); font-size: var(--t-6); }
+.lin__row.is-base .lin__node { width: 13px; height: 13px; background: var(--red); border-color: var(--red); }
+.lin__base {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: clamp(4px, 1vw, 8px);
+  font-family: var(--font-head);
+  font-size: var(--t-7);
+  color: var(--red);
+  letter-spacing: 0;
+}
+@media (max-width: 759px) {
+  .lin__base { inset-inline-end: auto; inset-inline-start: 0; inset-block-start: 2px; }
+  .lin__row.is-base .lin__person b { font-size: var(--t-4); }
+}
+
+/* حركة ببلاش: ترانزيشن على الهوفر بس، مفيش مؤقتات ولا حاجة بتتحرك لوحدها */
+.lin__row .lin__person b { transition: color .18s var(--ease), text-decoration-color .18s var(--ease); }
+.lin__row .lin__node { transition: transform .18s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease); }
+.lin__row:hover .lin__node,
+.lin__row:focus-within .lin__node { transform: scale(1.35); background: var(--red); border-color: var(--red); }
+.lin__row:hover .lin__person b { color: var(--red); }
+.gen-frame__corner { transition: width .22s var(--ease), height .22s var(--ease); }
+.gen-frame:hover .gen-frame__corner { width: 26px; height: 26px; }
+@media (prefers-reduced-motion: reduce) {
+  .lin__row .lin__person b, .lin__row .lin__node, .gen-frame__corner { transition: none; }
+  .lin__row:hover .lin__node, .lin__row:focus-within .lin__node { transform: none; }
+}

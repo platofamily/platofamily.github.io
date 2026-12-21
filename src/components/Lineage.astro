@@ -25,7 +25,7 @@ const hands = (i: number) => i + 1 < rows.length && rows[i].head === rows[i + 1]
       <ol class="lin">
         {
           rows.map((g, i) => (
-            <li class={`lin__row${g.current ? ' is-current' : ''}${hands(i) ? ' is-pass' : ''}`}>
+            <li class={`lin__row${g.current ? ' is-current' : ''}${hands(i) ? ' is-pass' : ''}${i === rows.length - 1 ? ' is-base' : ''}`}>
               <span class="lin__node" aria-hidden="true" />
               <span class="lin__year">
                 {g.yearTo ? (
@@ -43,6 +43,7 @@ const hands = (i: number) => i + 1 < rows.length && rows[i].head === rows[i + 1]
                 <small>نائب مقرر الأسرة</small>
               </span>
               {hands(i) && <span class="lin__pass">تسليم</span>}
+              {i === rows.length - 1 && <span class="lin__base">الأساس</span>}
             </li>
           ))
         }
