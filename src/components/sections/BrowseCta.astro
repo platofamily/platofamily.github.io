@@ -1,0 +1,10 @@
+---
+import { BASE } from '../../data/site';
+type Props = { label?: string; href?: string };
+const { label = 'ابدأ التصفح في الموقع', href = '/philosophy' } = Astro.props;
+---
+<div class="wrap browse-cta">
+  <a class="btn btn--ghost browse-cta__btn" href={`${BASE}${href.replace(/^\//, '')}`}>
+    {label}
+  </a>
+</div>

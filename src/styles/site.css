@@ -3411,3 +3411,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   .grades__table th:first-child, .grades__table td:first-child { width: 32%; }
   .grades__pct { white-space: normal; }
 }
+
+/* زرار «ابدأ التصفح في الموقع» تحت المقولات */
+.browse-cta { display: flex; justify-content: center; padding-block: clamp(18px, 4vh, 34px) 0; }
+.browse-cta__btn { padding-inline: clamp(18px, 4vw, 28px); }

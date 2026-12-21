@@ -25,6 +25,12 @@
       "hero": true
     },
     {
+      "id": "browse",
+      "type": "browseCta",
+      "label": "ابدأ التصفح في الموقع",
+      "href": "/philosophy"
+    },
+    {
       "id": "numbers",
       "type": "numbers",
       "anchor": "numbers",
