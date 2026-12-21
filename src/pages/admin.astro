@@ -487,7 +487,11 @@ const PREVIEW_PAGES = [
           wrap.dataset.label = item.label;
           const cap = document.createElement('span');
           cap.className = 'admin__itemlabel';
-          cap.textContent = item.label;
+          /* اللافتة نوع العنصر بس (عنوان/فقرة/رابط)، والنص نفسه هو اللي
+             في الصندوق — فالصفحة بتتقرا زي ما هي مكتوبة، مش بأسامي مخترعة. */
+          cap.textContent = item.label.split(' — ').pop() || 'نص';
+          wrap.dataset.label = item.label;
+          wrap.title = item.label;
           const area = document.createElement('textarea');
           area.dir = 'auto';
           area.rows = value.length > 90 ? 3 : 1;
