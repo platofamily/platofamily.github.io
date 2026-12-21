@@ -50,12 +50,6 @@
       "logo": false
     },
     {
-      "id": "browse",
-      "type": "browseCta",
-      "label": "ابدأ التصفح في الموقع",
-      "href": "/philosophy"
-    },
-    {
       "id": "season",
       "type": "seasonBar",
       "href": "/apply",
