@@ -135,7 +135,7 @@ export const navSections: NavSection[] = orderBy(
 export const bottomBar = [
   { label: 'القائمة', href: '#menu', icon: 'menu' },
   { label: 'الرئيسية', href: '/', icon: 'home' },
-  { label: 'احنا مين', href: '/about', icon: 'who' },
+  { label: 'إحنا مين', href: '/about', icon: 'who' },
   { label: 'بنعمل ايه', href: '/work', icon: 'work' },
   { label: 'ميديا PLATO', href: '/archive/media', icon: 'media' },
   { label: 'خليك معانا وكون جزء من أسرتنا', href: '/join', icon: 'join' },

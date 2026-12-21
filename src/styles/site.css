@@ -102,9 +102,9 @@ html[data-theme="night"] .site-header__wordmark { filter: brightness(0) invert(1
   pointer-events: auto;
   display: flex;
   align-items: stretch;
-  width: min(100%, 520px);
+  width: min(100%, 560px);
   justify-content: space-between;
-  gap: 4px;
+  gap: 2px;
   padding: 6px;
   border-radius: 16px;
   border: 1px solid color-mix(in srgb, #17140f 12%, transparent);
@@ -125,7 +125,7 @@ html[data-theme="night"] .dock__inner {
   align-items: center;
   justify-content: flex-start;
   gap: 3px;
-  padding: 5px 1px;
+  padding: 6px 2px 5px;
   border: 0;
   background: none;
   color: inherit;
@@ -150,14 +150,15 @@ html[data-theme="night"] .dock__inner {
 }
 @media (max-width: 359px) { .dock__label { font-size: 8.5px; } }
 @media (min-width: 760px) { .dock__label { font-size: 11.5px; } }
-.dock__sep {
-  flex: none;
-  width: 1px;
-  align-self: stretch;
-  margin: 5px 3px;
-  background: color-mix(in srgb, #17140f 16%, transparent);
+/* «القائمة» بتفضل مفصولة، بس من غير عنصر زيادة بيبوّظ التوزيع:
+   الخط جوّه العنصر نفسه، فالستة بيفضلوا متساويين بالظبط. */
+.dock__item:first-child {
+  border-inline-end: 1px solid color-mix(in srgb, #17140f 16%, transparent);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
 }
-.dock__item:active { background-color: color-mix(in srgb, #17140f 10%, transparent); }
+.dock__item:active { background-color: color-mix(in srgb, #17140f 12%, transparent); }
+.dock__item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* علامة المكان اللي انت واقف فيه: شرطة فوق العنصر + لون + خلفية خفيفة.
    مفيش اهتزاز ولا حركة، العلامة ثابتة. */
 .dock__item[aria-current="page"] {
