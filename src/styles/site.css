@@ -41,6 +41,7 @@
   text-decoration: none;
 }
 
+.site-header--home .site-header__logo { display: none; }
 .site-header__mark {
   width: 34px;
   height: 34px;
@@ -153,9 +154,8 @@ html[data-theme="night"] .dock__inner {
 .dock__item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* علامة المكان اللي انت واقف فيه: شرطة قصيرة فوق الأيقونة + الاسم بلون الحبر
    الكامل ووزن أثقل. علامة واحدة، ثابتة، مفيش حركة ولا اهتزاز. */
-.dock__item[aria-current="page"] { position: relative; background: color-mix(in srgb, var(--accent) 7%, transparent); }
-.dock__item[aria-current="page"] .dock__label { color: var(--accent); font-weight: 700; }
-.dock__item[aria-current="page"] svg { color: var(--accent); }
+.dock__item[aria-current="page"] { position: relative; }
+.dock__item[aria-current="page"] .dock__label { color: var(--ink); }
 .dock__item[aria-current="page"]::before {
   content: "";
   position: absolute;

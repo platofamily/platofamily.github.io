@@ -2,9 +2,12 @@
 import LogoMark from './LogoMark.astro';
 import Icon from './Icon.astro';
 import { BASE } from '../data/site';
+import { cleanPath } from '../data/nav';
+
+const isHome = cleanPath(Astro.url.pathname, BASE) === '/';
 ---
 
-<header class="site-header" id="site-header">
+<header class:list={['site-header', isHome && 'site-header--home']} id="site-header">
   <a class="site-header__logo" href={BASE} data-home-top aria-label="PLATO — الرئيسية">
     <LogoMark size={34} cls="site-header__mark" />
   </a>
