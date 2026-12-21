@@ -40,16 +40,6 @@
       ]
     },
     {
-      "id": "hero",
-      "type": "hero",
-      "tagline": "إحنا مش مجرد أسرة طلابية. إحنا PLATO.",
-      "secondary": {
-        "label": "قدّم معانا",
-        "href": "/apply"
-      },
-      "logo": false
-    },
-    {
       "id": "season",
       "type": "seasonBar",
       "href": "/apply",
@@ -81,6 +71,16 @@
           "href": "/join"
         }
       ]
+    },
+    {
+      "id": "hero",
+      "type": "hero",
+      "tagline": "إحنا مش مجرد أسرة طلابية. إحنا PLATO.",
+      "secondary": {
+        "label": "قدّم معانا",
+        "href": "/apply"
+      },
+      "logo": false
     }
   ],
   "about": [

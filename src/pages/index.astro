@@ -20,11 +20,6 @@ const sections: SectionDef[] = MODEL.home;
 
   {sections.filter((x) => x.type === 'sages').map((section) => <Section section={section} />)}
 
-  <div class="home-top">
-    {sections.filter((x) => x.type === 'hero').map((section) => <Section section={section} />)}
-
-    {sections.filter((x) => x.type === 'browseCta').map((section) => <Section section={section} />)}
-  </div>
 
   {sections.filter((x) => x.type === 'seasonBar').map((section) => <Section section={section} />)}
 
@@ -46,5 +41,7 @@ const sections: SectionDef[] = MODEL.home;
   <ShareButton title="الرئيسية" />
 
   {sections.filter((x) => x.type === 'doors').map((section) => <Section section={section} />)}
+
+  {sections.filter((x) => x.type === 'hero').map((section) => <Section section={section} />)}
 
 </Base>
