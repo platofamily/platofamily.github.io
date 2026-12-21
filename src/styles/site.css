@@ -582,7 +582,7 @@ main { padding-block-start: var(--header-h); }
   background: var(--muted);
 }
 .season__bar--open .season__dot { background: #2f7d5c; }
-.season__bar--soon .season__dot { background: var(--accent); }
+.season__bar--upcoming .season__dot { background: var(--accent); }
 .season__bar--last .season__dot { background: var(--red); }
 
 .season__link {

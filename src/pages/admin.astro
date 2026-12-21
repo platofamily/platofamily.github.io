@@ -165,6 +165,17 @@ const PREVIEW_PAGES = [
               <option value="open">مفتوح</option>
             </select>
           </label>
+          <label class="admin__field"><span>شريط الموسم في الرئيسية</span>
+            <select id="set-season">
+              <option value="quiet">بدون شريط</option>
+              <option value="open">التقديمات مفتوحة</option>
+              <option value="upcoming">إيفنت قادم</option>
+            </select>
+          </label>
+          <div class="admin__tools">
+            <button class="btn btn--solid" type="button" id="set-season-push">تطبيق شريط الموسم</button>
+          </div>
+          <p class="admin__status" id="set-season-status" role="status"></p>
         </div>
         <div class="admin__tools">
           <button class="btn btn--solid" type="button" id="set-apply-push">تطبيق حالة التقديم على الموقع</button>
@@ -788,6 +799,18 @@ const PREVIEW_PAGES = [
     if (formLink) formLink.value = apps.form || '';
     if (open) open.value = apps.open || '';
     if (close) close.value = apps.close || '';
+    void (async () => {
+      try {
+        const raw = document.documentElement.dataset.base || '/';
+        const base = raw.endsWith('/') ? raw : `${raw}/`;
+        const res = await fetch(`${base}data/site.json`, { cache: 'no-store' });
+        const data = await res.json();
+        const sel = $('set-season') as HTMLSelectElement | null;
+        if (sel) sel.value = data?.seasonMode === 'open' || data?.seasonMode === 'upcoming' ? data.seasonMode : 'quiet';
+      } catch {
+        /* مفيش شبكة */
+      }
+    })();
     void fetchApply().then((a) => {
       const sel = $('set-apply-state') as HTMLSelectElement | null;
       if (sel) sel.value = a.state;
@@ -810,6 +833,15 @@ const PREVIEW_PAGES = [
     ls.set(SETTINGS_KEY, JSON.stringify(apps));
     const st = $('set-status');
     if (st) st.textContent = 'اتحفظت الإعدادات على الجهاز ده.';
+  });
+
+  $('set-season-push')?.addEventListener('click', async () => {
+    const st = $('set-season-status');
+    const sel = $('set-season') as HTMLSelectElement | null;
+    const mode = sel?.value === 'open' || sel?.value === 'upcoming' ? sel.value : 'quiet';
+    if (st) st.textContent = 'بننشر…';
+    const res = await publishSitePatch({ seasonMode: mode });
+    if (st) st.textContent = res.message;
   });
 
   $('set-apply-push')?.addEventListener('click', async () => {

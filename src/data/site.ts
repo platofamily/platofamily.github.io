@@ -161,8 +161,20 @@ export const bottomBar = [
 
 
 // التقديمات: مفتوحة/مغلقة بالتواريخ. لا تواريخ متفق عليها بعد، فالحالة الهادئة هي الافتراضية.
+/* حالة الموسم من ملف البيانات (seasonMode)، والكود fallback. */
+const readSeasonMode = (): 'open' | 'upcoming' | 'quiet' => {
+  try {
+    const file = path.join(process.cwd(), 'public', 'data', 'site.json');
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const mode = data && data.seasonMode;
+    return mode === 'open' || mode === 'upcoming' ? mode : 'quiet';
+  } catch {
+    return 'quiet';
+  }
+};
+
 export const season = {
-  mode: 'quiet' as 'open' | 'upcoming' | 'quiet',
+  mode: readSeasonMode() as 'open' | 'upcoming' | 'quiet',
   applicationsOpen: false,
   closesAt: null as string | null,
 };
