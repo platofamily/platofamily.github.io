@@ -163,11 +163,18 @@ const setRichText = (el: HTMLElement, text: string) => {
 
 function applyMap(map: Record<string, string>, page = '') {
   if (!map || !Object.keys(map).length) return;
-  const main = document.getElementById('main');
-  const footer = document.querySelector('footer');
   const nodes: Editable[] = [];
-  if (main) nodes.push(...collectEditable(main, 'm:', page));
-  if (footer) nodes.push(...collectEditable(footer, 'f:', page));
+  const zones: [string, string][] = [
+    ['#main', 'm:'],
+    ['footer', 'f:'],
+    ['.sidebar', 's:'],
+    ['#site-header', 'h:'],
+    ['.dock', 'd:'],
+  ];
+  zones.forEach(([sel, prefix]) => {
+    const zone = document.querySelector(sel);
+    if (zone) nodes.push(...collectEditable(zone, prefix, page));
+  });
   nodes.forEach((node) => {
     /* المنشور في site.json مفاتيحه من غير اسم الصفحة (الصفحة هي الحاوية)،
        والمحلي على المتصفح مفتاحه بالصفحة. بنجرب الاتنين. */

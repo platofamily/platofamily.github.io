@@ -450,12 +450,20 @@ const PREVIEW_PAGES = [
       /* الصفحة بتتقرا من إطار حقيقي مش من HTML خام: السكربتات بتزوّد عناصر
          في الصفحة الحقيقية، فالترتيب الخام مش هو ترتيب اللي بيتعرض. */
       const doc = await loadFrame(url);
-      const main = doc.getElementById('main');
-      const footer = doc.querySelector('footer');
       const items: Editable[] = [];
-      /* المفتاح مربوط بالصفحة، فالنص بيتنشر لصفحته بس */
-      if (main) items.push(...collectEditable(main, 'm:', path));
-      if (footer) items.push(...collectEditable(footer, 'f:', path));
+      /* المفتاح مربوط بالصفحة، فالنص بيتنشر لصفحته بس؛ والقائمة والهيدر
+         والدوك بيتجمعوا بمفتاح مشترك عشان يتعدّلوا مرة واحدة. */
+      const zones: [string, string][] = [
+        ['#main', 'm:'],
+        ['footer', 'f:'],
+        ['.sidebar', 's:'],
+        ['#site-header', 'h:'],
+        ['.dock', 'd:'],
+      ];
+      zones.forEach(([sel, prefix]) => {
+        const zone = doc.querySelector(sel);
+        if (zone) items.push(...collectEditable(zone as Element, prefix, path));
+      });
       fieldsEl.innerHTML = '';
       const groups: { name: string; items: Editable[] }[] = [];
       items.forEach((item) => {
