@@ -3569,7 +3569,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 }
 
 /* ------------------- خط الأجيال: السكة والتسليم ------------------- */
-.lin { position: relative; max-width: 940px; margin-inline: auto; }
+.lin { position: relative; }
 .lin::before {
   content: "";
   position: absolute;
@@ -3578,7 +3578,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   width: 1px;
   background: linear-gradient(to bottom, transparent, color-mix(in srgb, #17140f 26%, transparent) 12%, color-mix(in srgb, #17140f 26%, transparent) 88%, transparent);
 }
-.lin__row { position: relative; grid-template-columns: 14px 150px minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(10px, 1.6vw, 22px); }
+.lin__row { position: relative; grid-template-columns: 14px 168px minmax(0, .9fr) minmax(0, 1.1fr); column-gap: clamp(10px, 1.6vw, 22px); }
 .lin__node {
   width: 9px; height: 9px; border-radius: 50%;
   border: 1px solid color-mix(in srgb, #17140f 55%, transparent);
@@ -3605,7 +3605,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   .lin__year, .lin__person { grid-column: 2; }
   .lin__person small { font-size: var(--t-7); }
   .lin__pass { inset-inline-start: 16px; inset-block-start: -7px; padding-inline: 3px; }
-  .lin__base { inset-inline-end: auto; inset-inline-start: 0; }
+  .lin__base { inset-inline-start: 16px; inset-block-start: 0; }
 }
 
 /* الأساس: أقدم جيل مش آخر سطر، هو اللي الخط كله قايم عليه */
@@ -3620,7 +3620,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .lin__row.is-base .lin__node { width: 13px; height: 13px; background: var(--red); border-color: var(--red); }
 .lin__base {
   position: absolute;
-  inset-inline-end: 0;
+  inset-inline-start: 18px;
   inset-block-start: clamp(4px, 1vw, 8px);
   font-family: var(--font-head);
   font-size: var(--t-7);
