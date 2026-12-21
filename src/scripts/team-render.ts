@@ -35,7 +35,7 @@ export async function renderGenerations() {
             g
           )}</span><span class="lin__person">${i === rows.length - 1 ? '<span class="lin__base">الأساس</span>' : ''}<b>${esc(g.head)}</b><small>${roles.head}</small></span><span class="lin__person lin__person--vice"><b>${esc(
             g.vice
-          )}</b><small>${roles.vice}</small></span>${passes(i) ? '<span class="lin__pass">تسليم</span>' : ''}</li>`
+          )}</b><small>${roles.vice}</small></span>${passes(i) ? '<span class="lin__pass">بقى مقرر</span>' : ''}</li>`
       )
       .join('');
   }

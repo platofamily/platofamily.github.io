@@ -4,7 +4,7 @@ import type { Generation } from '../data/content';
 
 type Props = { items: Generation[] };
 const { items } = Astro.props;
-/* التسليم: اللي كان نائب في جيل بيبقى مقرر في الجيل اللي بعده — الخط بيربط الاتنين */
+/* مين بقى مقرر: اللي كان نائب في جيل بيبقى مقرر في الجيل اللي بعده — الخط بيربط الاتنين */
 const isPass = (i: number) => i > 0 && items[i].head === items[i - 1].vice;
 ---
 
@@ -18,7 +18,7 @@ const isPass = (i: number) => i > 0 && items[i].head === items[i - 1].vice;
               <path d="M12 25V13a5 5 0 0 1 5-5h4" stroke-dasharray="2 2" />
               <path d="M18 5l3 3-3 3" />
             </svg>
-            <em>تسليم</em>
+            <em>بقى مقرر</em>
           </span>
         )}
         <span class="tl__dot" aria-hidden="true" />

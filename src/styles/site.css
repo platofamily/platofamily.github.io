@@ -2846,7 +2846,7 @@ h1:not(.wordmark), h2, h3, h4, .gt__node, .num__label { letter-spacing: normal !
 .lin__person b { font-family: var(--font-head); font-weight: 600; font-size: var(--t-4); color: var(--ink); line-height: 1.35; }
 .lin__person small { font-size: var(--t-7); color: var(--muted); }
 .lin__person--vice b { color: var(--ink-2); }
-/* العلامة والتسليم والأساس: النود، والخط الأحمر المتقطّع، وبادج «تسليم».
+/* العلامة والأساس: النود، والخط الأحمر المتقطّع، وبادج «بقى مقرر».
    دي كانت اتشالت بالغلط مع بلوك تاني، ورجعت من ستايل الموقع المنشور. */
 .lin__row { grid-template-columns: 14px 168px minmax(0, .9fr) minmax(0, 1.1fr); column-gap: clamp(10px, 1.6vw, 22px); position: relative; }
 .lin__node { width: 9px; height: 9px; border: 1px solid color-mix(in srgb, #17140f 55%, transparent); border-radius: 50%; background: var(--surface); place-self: center; }

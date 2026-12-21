@@ -6,7 +6,7 @@ type Props = { heading: string; note?: string; items: Generation[] };
 const { heading, note, items } = Astro.props;
 // الأحدث فوق، وأول واحد مسك القيادة آخر واحد تحت.
 const rows = [...items].reverse();
-/* التسليم: اللي كان نائب في جيل بقى مقرر في اللي بعده — السطر اللي تحته هو الجيل الأقدم */
+/* مين بقى مقرر: اللي كان نائب في جيل بقى مقرر في اللي بعده — السطر اللي تحته هو الجيل الأقدم */
 const hands = (i: number) => i + 1 < rows.length && rows[i].head === rows[i + 1].vice;
 ---
 
@@ -44,7 +44,7 @@ const hands = (i: number) => i + 1 < rows.length && rows[i].head === rows[i + 1]
                 <b>{g.vice}</b>
                 <small>{roles.vice}</small>
               </span>
-              {hands(i) && <span class="lin__pass">تسليم</span>}
+              {hands(i) && <span class="lin__pass">بقى مقرر</span>}
             </li>
           ))
         }
