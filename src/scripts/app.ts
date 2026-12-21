@@ -449,56 +449,6 @@ document.getElementById('logout-yes')?.addEventListener('click', () => {
   body.classList.add('is-locked');
 });
 
-/* ------------------- سؤال الافتتاح والطريق ------------------- */
-const PATH_KEY = 'plato-path';
-const pathValue = (() => {
-  try {
-    return sessionStorage.getItem(PATH_KEY) || '';
-  } catch {
-    return '';
-  }
-})();
-
-const applyPath = (value: string) => {
-  document.body.dataset.path = value;
-  document.querySelectorAll<HTMLElement>('[data-path]').forEach((b) => {
-    b.setAttribute('aria-pressed', String(b.dataset.path === value));
-  });
-};
-
-if (pathValue) applyPath(pathValue);
-
-/* خيارات «أنت من شُعبة إيه؟» بس. body و nav بيحملوا data-path كحالة،
-   ولو اتسمع لهم أي كليك في أي حتة في الصفحة بيودّي على قسم الفلسفة. */
-document.querySelectorAll<HTMLElement>('button[data-path]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const value = btn.dataset.path || '';
-    try {
-      sessionStorage.setItem(PATH_KEY, value);
-    } catch {
-      /* التخزين مقفول */
-    }
-    applyPath(value);
-    const ask = document.getElementById('ask');
-    if (ask) ask.classList.add('is-answered');
-    if (value === 'branch') {
-      window.location.href = `${BASE}philosophy/#matcher`;
-      return;
-    }
-    if (value === 'family') {
-      window.location.href = `${BASE}about/`;
-      return;
-    }
-    if (value === 'ask') {
-      const panel = document.getElementById('ask-panel');
-      if (panel) {
-        panel.hidden = false;
-        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-  });
-});
-
 /* ------------------- «أنت من شُعبة إيه؟» ------------------- */
 const matcher = document.querySelector<HTMLElement>('[data-matcher]');
 if (matcher) {

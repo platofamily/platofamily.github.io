@@ -90,11 +90,8 @@
   .site-header__mark.is-spinning { animation: none; }
 }
 
-
 /* PLATO في الهيدر: نفس حروف اللوجو الأصلي، مش خط شبيه.
    أسود في النهاري، أبيض في الليلي. */
-
-
 
 .site-header__actions {
   grid-column: 3;
@@ -103,7 +100,6 @@
   align-items: center;
   gap: 2px;
 }
-
 
 /* أول شاشة في الرئيسية: طولها قد الشاشة، فقسم «أرقام» الغامق يبدأ تحت الطية
    ومش بيبان كشريط أسود تحت الشريط السفلي */
@@ -266,7 +262,6 @@ html[data-theme="night"] .dock__inner {
   padding-block: clamp(26px, 6vw, 34px) 18px;
   overflow: hidden;
 }
-
 
 .sidebar__brand {
   position: relative;
@@ -936,8 +931,6 @@ main { padding-block-start: var(--header-h); }
 
 .footer__brand .site-header__mark { width: 32px; height: 32px; color: var(--logo-on-dark); }
 
-
-
 .footer__line {
   color: rgba(239, 230, 214, .72);
   font-size: var(--t-6);
@@ -1572,7 +1565,6 @@ main { padding-block-start: var(--header-h); }
 .sidebar__link.is-current { color: var(--accent); }
 .sidebar__sub a.is-current { color: var(--accent); font-weight: 600; }
 
-
 /* --------------- معاينة الأقسام: نافذة جوّه الإدارة --------------- */
 .pvd {
   width: min(1100px, 94vw);
@@ -2117,10 +2109,6 @@ main > :last-child::before {
 @media (max-width: 759px) {
   .hero__art { max-height: 240px; aspect-ratio: 16 / 10; }
    .mosaic__cover, .fcard__cover { max-height: 240px; }
-  /* على الموبايل: آخر صف في الملصق لازم يخلص فوق الكارت الثابت */
-  body[data-path] .hero__art { max-width: 280px; margin-inline: auto; }
-  body[data-path] .hero__inner { row-gap: 14px; }
-  body[data-path] .hero { padding-block-end: 92px; }
 }
 
 /* ------------------- «خيارات» في الأدمن ------------------- */
@@ -2269,50 +2257,7 @@ main > :last-child::before {
   font-size: var(--t-6);
   cursor: pointer;
 }
-/* =================== سؤال الافتتاح =================== */
-.ask { padding-block: clamp(26px, 5vw, 44px) clamp(6px, 2vw, 14px); }
-.ask__inner { display: grid; gap: clamp(14px, 3vw, 20px); }
-.ask__q { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: var(--t-2); line-height: 1.2; letter-spacing: -.01em; }
-.ask__opts { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-@media (min-width: 820px) { .ask__opts { grid-template-columns: repeat(3, 1fr); } }
-.ask__opt {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
-  min-height: 64px; padding: 14px 16px; border: 0; background: var(--paper); color: var(--ink);
-  font: inherit; font-size: var(--t-3); text-align: start; cursor: pointer;
-  transition: background-color .25s var(--ease), color .25s var(--ease);
-}
-.ask__opt:hover, .ask__opt:focus-visible { background: color-mix(in srgb, var(--accent) 10%, var(--paper)); }
-.ask__opt[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 18%, var(--paper)); }
-.ask__num { font-family: var(--font-head); font-size: var(--t-7); color: var(--accent); letter-spacing: .1em; }
-.ask__arrow { color: var(--muted); transition: transform .3s var(--ease), color .3s var(--ease); }
-.ask__opt:hover .ask__arrow { color: var(--accent); transform: translateX(-5px); }
-.ask__answer {
-  display: block;
-  margin-block: 14px 0;
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: var(--t-4);
-  color: var(--accent);
-  letter-spacing: .01em;
-}
-
-.askpanel { padding-block: clamp(18px, 4vw, 30px); border-block-start: 1px solid var(--rule); }
-.askpanel__line {
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: var(--t-3);
-  margin-block-end: 14px;
-}
-.askpanel__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.askpanel__link {
-  display: block;
-  padding-block: 13px;
-  border-block-end: 1px solid var(--rule);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: var(--t-5);
-}
-.askpanel__link:hover { color: var(--accent); }
+@media (min-width: 820px) { }
 
 /* =================== أنت من شُعبة إيه =================== */
 .matcher { padding-block: clamp(30px, 6vw, 54px); border-block-start: 1px solid var(--rule-soft); }
@@ -2356,46 +2301,22 @@ main > :last-child::before {
 .admin__avatar { position: relative; overflow: hidden; }
 .admin__seal + .ring { display: none; }
 
-/* الأرقام تختفي لما الطريق يعيد ترتيب الأبواب */
-body[data-path] .door__num { display: none; }
-
 /* =================== افتتاح واحد: السؤال هو الافتتاح =================== */
 /* قبل ما يجاوب: الهيرو يبقى شريط هادي (اسم + سطر)، والسؤال هو الواجهة */
 /* أي قفزة لمرساة أو تمرير لآخر الصفحة يحترم مساحة الكارت الثابت */
 html { scroll-padding-block-end: 96px; }
 
-body:not([data-path]) .hero__art,
-body:not([data-path]) .hero__cta { display: none; }
-body:not([data-path]) .hero { padding-block: clamp(10px, 2.4vw, 20px) clamp(6px, 1.6vw, 12px); background: transparent; }
-body:not([data-path]) .hero::before,
-body:not([data-path]) .hero::after { opacity: .25; }
-body:not([data-path]) .hero__inner { grid-template-columns: 1fr; }
-body:not([data-path]) .hero__title { font-size: var(--t-1); letter-spacing: .18em; }
-body:not([data-path]) .hero__rule { width: 64px; }
-.ask { padding-block-start: clamp(6px, 1.6vw, 12px); }
-body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6vw, 44px); }
-
-/* السؤال نفسه: أوضح وأكبر، والإجابات بنفس وزن الأبواب */
-.ask__q { font-size: var(--t-2); line-height: 1.15; letter-spacing: -.02em; margin-block-end: clamp(6px, 1.6vw, 12px); }
-.ask__opts { background: transparent; border: 0; border-block-start: 1px solid var(--rule); gap: 0; }
-.ask__opt {
-  grid-template-columns: auto 1fr auto;
-  padding-block: clamp(18px, 4vw, 26px);
-  min-height: 76px;
-  background: transparent;
-  border: 0;
-  border-block-end: 1px solid var(--rule);
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: var(--t-3);
-  line-height: 1.15;
-  letter-spacing: -.01em;
-}
-.ask__opt:hover, .ask__opt:focus-visible { background: color-mix(in srgb, var(--accent) 7%, transparent); }
-.ask__opt[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.ask__num { font-size: var(--t-7); }
-.ask__arrow { width: 20px; height: 20px; }
-@media (min-width: 820px) { .ask__opts { grid-template-columns: 1fr; } }
+/* حالة الهيرو الهادية: دي الحالة الوحيدة اللي الموقع بيشتغل بيها،
+   فالقواعد مكتوبة على طول من غير شرط على body. */
+.hero__art,
+.hero__cta { display: none; }
+.hero { padding-block: clamp(10px, 2.4vw, 20px) clamp(6px, 1.6vw, 12px); background: transparent; }
+.hero::before,
+.hero::after { opacity: .25; }
+.hero__inner { grid-template-columns: 1fr; }
+.hero__title { font-size: var(--t-1); letter-spacing: .18em; }
+.hero__rule { width: 64px; }
+@media (min-width: 820px) { }
 
 @keyframes finger-glint {
   0% { opacity: 0; transform: scale(.4); }
@@ -2451,9 +2372,6 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 
 /* الفوتر: سطرين فاضيين تحت آخر سطر، والشريط السفلي بيتنحى لوحده */
 .footer { padding-block-end: calc(3.55 * var(--t-6) + env(safe-area-inset-bottom, 0px)); }
-
-/* الرئيسية: تقفيل الفراغات الميتة */
-.ask { padding-block-end: 6px; }
 .hero { padding-block: 4px 2px; }
 .pull--hero { padding-block: 12px; margin-block: 2px 0; }
 .pull--hero > *:first-child { margin-block-start: 0; }
@@ -2494,9 +2412,6 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
     row-gap: 8px;
   }
 }
-
-/* الرئيسية: تقفيل أخير للفراغ */
-.ask { padding-block-end: 0; }
 .hero { padding-block: 12px 0; }
 .shubab__poster { margin-block-end: 18px; }
 /* الشُعبة: البوستر ينمو مع النص */
@@ -2504,8 +2419,6 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 .shubab__nature { margin-block-start: 2px; }
 /* a11y: عناوين الفوتر بقت h2 (ترتيب العناوين) + تباين أرقام السؤال */
 .footer__nav-h { grid-column: 1 / -1; margin: 0 0 8px; font-size: var(--t-7); letter-spacing: .1em; font-family: var(--font-head); font-weight: 500; color: rgba(239, 230, 214, .58); }
-.ask__num { color: color-mix(in srgb, var(--accent) 62%, #3a2a12); }
-[data-theme="night"] .ask__num { color: color-mix(in srgb, var(--accent) 80%, #ffffff); }
 
 /* =======================================================================
    الشاشات الواسعة (1024+): مقاس قراءة واحد + عمود فاضي مقصود
@@ -2513,11 +2426,8 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 @media (min-width: 1024px) {
   :root { --shell: 1120px; }
 
-  .ask .wrap,
   .doors .wrap,
   .pull .wrap { position: relative; }
-  .ask__q,
-  .ask__opts,
   .pull__text { max-width: 720px; margin-inline-end: auto; }
   /* الأبواب وشريط الموسم: مفيش حاجة في العمود الشمال، فبيتوسّطوا على الحاوية */
   .doors__list,
@@ -2530,34 +2440,6 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
   .apply__closed,
   .about__finale { margin-inline: auto; }
 
-  .ask .wrap::after {
-    content: "";
-    position: absolute;
-    inset-inline-end: clamp(6px, 3vw, 46px);
-    inset-block-start: 50%;
-    transform: translateY(-50%);
-    width: clamp(180px, 21vw, 292px);
-    aspect-ratio: 1;
-    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent),
-                0 0 60px color-mix(in srgb, var(--accent) 10%, transparent);
-    opacity: .6;
-    pointer-events: none;
-  }
-  .ask .wrap::before {
-    content: "PLATO";
-    position: absolute;
-    inset-inline-end: clamp(6px, 3vw, 46px);
-    inset-block-start: calc(50% + clamp(104px, 12vw, 160px));
-    width: clamp(180px, 21vw, 292px);
-    text-align: center;
-    font-family: var(--font-head);
-    font-size: var(--t-7);
-    letter-spacing: .44em;
-    color: color-mix(in srgb, var(--accent) 65%, transparent);
-    pointer-events: none;
-  }
 
   .share { display: flex; max-width: var(--shell); margin-inline: auto; padding-inline: var(--gut); }
 
@@ -2565,47 +2447,16 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 }
 
 @media (min-width: 1400px) {
-  :root { --shell: 1200px; }
-  .ask__q, .ask__opts, .doors__list, .pull__text, .season { max-width: 780px; }
-  .ask .wrap::after { width: 320px; }
-  .ask .wrap::before { width: 320px; inset-block-start: calc(50% + 172px); }
+  :root { --shell: 1200px; }.doors__list, .pull__text, .season{ max-width: 780px; }
 }
 /* الواسع: قائمة السؤال عمود واحد بعرض مقاس القراءة */
 @media (min-width: 1024px) {
-  .ask__opts { grid-template-columns: 1fr; }
-  .ask__opt { width: 100%; }
-  .ask__q { font-size: var(--t-2); }
 }
-@media (min-width: 1400px) {
-  .ask__q, .ask__opts, .doors__list, .pull__text, .season { max-width: 860px; }
+@media (min-width: 1400px) {.doors__list, .pull__text, .season{ max-width: 860px; }
 }
-
-/* العمود الفاضي في الواسع: ميدالية التمثال داخل حلقة الهوية */
-.ask__medal { display: none; }
 @media (min-width: 1024px) {
-  .ask__medal {
-    display: block;
-    position: absolute;
-    inset-inline-end: clamp(6px, 3vw, 46px);
-    inset-block-start: 50%;
-    transform: translateY(-50%);
-    width: clamp(190px, 21vw, 300px);
-    aspect-ratio: 1;
-    pointer-events: none;
-  }
-  .ask__medal-img {
-    position: absolute;
-    inset: 19%;
-    width: 62%;
-    height: 62%;
-    object-fit: contain;
-  }
-  /* شيل الحلقة الفاضية القديمة والكلمة */
-  .ask .wrap::after { display: none; }
-  .ask .wrap::before { display: none; }
 }
 @media (min-width: 1400px) {
-  .ask__medal { width: 330px; }
 }
 @media (min-width: 900px) {
   .stage--plain .stage__inner { grid-template-columns: minmax(0, .5fr) minmax(0, 1.9fr); }
@@ -2626,7 +2477,6 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 .contact__icon { display: inline-flex; align-items: center; color: var(--accent); margin-block-end: 2px; }
 .contact__icon--whatsapp { color: #2f7d5c; }
 
-
 /* صفحة تواصل: البلوك بيتوسّط ارتفاع الصفحة بدل ما يسيب فراغ تحته */
 @media (min-width: 900px) {
   .sec--contact { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 300px); padding-block: 48px; }
@@ -2635,24 +2485,9 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 
 /* الباند بلا عمود فاضي: النص بياخد العرض كله */
 .hero__inner { grid-template-columns: minmax(0, 1fr); }
-/* مساحة تنفّس تحت «إنت في المكان الصح» و«تغيّر الطريق» */
-.ask { padding-block-end: clamp(30px, 5vw, 56px); }
 
 /* المونوجرام في البوابة على الموبايل: ختم فوق السؤال */
 @media (max-width: 1023px) {
-  .ask__inner { grid-template-columns: minmax(0, 1fr); }
-  .ask__medal {
-    display: block;
-    position: relative;
-    inset: auto;
-    transform: none;
-    width: 104px;
-    aspect-ratio: 1;
-    justify-self: center;
-    order: -1;
-    margin-block: 4px 10px;
-  }
-  .ask__medal-img { position: absolute; inset: 19%; width: 62%; height: 62%; object-fit: contain; }
 }
 /* وورد مارك الباند على الموبايل: عنوان القسم مش كابشن */
 @media (max-width: 759px) {
@@ -2661,14 +2496,10 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 }
 
 @media (max-width: 759px) {
-  .ask { padding-block-end: 16px; }
-  .ask__medal { width: 86px; margin-block: 0 6px; }
   .hero__title.wordmark { font-size: var(--t-mark); }
   .hero__rule { margin-block: 10px 12px; }
   .hero__inner { row-gap: 10px; }
   .hero__cta { margin-block-start: 2px; }
-
-
 
 }
 
@@ -2686,8 +2517,6 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
   .subnav__item span, .tabs a, .tl__row span, .tl__row b, .fcard__title, .mosaic__title,
   .stage__block-body, .apply__closed, .album-card__count { font-size: var(--t-5); }
 
-
-
 }
 
 /* مساحة لمس 44px */
@@ -2699,11 +2528,7 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 }
 .crumbs li { min-height: 44px; display: inline-flex; align-items: center; }
 .footer__sign-links { gap: 14px; }
-.footer__sign-links a { padding-inline: 4px; }
-
-/* الذهبي على الورق الفاتح: درجة أغمق للنص الصغير */
-.ask__answer, .ask__num, .page-head__kicker, .nature__label, .shubab__label,
-.num__label, .act__kind, .footer__nav h3, .book__year { color: var(--accent); }
+.footer__sign-links a { padding-inline: 4px; }.page-head__kicker, .nature__label, .shubab__label, .num__label, .act__kind, .footer__nav h3, .book__year{ color: var(--accent); }
 
 /* أرضية القراءة: مفيش كابشن تحت 11px، ودوك مقروء */
 .footer__current, .footer__line, .footer__bottom span, .contact__label { font-size: var(--t-6); }
@@ -2753,14 +2578,12 @@ bdi { unicode-bidi: isolate; }
 @media (min-width: 1100px) { .flow__ph { flex-basis: calc(25% - 8px); height: 210px; } }
 .flow__ph img, .flow__ph picture { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-
 /* ============ إصلاحات الفحص النهائي ============ */
 /* مفيش دواير زخرفية جانب العناوين ولا حوالين اللوجو */
 .ring, .ring--lg { display: none !important; }
 /* مفيش letter-spacing على العناوين العربية */
-h1:not(.wordmark), h2, h3, h4, .gt__node, .num__label { letter-spacing: normal !important; }
-/* وكل نص عربي تاني: مفيش letter-spacing خالص، موجب أو سالب */
-.bye__ar, .figures__kicker, .figure__value, .door__title, .page-head__kicker, .slogan__by, .album-card__count, .contact__label, .footer__current, .footer__sign-name, .invite__state, .ask__num, .footer__nav-h, .sec__date, .nature__label, .footer__sign-label, .sidebar__brand span, .hero__title, .lin__year, .lin__pass, .lin__base, .gen-frame__note, .shelf__note { letter-spacing: 0 !important; }
+h1:not(.wordmark), h2, h3, h4, .gt__node, .num__label { letter-spacing: normal !important; }/* وكل نص عربي تاني: مفيش letter-spacing خالص، موجب أو سالب */
+.bye__ar, .figures__kicker, .figure__value, .door__title, .page-head__kicker, .slogan__by, .album-card__count, .contact__label, .footer__current, .footer__sign-name, .invite__state, .footer__nav-h, .sec__date, .nature__label, .footer__sign-label, .sidebar__brand span, .hero__title, .lin__year, .lin__pass, .lin__base, .gen-frame__note, .shelf__note{ letter-spacing: 0 !important; }
 /* النص ياخد عرضه كله، مفيش عمود فاضي */
 .prose, .prose p, .prose q, .prose--lead, .prose__first { max-width: none !important; }
 /* كارت الشُّعبة زي باقي الكروت */
@@ -3399,7 +3222,6 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .sidebar__link { display: flex; align-items: baseline; gap: .5em; }
 .sidebar__num { font-size: .78em; opacity: .45; font-variant-numeric: tabular-nums; }
 
-
 /* رقم القسم في قائمة الفوتر، زي القائمة */
 .footer__num { opacity: .45; margin-inline-end: .45em; font-variant-numeric: tabular-nums; }
 
@@ -3605,8 +3427,11 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 /* نفس حجم وزنة سطر الفوتر، مش عنصر لوحده على سطر. */
 .footer__bottom .share { gap: 8px; }
 .footer__bottom .share__btn {
+  /* السطر بيفضل بسطر: حشو ١٠ فوق وتحت، وهامش سالب بيلغيه في التخطيط،
+     فمساحة اللمس تبقى ٤٥px من غير ما الشكل يتحرك */
   min-height: 0;
-  padding: 0;
+  padding: 10px 0;
+  margin-block: -10px;
   gap: 6px;
   font-size: inherit;
   color: inherit;
