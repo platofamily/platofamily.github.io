@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { BASE } from '../data/site';
-import { arDigits, chainFor, cleanPath, fixedIndexFor, pagerState } from '../data/nav';
+import { arDigits, bareTitle, chainFor, cleanPath, fixedIndexFor, pagerState } from '../data/nav';
 
 const path = cleanPath(Astro.url.pathname, BASE);
 const chain = chainFor(path);
@@ -20,7 +20,7 @@ const kindOf = (step: typeof back) => (step?.kind === 'section' && step.href !==
       <div class="wrap pager__inner">
         <div class="pager__head">
           <p class="pager__where">
-            <span class="pager__scope">{chain.title}</span>
+            <span class="pager__scope">{bareTitle(chain.title)}</span>
             <span class="pager__count">{arDigits(chain.index + 1)} من {arDigits(chain.total)}</span>
           </p>
           <ol class="pager__rail" aria-hidden="true">
@@ -43,7 +43,7 @@ const kindOf = (step: typeof back) => (step?.kind === 'section' && step.href !==
                 <Icon name="arrow" size={13} class="pager__arrow pager__arrow--back" />
                 {kindOf(back)} اللي قبلها
               </span>
-              <span class="pager__title">{back.title}</span>
+              <span class="pager__title">{bareTitle(back.title)}</span>
             </a>
           ) : (
             <span class="pager__step pager__step--back is-end">
@@ -56,7 +56,7 @@ const kindOf = (step: typeof back) => (step?.kind === 'section' && step.href !==
                 {kindOf(next)} اللي بعدها
                 <Icon name="arrow" size={13} class="pager__arrow" />
               </span>
-              <span class="pager__title">{next.title}</span>
+              <span class="pager__title">{bareTitle(next.title)}</span>
             </a>
           ) : (
             <span class="pager__step pager__step--next is-end">

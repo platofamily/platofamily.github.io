@@ -198,6 +198,8 @@ export const pagerLabels = {
 };
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+export const bareTitle = (t: string) => t.replace(/^[\u0660-\u0669]+\s*/, '');
+
 export const arDigits = (value: number) =>
   String(value)
     .split('')
