@@ -812,6 +812,12 @@
           "href": "https://facebook.com/groups/6992914364093530",
           "tone": "gray",
           "image": "covers/cover-level-4.webp"
+        },
+        {
+          "title": "التقديمات لأسرة PLATO",
+          "href": "/apply",
+          "tone": "gold",
+          "image": "covers/cover-page.webp"
         }
       ]
     },
