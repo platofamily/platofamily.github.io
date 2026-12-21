@@ -142,5 +142,38 @@ const canonical = `${site}${path}/`;
         import '../scripts/content';
       </script>
     )}
-  </body>
+  
+  <script>
+    /* كلمة PLATO في أي نص عربي بتاخد خط اللوجو نفسه، مش خط بديل */
+    const wrapPlato = (root: Node) => {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const hits: Text[] = [];
+      let n: Node | null;
+      while ((n = walker.nextNode())) {
+        const t = n as Text;
+        if (!t.nodeValue || t.nodeValue.indexOf('PLATO') === -1) continue;
+        const tag = (t.parentElement?.tagName || '').toLowerCase();
+        if (tag === 'script' || tag === 'style' || tag === 'textarea') continue;
+        hits.push(t);
+      }
+      hits.forEach((t) => {
+        const parts = (t.nodeValue || '').split('PLATO');
+        const frag = document.createDocumentFragment();
+        parts.forEach((part, i) => {
+          if (part) frag.appendChild(document.createTextNode(part));
+          if (i < parts.length - 1) {
+            const el = document.createElement('span');
+            el.className = 'plato-word';
+            el.textContent = 'PLATO';
+            frag.appendChild(el);
+          }
+        });
+        t.replaceWith(frag);
+      });
+    };
+    const run = () => wrapPlato(document.body);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+    else run();
+  </script>
+</body>
 </html>

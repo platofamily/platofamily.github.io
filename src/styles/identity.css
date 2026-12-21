@@ -342,3 +342,11 @@ button {
     --t-mark: 2.6rem;
   }
 }
+
+/* PLATO داخل نص عربي: نفس خط اللوجو ونفس تتبيع الكلمة، دايمًا كابيتال */
+.plato-word {
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: .12em;
+  unicode-bidi: isolate;
+}
