@@ -67,6 +67,30 @@ function render() {
         </figure>`
         )
         .join('');
+      const vids = a.videos || [];
+      const videoRows = vids
+        .map(
+          (v, k) => `
+        <figure class="albe__ph albe__vid" data-i="${i}" data-j="${k}">
+          ${v.poster ? `<img src="${esc(assetUrl(v.poster))}" alt="" loading="lazy" />` : '<span class="admin__status">فيديو</span>'}
+          <figcaption>
+            <label class="admin__field"><span>العنوان</span><input type="text" dir="auto" data-act="v-title" value="${esc(v.title || '')}" /></label>
+            <label class="admin__field"><span>المدة (اختياري)</span><input type="text" dir="ltr" data-act="v-note" value="${esc(v.note || '')}" /></label>
+            <button type="button" class="btn btn--ghost albe__mini" data-act="v-up" ${k === 0 ? 'disabled' : ''} title="قدّم الفيديو">↑</button>
+            <button type="button" class="btn btn--ghost albe__mini" data-act="v-down" ${k === vids.length - 1 ? 'disabled' : ''} title="أخّر الفيديو">↓</button>
+            <button type="button" class="btn btn--ghost albe__mini" data-act="v-del" title="احذف الفيديو">حذف</button>
+          </figcaption>
+        </figure>`
+        )
+        .join('');
+      const videoBlock = `
+        <h4 class="admin__pass-title">فيديوهات الألبوم</h4>
+        <div class="albe__photos">${videoRows || '<p class="admin__status">مفيش فيديوهات في الألبوم ده.</p>'}</div>
+        <label class="btn btn--ghost albe__add">
+          <span>أضف فيديو (mp4)</span>
+          <input type="file" accept="video/mp4" multiple hidden data-act="vfiles" />
+        </label>`;
+
       return `
       <article class="albe__card" data-i="${i}">
         <header class="albe__head">
@@ -83,6 +107,7 @@ function render() {
           </div>
         </header>
         <div class="albe__photos">${photoRows || '<p class="admin__status">مفيش صور في الألبوم ده لسه.</p>'}</div>
+        ${videoBlock}
         <label class="btn btn--ghost albe__add">
           <span>أضف صور</span>
           <input type="file" accept="image/*" multiple hidden data-act="files" />
@@ -113,6 +138,80 @@ async function addPhotos(i: number, files: FileList) {
   if (!album.cover) album.cover = album.photos[0] || '';
   album.count = '';
   setStatus(`اتضاف ${n} صورة. اضغط «تطبيق على الموقع» عشان تظهر.`);
+  render();
+}
+
+/* بوستر من أول لقطة في الفيديو: مش محتاج يرفع صورة زيادة. */
+function posterFrom(file: File): Promise<string | null> {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const v = document.createElement('video');
+    v.preload = 'metadata';
+    v.muted = true;
+    v.src = url;
+    const done = (out: string | null) => {
+      URL.revokeObjectURL(url);
+      resolve(out);
+    };
+    v.addEventListener('loadeddata', () => {
+      try {
+        v.currentTime = Math.min(0.4, (v.duration || 1) / 4);
+      } catch {
+        /* مش مشكلة */
+      }
+    });
+    v.addEventListener('seeked', () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 640;
+        canvas.height = Math.round((640 * (v.videoHeight || 9)) / (v.videoWidth || 16)) || 360;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return done(null);
+        ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+        done(canvas.toDataURL('image/jpeg', 0.82).split(',')[1] || null);
+      } catch {
+        done(null);
+      }
+    });
+    v.addEventListener('error', () => done(null));
+    setTimeout(() => done(null), 8000);
+  });
+}
+
+async function addVideos(i: number, files: FileList) {
+  const album = albums[i];
+  if (!album) return;
+  setStatus('بنجهّز الفيديوهات…');
+  const list = album.videos || [];
+  let n = 0;
+  for (const file of Array.from(files)) {
+    if (!file.type.startsWith('video/')) continue;
+    if (file.size > 45 * 1024 * 1024) {
+      setStatus(`«${file.name}» أكبر من ٤٥ ميجا، مش هينفع يترفع من اللوحة.`);
+      continue;
+    }
+    const b64 = await new Promise<string>((resolve) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result || '').split(',')[1] || '');
+      r.onerror = () => resolve('');
+      r.readAsDataURL(file);
+    });
+    if (!b64) continue;
+    n += 1;
+    const stamp = `${Date.now().toString(36)}-${n}`;
+    const srcRel = `albums/${album.id}/${stamp}.mp4`;
+    pending.set(`public/assets/${srcRel}`, b64);
+    const posterB64 = await posterFrom(file);
+    let posterRel = '';
+    if (posterB64) {
+      posterRel = `albums/${album.id}/${stamp}.jpg`;
+      pending.set(`public/assets/${posterRel}`, posterB64);
+    }
+    list.push({ src: srcRel, poster: posterRel, title: file.name.replace(/\.[^.]+$/, ''), note: '' });
+  }
+  album.videos = list;
+  album.count = '';
+  setStatus(`اتضاف ${n} فيديو. عدّل العنوان والمدة، وبعدين «تطبيق على الموقع».`);
   render();
 }
 
@@ -153,6 +252,22 @@ function bind() {
       album.cover = photos[j];
       render();
       setStatus('الغلاف اتغيّر. اضغط «تطبيق على الموقع».');
+    } else if ((act === 'v-up' || act === 'v-down' || act === 'v-del') && j >= 0) {
+      const vids = album.videos || [];
+      if (act === 'v-up' && j > 0) {
+        [vids[j - 1], vids[j]] = [vids[j], vids[j - 1]];
+        album.videos = vids;
+        render();
+      } else if (act === 'v-down' && j < vids.length - 1) {
+        [vids[j + 1], vids[j]] = [vids[j], vids[j + 1]];
+        album.videos = vids;
+        render();
+      } else if (act === 'v-del') {
+        vids.splice(j, 1);
+        album.videos = vids;
+        render();
+        setStatus('الفيديو اتشال من الألبوم. اضغط «تطبيق على الموقع».');
+      }
     } else if (act === 'ph-del' && j >= 0) {
       const [gone] = photos.splice(j, 1);
       album.photos = photos;
@@ -164,6 +279,12 @@ function bind() {
 
   root.addEventListener('change', (ev) => {
     const input = ev.target as HTMLInputElement;
+    if (input && input.dataset.act === 'vfiles' && input.files) {
+      const card = input.closest('.albe__card') as HTMLElement | null;
+      const idx = card ? Number(card.dataset.i) : -1;
+      if (idx >= 0) void addVideos(idx, input.files);
+      return;
+    }
     if (!input || input.dataset.act !== 'files' || !input.files) return;
     const card = input.closest('.albe__card') as HTMLElement | null;
     const i = card ? Number(card.dataset.i) : -1;
@@ -178,6 +299,15 @@ function bind() {
     const i = card ? Number(card.dataset.i) : -1;
     const album = albums[i];
     if (!album) return;
+    if (act === 'v-title' || act === 'v-note') {
+      const figEl = el.closest('.albe__vid') as HTMLElement | null;
+      const k = figEl ? Number(figEl.dataset.j) : -1;
+      const v = (album.videos || [])[k];
+      if (!v) return;
+      if (act === 'v-title') v.title = el.value;
+      else v.note = el.value;
+      return;
+    }
     if (act === 'title') album.title = el.value;
     if (act === 'date') album.date = el.value;
     if (act === 'desc') album.description = el.value;
