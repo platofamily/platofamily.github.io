@@ -3,8 +3,9 @@
 الموقع الرسمي لأسرة PLATO — أسرة قسم الفلسفة، كلية الآداب، جامعة الإسكندرية.
 
 The site is built with Astro and published to GitHub Pages by
-`.github/workflows/deploy.yml` on every push to `main`. The copy in `dist/` is the
-built site as it was deployed at revision `87d2aa1`.
+`.github/workflows/deploy.yml` on every push to `main`. `dist/` is not committed: it
+is whatever `npm run build` last produced on your machine, so treat it as build
+output, not as a copy of the live site.
 
 ## Build and run locally
 
