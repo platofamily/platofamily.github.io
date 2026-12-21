@@ -3455,7 +3455,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 
 /* حاسبة الـGPA تحت الجدول */
 .gpa-calc {
-  margin-block-start: 18px;
+  margin-block: 0 20px;
   max-width: 560px;
   display: grid;
   gap: 8px;
