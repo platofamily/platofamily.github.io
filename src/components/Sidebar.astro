@@ -10,6 +10,9 @@ const path = cleanPath(Astro.url.pathname, BASE);
 const isSection = (href: string) => path === href || path.startsWith(`${href}/`);
 const isLeaf = (href: string) => href.split('#')[0] === path;
 const quoteLines = sidebarLines();
+/* أرقام الأقسام الرئيسية عربي-هندي، بترتيب القائمة نفسها */
+const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+const arNum = (n: number) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
 ---
 
 <div class="sidebar-scrim" data-sidebar-close aria-hidden="true"></div>
@@ -31,7 +34,7 @@ const quoteLines = sidebarLines();
 
     <nav class="sidebar__nav" aria-label="أقسام الموقع" data-leadership-hashes={leadershipHashes.join(',')}>
       {
-        navSections.map((s) => (
+        navSections.map((s, i) => (
           <div class="sidebar__group">
             <a
               class={`sidebar__link${isSection(s.href) ? ' is-current' : ''}`}
@@ -40,6 +43,7 @@ const quoteLines = sidebarLines();
               data-nav-class={s.href.includes('#') ? 'is-current' : undefined}
               aria-current={path === s.href ? 'page' : undefined}
             >
+              <span class="sidebar__num" aria-hidden="true">{arNum(i + 1)}</span>
               <span>{pageName(s.href, s.label)}</span>
             </a>
             {s.children.length > 0 && (

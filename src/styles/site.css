@@ -3479,3 +3479,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 }
 .gpa-calc__input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .gpa-calc__out { margin: 0; min-height: 1.4em; font-size: var(--t-5); color: var(--accent); }
+
+/* رقم القسم في القائمة: صغير، خافت، قبل الاسم */
+.sidebar__link { display: flex; align-items: baseline; gap: .5em; }
+.sidebar__num { font-size: .78em; opacity: .45; font-variant-numeric: tabular-nums; }
