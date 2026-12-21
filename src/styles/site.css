@@ -103,8 +103,8 @@ html[data-theme="night"] .site-header__wordmark { filter: brightness(0) invert(1
   display: flex;
   align-items: stretch;
   width: min(100%, 520px);
-  gap: 2px;
-  padding: 6px;
+  gap: 1px;
+  padding: 6px 5px;
   border-radius: 16px;
   border: 1px solid color-mix(in srgb, #17140f 12%, transparent);
   background: #f3eee4;
@@ -143,6 +143,13 @@ html[data-theme="night"] .dock__inner {
   text-align: center;
 }
 @media (min-width: 760px) { .dock__label { font-size: 11.5px; } }
+.dock__sep {
+  flex: none;
+  width: 1px;
+  align-self: stretch;
+  margin: 5px 3px;
+  background: color-mix(in srgb, #17140f 16%, transparent);
+}
 .dock__item:active { transform: scale(.95); background-color: color-mix(in srgb, #17140f 7%, transparent); }
 .dock__item[aria-current="page"] { color: var(--accent); background-color: color-mix(in srgb, var(--accent) 10%, transparent); }
 @media (prefers-reduced-motion: reduce) {

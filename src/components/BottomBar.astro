@@ -16,7 +16,7 @@ const isCurrent = (href: string) => {
 <nav class="dock" id="dock" aria-label="التنقل السريع">
   <div class="dock__inner">
     {
-      bottomBar.map((item) =>
+      bottomBar.map((item, i) =>
         item.href === '#menu' ? (
           <button class="dock__item" type="button" data-sidebar-open aria-label={dockName(item.href, item.label)}>
             <Icon name={item.icon} size={20} />
@@ -30,5 +30,6 @@ const isCurrent = (href: string) => {
         )
       )
     }
+    <span class="dock__sep" aria-hidden="true"></span>
   </div>
 </nav>
