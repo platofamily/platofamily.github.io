@@ -3483,11 +3483,11 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   color: var(--ink);
 }
 .sage__line-text { font-size: var(--t-6); line-height: 1.75; color: var(--ink-2); }
+.sages__note > span { display: block; max-width: 58ch; }
 .sages__note {
   margin: clamp(8px, 1.6vw, 14px) 0 0;
   padding-block-start: clamp(10px, 1.6vw, 14px);
   border-block-start: 1px solid var(--rule);
-  max-width: 58ch;
   font-size: var(--t-6);
   line-height: 1.8;
   color: var(--ink-2);
