@@ -353,7 +353,9 @@ const applyPath = (value: string) => {
 
 if (pathValue) applyPath(pathValue);
 
-document.querySelectorAll<HTMLElement>('[data-path]').forEach((btn) => {
+/* خيارات «أنت من شُعبة إيه؟» بس. body و nav بيحملوا data-path كحالة،
+   ولو اتسمع لهم أي كليك في أي حتة في الصفحة بيودّي على قسم الفلسفة. */
+document.querySelectorAll<HTMLElement>('button[data-path]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const value = btn.dataset.path || '';
     try {
