@@ -127,7 +127,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 }
 .pl__lockup {
   /* التمثال هو المسطرة، وكل حاجة بتتحسب منه — نفس النسبة على كل المقاسات */
-  --fig-h: min(48vh, 560px, 52vw);
+  --fig-h: min(40vh, 520px, 46vw);
   direction: ltr;
   display: grid;
   grid-template-columns: auto auto auto;
@@ -161,6 +161,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 .pl__figure {
   position: relative;
   height: var(--fig-h);
+  max-height: 100%;
   aspect-ratio: 480 / 1080;
   /* التمثال حاد: التشويش للخلفية بس */
   filter: drop-shadow(0 16px 26px rgba(24, 18, 12, .34));
