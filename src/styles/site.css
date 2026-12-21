@@ -1989,7 +1989,7 @@ html.js .reveal.is-in { opacity: 1; }
 .doors__list { display: grid; border-block-start: 1px solid var(--rule); }
 .door {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(14px, 3vw, 32px);
   padding-block: clamp(18px, 3.2vw, 34px);
@@ -2006,11 +2006,12 @@ html.js .reveal.is-in { opacity: 1; }
   letter-spacing: -.015em;
   transition: color .3s var(--ease), transform .35s var(--ease);
 }
-.door__go { color: var(--muted); display: inline-flex; transition: color .3s var(--ease), transform .35s var(--ease); }
+.door__go { color: var(--muted); display: inline-flex; flex: none; transition: color .3s var(--ease), transform .35s var(--ease); }
+.door__go svg { flex: none; }
 .door:hover .door__title, .door:focus-visible .door__title { color: var(--accent); }
 .door:hover .door__go, .door:focus-visible .door__go { color: var(--accent); transform: translateX(-8px); }
 @media (hover: hover) { .door:hover { padding-inline-start: clamp(6px, 1.6vw, 18px); } }
-@media (max-width: 520px) { .door { grid-template-columns: auto 1fr auto; gap: 12px; } .door__go svg { width: 18px; height: 18px; } }
+@media (max-width: 520px) { .door { gap: 12px; } .door__go svg { width: 18px; height: 18px; } }
 
 /* ------------------- شريط «آخر الأنشطة» المضغوط ------------------- */
 .latest { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--rule); }
