@@ -599,6 +599,19 @@ if ('IntersectionObserver' in window && counters.length) {
   counters.forEach((el) => io.observe(el));
 }
 
+/* --------------------- الدوك لما الفوتر يبان --------------------- */
+const dockAside = document.querySelector<HTMLElement>('.dock');
+const footerSeen = document.querySelector<HTMLElement>('.footer');
+if (dockAside && footerSeen && 'IntersectionObserver' in window) {
+  const dockIo = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => dockAside.classList.toggle('is-aside', entry.isIntersecting));
+    },
+    { threshold: 0.02 },
+  );
+  dockIo.observe(footerSeen);
+}
+
 /* ------------------------------ مفاتيح ------------------------------ */
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;

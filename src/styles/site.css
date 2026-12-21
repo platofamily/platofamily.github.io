@@ -2485,8 +2485,7 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 .flow__ph:nth-child(5n) { aspect-ratio: 1 / 1; }
 
 /* الفوتر: مساحة للشريط السفلي */
-.footer { padding-block-end: calc(93px + env(safe-area-inset-bottom, 0px)); }
-@media (min-width: 700px) { .footer { padding-block-end: calc(87px + env(safe-area-inset-bottom, 0px)); } }
+.footer { padding-block-end: calc(2.6em + env(safe-area-inset-bottom, 0px)); }
 
 /* الرئيسية: تقفيل الفراغات الميتة */
 .ask { padding-block-end: 6px; }
@@ -3373,8 +3372,8 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .page-head,
 .sec,
 #main > section { scroll-margin-block-start: calc(var(--header-h) + 18px); }
-/* الشريط السفلي: الفوتر نفسه هو اللي بياخد مساحته تحت حقوق النشر
-   (padding-block-end = طول الدوك)، فمفيش padding تاني على body يكررها. */
+/* آخر الصفحة: حقوق النشر هي آخر سطر، وتحتها سطرين مسافة بالكتير،
+   على كل المقاسات. الدوك هو اللي بيتنحّى لما الفوتر يبان، مش العكس. */
 
 /* حاسبة الـGPA تحت الجدول */
 .gpa-calc {
@@ -3622,3 +3621,10 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .footer__bottom .share__btn:hover,
 .footer__bottom .share__btn:focus-visible { color: var(--accent); border-block-end-color: var(--accent); }
 .footer__bottom .share__note { font-size: inherit; color: var(--accent); }
+
+/* الدوك بيتنحّى لما الفوتر يبان، فآخر الصفحة بيخلص على حقوق النشر */
+.dock { transition: opacity .28s var(--ease), transform .28s var(--ease); }
+.dock.is-aside { opacity: 0; transform: translateY(130%); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dock { transition: none; }
+}
