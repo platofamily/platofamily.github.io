@@ -6,7 +6,7 @@ export const BASE = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`;
 // أصل الموقع الكامل (بيتغيّر من astro.config.mjs: site)
 export const site = (import.meta.env.SITE || 'https://platofamily.github.io').replace(/\/$/, '');
 
-export type NavLeaf = { label: string; href: string };
+export type NavLeaf = { label: string; href: string; children?: NavLeaf[] };
 export type NavSection = { label: string; href: string; children: NavLeaf[] };
 
 // روابط القسم ١٢ من المواصفات.
@@ -39,22 +39,22 @@ export const sections: NavSection[] = [
     children: [
       { label: 'الاسم والحكاية', href: '/about#name' },
       { label: 'إحنا مين', href: '/about#who' },
+      {
+        label: 'بنعمل إيه',
+        href: '/work',
+        children: [
+          { label: 'الندوات العلمية', href: '/work#seminars' },
+          { label: 'تنظيم الامتحانات', href: '/work#exams' },
+          { label: 'الورش التدريبية', href: '/work#workshops' },
+          { label: 'التعاون مع اتحاد الطلاب والكليات', href: '/work#union' },
+          { label: 'الرحلات', href: '/work#trips' },
+          { label: 'الإيفنتات', href: '/work#events' },
+          { label: 'إفطار الفلاسفة السنوي', href: '/work#iftar' },
+        ],
+      },
       { label: 'النظام الإداري', href: '/about#system' },
       { label: 'طموحنا', href: '/about#ambition' },
       { label: 'واعدنا من أول يوم لحد التخرج', href: '/about#promise' },
-    ],
-  },
-  {
-    label: 'بنعمل ايه',
-    href: '/work',
-    children: [
-      { label: 'الندوات العلمية', href: '/work#seminars' },
-      { label: 'تنظيم الامتحانات', href: '/work#exams' },
-      { label: 'الورش التدريبية', href: '/work#workshops' },
-      { label: 'التعاون مع اتحاد الطلاب والكليات', href: '/work#union' },
-      { label: 'الرحلات', href: '/work#trips' },
-      { label: 'الإيفنتات', href: '/work#events' },
-      { label: 'إفطار الفلاسفة السنوي', href: '/work#iftar' },
     ],
   },
   {
@@ -88,7 +88,7 @@ export const leadershipNav: NavSection = {
   href: '/archive#shelf',
   children: [
     { label: 'القيادة الحالية', href: '/archive#shelf' },
-    { label: 'القيادات والأجيال', href: '/archive#timeline' },
+    { label: 'القيادات السابقة والأجيال', href: '/archive#timeline' },
   ],
 };
 export const leadershipHashes = ['#shelf', '#timeline'];
@@ -136,7 +136,7 @@ export const bottomBar = [
   { label: 'القائمة', href: '#menu', icon: 'menu' },
   { label: 'الرئيسية', href: '/', icon: 'home' },
   { label: 'إحنا مين', href: '/about', icon: 'who' },
-  { label: 'بنعمل ايه', href: '/work', icon: 'work' },
+  { label: 'بنعمل إيه', href: '/work', icon: 'work' },
   { label: 'ميديا PLATO', href: '/archive/media', icon: 'media' },
   { label: 'خليك معانا وكون جزء من أسرتنا', href: '/join', icon: 'join' },
 ];

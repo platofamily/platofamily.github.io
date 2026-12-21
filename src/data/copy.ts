@@ -147,7 +147,7 @@ export function sectionMenuLabel(href: string, fallback: string): string {
   if (sec) {
     return clean(sec.menuLabel) || clean(sec.heading) || clean(sec.title) || clean(sec.label) || fallback;
   }
-  /* بعض المراسي جوه عناصر متداخلة (مراحل «بنعمل ايه»): بندوّر عليها بالمعرّف */
+  /* بعض المراسي جوه عناصر متداخلة (مراحل «بنعمل إيه»): بندوّر عليها بالمعرّف */
   const nested = findById(list, hash);
   if (nested) return clean(nested.menuLabel) || clean(nested.title) || clean(nested.heading) || fallback;
   return fallback;
