@@ -39,6 +39,9 @@ const TYPE_LABEL: Record<string, string> = {
   generations: 'القيادات والأجيال',
   contactList: 'بيانات تواصل',
   applyBlock: 'بلوك التقديم',
+  brandTop: 'واجهة العلامة',
+  grades: 'جدول التقديرات',
+  linkLine: 'سطر بيودّي على صفحة',
 };
 
 const FIELD_LABEL: Record<string, string> = {
@@ -441,6 +444,8 @@ export function sectionsEditor() {
       if (type === 'photoFlow') sec.photos = [];
       if (type === 'videoBlock') sec.videos = [];
       if (type === 'albumGrid' || type === 'cardGrid' || type === 'latestList' || type === 'numbers') sec.items = [];
+      if (type === 'linkLine') { sec.label = 'سطر جديد'; sec.href = '/'; }
+      if (type === 'grades' || type === 'brandTop') delete sec.heading;
       (model[page] as AnySection[]).push(sec);
       render();
     });
