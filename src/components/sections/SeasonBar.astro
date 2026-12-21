@@ -1,21 +1,26 @@
 ---
 import { BASE, season } from '../../data/site';
 
-type Props = { href: string; label: string };
-const { href, label } = Astro.props;
+type Props = { href?: string; label?: string };
+const { href = '/apply', label = 'التقديمات' } = Astro.props;
 const u = (p: string) => BASE + p.replace(/^\//, '');
+
+/* أربع حالات: مفتوح (أخضر) / قافل (أحمر) / قريب (أصفر) / بدون (مفيش حاجة) */
 const state = season.mode;
-const show = state !== 'quiet';
-/* القيمة واحدة في النوع وفي العرض: upcoming، مش soon */
-const text = state === 'upcoming' ? 'إيفنت قادم' : 'التقديمات مفتوحة';
+const meta: Record<string, { text: string; tone: string } | undefined> = {
+  open: { text: 'مفتوح', tone: 'open' },
+  closed: { text: 'قافل', tone: 'closed' },
+  upcoming: { text: 'قريب', tone: 'upcoming' },
+};
+const current = meta[state];
 ---
 
 {
-  show && (
+  current && (
     <div class="wrap season">
-      <div class={`season__bar season__bar--${state}`}>
+      <div class={`season__chip season__chip--${current.tone}`}>
         <span class="season__dot" aria-hidden="true" />
-        <span>{text}</span>
+        <span class="season__text">{current.text}</span>
         <a class="season__link" href={u(href)}>
           {label}
         </a>

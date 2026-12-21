@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { firstParagraph } from '../data/copy';
 import Section from '../components/Section.astro';
 import ApplyBlock from '../components/sections/ApplyBlock.astro';
+import SeasonBar from '../components/sections/SeasonBar.astro';
 import { loadApply } from '../data/apply';
 import type { Section as SectionDef } from '../data/sections';
 import { MODEL } from '../data/model';
@@ -14,6 +15,7 @@ const apply = loadApply();
 ---
 
 <Base title="PLATO — التقديمات لأسرة PLATO" description={desc} derived>
+  <SeasonBar />
   {sections.map((section) =>
     section.type === 'applyBlock'
       ? <ApplyBlock {...section} state={apply.state} openText={apply.openText} soonText={apply.soonText} formUrl={apply.formUrl} />

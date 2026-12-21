@@ -168,8 +168,9 @@ const PREVIEW_PAGES = [
           <label class="admin__field"><span>شريط الموسم في الرئيسية</span>
             <select id="set-season">
               <option value="quiet">بدون شريط</option>
-              <option value="open">التقديمات مفتوحة</option>
-              <option value="upcoming">إيفنت قادم</option>
+              <option value="open">مفتوح</option>
+              <option value="closed">قافل</option>
+              <option value="upcoming">قريب</option>
             </select>
           </label>
           <div class="admin__tools">
@@ -806,7 +807,8 @@ const PREVIEW_PAGES = [
         const res = await fetch(`${base}data/site.json`, { cache: 'no-store' });
         const data = await res.json();
         const sel = $('set-season') as HTMLSelectElement | null;
-        if (sel) sel.value = data?.seasonMode === 'open' || data?.seasonMode === 'upcoming' ? data.seasonMode : 'quiet';
+        const m = data?.seasonMode;
+        if (sel) sel.value = m === 'open' || m === 'closed' || m === 'upcoming' ? m : 'quiet';
       } catch {
         /* مفيش شبكة */
       }
@@ -838,7 +840,8 @@ const PREVIEW_PAGES = [
   $('set-season-push')?.addEventListener('click', async () => {
     const st = $('set-season-status');
     const sel = $('set-season') as HTMLSelectElement | null;
-    const mode = sel?.value === 'open' || sel?.value === 'upcoming' ? sel.value : 'quiet';
+    const picked = sel?.value;
+    const mode = picked === 'open' || picked === 'closed' || picked === 'upcoming' ? picked : 'quiet';
     if (st) st.textContent = 'بننشر…';
     const res = await publishSitePatch({ seasonMode: mode });
     if (st) st.textContent = res.message;
