@@ -1,7 +1,22 @@
 ---
-/* التقديرات والـGPA: خانة الصورة جاهزة، والمحتوى بييجي من لوحة الإدارة. */
-type Props = { anchor?: string; heading?: string; src?: string; alt?: string; note?: string };
-const { anchor, heading = 'التقديرات والـGPA', src, alt = '', note } = Astro.props;
+/* حساب التقديرات والـGPA: جدول الموقع نفسه، مش صورة. القيم زي ما هي بالحرف. */
+type Props = { anchor?: string; heading?: string };
+const { anchor, heading = 'حساب التقديرات والـGPA' } = Astro.props;
+
+const rows = [
+  { grade: 'امتياز', letter: 'A', points: '4.000', pct: '100:90%' },
+  { grade: 'امتياز منخفض', letter: 'A-', points: '3.666', pct: '90:85%' },
+  { grade: 'جيد جداً مرتفع', letter: 'B+', points: '3.333', pct: '85:80%' },
+  { grade: 'جيد جداً', letter: 'B', points: '3.000', pct: '80:75%' },
+  { grade: 'جيد جداً منخفض', letter: 'B-', points: '2.666', pct: '75:70%' },
+  { grade: 'جيد مرتفع', letter: 'C+', points: '2.333', pct: '70:65%' },
+  { grade: 'جيد', letter: 'C', points: '2.000', pct: '65:60%' },
+  { grade: 'جيد منخفض', letter: 'C-', points: '1.666', pct: '60:56%' },
+  { grade: 'مقبول', letter: 'D+', points: '1.333', pct: '56:53%' },
+  { grade: 'مقبول منخفض', letter: 'D', points: '1.000', pct: '53:50%' },
+  { grade: 'راسب', letter: 'F', points: '0.000', pct: 'أقل من 50%' },
+  { grade: 'راسب', letter: '(F)', points: '0.000', pct: 'أقل من 30% في الامتحان النهائي' },
+];
 ---
 
 <section class="sec sec--grades" id={anchor}>
@@ -11,9 +26,28 @@ const { anchor, heading = 'التقديرات والـGPA', src, alt = '', note 
       <h2>{heading}</h2>
       <span class="rule" aria-hidden="true" />
     </div>
-    <figure class="grades">
-      {src && <img class="grades__img" src={src} alt={alt} loading="lazy" decoding="async" />}
-      {note && <figcaption class="grades__note">{note}</figcaption>}
-    </figure>
+
+    <div class="grades" role="region" aria-label={heading} tabindex="0">
+      <table class="grades__table">
+        <thead>
+          <tr>
+            <th scope="col">التقدير</th>
+            <th scope="col">التقدير في الشهادة</th>
+            <th scope="col">الرقم في الشهادة</th>
+            <th scope="col">النسبة المئوية</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row">{r.grade}</th>
+              <td class="grades__letter" lang="en" dir="ltr">{r.letter}</td>
+              <td class="grades__num" lang="en" dir="ltr">{r.points}</td>
+              <td class="grades__pct">{r.pct}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>

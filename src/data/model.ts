@@ -85,7 +85,7 @@ const philosophySections: SectionDef[] = [
       workLabel: philosophy.workTitle,
     })),
   },
-  { id: 'grades', type: 'grades', anchor: 'grades', heading: 'التقديرات والـGPA' },
+  { id: 'grades', type: 'grades', anchor: 'grades', heading: 'حساب التقديرات والـGPA' },
 ];
 
 const archiveSections: SectionDef[] = [

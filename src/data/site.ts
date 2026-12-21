@@ -27,7 +27,7 @@ export const sections: NavSection[] = [
       { label: 'الشُّعبة العامة', href: '/philosophy#general' },
       { label: 'شُعبة تاريخ العلوم وفلسفتها', href: '/philosophy#science' },
       { label: 'شُعبة فلسفة السياسة', href: '/philosophy#politics' },
-      { label: 'التقديرات والـGPA', href: '/philosophy#grades' },
+      { label: 'حساب التقديرات والـGPA', href: '/philosophy#grades' },
     ],
   },
   {
