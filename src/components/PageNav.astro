@@ -194,10 +194,11 @@ const slots = [
          وأول صفحة جوّاه ترجع لجذر القسم. بيملا الفراغ بس، ومش بيغيّر أي لينك شغّال. */
       if (section) {
         const inner = section.subs.filter((sub) => sub.href.startsWith('/'));
-        if (path === section.r && !pageNext && inner.length) {
+        const key = (v: string) => v.replace(/\/$/, '') || '/';
+        if (key(path) === key(section.r) && !pageNext && inner.length) {
           pageNext = { href: inner[0].href, title: inner[0].label };
         }
-        const at = inner.findIndex((sub) => sub.href.split('#')[0] === path);
+        const at = inner.findIndex((sub) => key(sub.href.split('#')[0]) === key(path));
         if (at === 0 && !pagePrev) pagePrev = { href: section.r, title: section.l };
       }
       if (secPrev && pagePrev && secPrev.href === pagePrev.href) secPrev = null;
