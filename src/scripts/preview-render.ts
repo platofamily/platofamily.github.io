@@ -102,18 +102,7 @@ function arabicDigits(root: HTMLElement) {
   });
 }
 
-export const PREVIEW_PAGES_KEY = KEY;
-
-export const PREVIEW_LABELS: Record<string, string> = {
-  home: 'الرئيسية',
-  about: 'احنا مين',
-  work: 'بنعمل ايه',
-  philosophy: 'قسم الفلسفة',
-  archive: 'أرشيف PLATO',
-  media: 'ميديا PLATO',
-  join: 'خليك معانا',
-  apply: 'التقديمات لأسرة PLATO',
-};
+;
 
 export function readPreviewModel(): Record<string, Sec[]> | null {
   try {

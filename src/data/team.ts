@@ -25,5 +25,3 @@ function load(): TeamData {
 const data = load();
 
 export const teamGenerations: Generation[] = data.generations;
-export const teamMembers: Member[] = data.members;
-export const teamData: TeamData = data;

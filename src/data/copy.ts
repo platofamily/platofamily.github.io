@@ -66,11 +66,6 @@ export function pageName(_href: string, fallback: string): string {
   return fallback;
 }
 
-/** تسمية عنصر في الشريط السفلي: من قائمة الدوك نفسها، مش من نص مخزّن. */
-export function dockName(_href: string, fallback: string): string {
-  return fallback;
-}
-
 /** إعدادات شاشة الدخول: النصوص من الملف، والتشغيل من مفتاح gate. */
 export function preloadCopy() {
   const pre = load().preload || {};

@@ -585,17 +585,6 @@ main { padding-block-start: var(--header-h); }
   margin-block-start: clamp(4px, 1vw, 10px);
 }
 
-.season__bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px clamp(14px, 3vw, 18px);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: var(--t-6);
-}
-
 .season__dot {
   width: 7px;
   height: 7px;
@@ -617,9 +606,6 @@ main { padding-block-start: var(--header-h); }
 .season__chip .season__dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
 .season__chip .season__text { font-weight: 600; }
 .season__chip .season__link { color: inherit; text-decoration: none; border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent); padding-block-end: 1px; }
-.season__chip--open { color: #2f7d5c; }
-.season__chip--closed { color: #9b2f2a; }
-.season__chip--upcoming { color: #8a6414; }
 
 .season__link {
   margin-inline-start: auto;
@@ -662,9 +648,6 @@ main { padding-block-start: var(--header-h); }
 }
 
 .sec__head .rule { flex: 1; }
-
-@media (min-width: 720px) {
-}
 
 .act {
   display: flex;
@@ -1696,15 +1679,9 @@ mark.search__land.is-search-land { animation: land-pulse 2.4s var(--ease) 1; }
 .steps__btn--prev svg { transform: scaleX(-1); }
 .steps__btn.is-off { opacity: .32; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .steps__btn { transition: none; } }
-
-/* نهاية المسار: مفيش لينك، مفيش سهم، ولون أهدى — مش دعوة للانتقال */
-.pager__step.is-end { cursor: default; }
-.pager__step.is-end .pager__kicker { opacity: .75; }
 @media (max-width: 560px) {
   .pager__steps { grid-template-columns: 1fr; gap: 6px; }
-  .pager__step--next { justify-items: start; text-align: start; }
-  .pager__step { padding-block: 8px; }
-}
+  .pager__step--next { justify-items: start; text-align: start; }}
 
 /* --------------------------- الرفّ كبطل --------------------------- */
 .shelf--hero .book { width: clamp(64px, 15vw, 96px); height: clamp(140px, 30vw, 200px); }
@@ -2289,7 +2266,6 @@ main > :last-child::before {
   font-size: var(--t-6);
   cursor: pointer;
 }
-@media (min-width: 820px) { }
 
 /* =================== أنت من شُعبة إيه =================== */
 .matcher { padding-block: clamp(30px, 6vw, 54px); border-block-start: 1px solid var(--rule-soft); }
@@ -2324,7 +2300,6 @@ main > :last-child::before {
 }
 .morph svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: color-mix(in srgb, var(--accent) 80%, transparent); stroke-width: 1.6; }
 @media (max-width: 759px) { .morph { inset-block-start: auto; inset-block-end: calc(96px + env(safe-area-inset-bottom, 0px)); inset-inline-start: 12px; width: 18px; height: 24px; } }
-@media (prefers-reduced-motion: reduce) { }
 
 /* =================== الشعار بيتنفّس مع السكرول =================== */
 .slogan__text { transition: opacity .2s linear, transform .2s linear; }
@@ -2348,7 +2323,6 @@ html { scroll-padding-block-end: 96px; }
 .hero__inner { grid-template-columns: 1fr; }
 .hero__title { font-size: var(--t-1); letter-spacing: .18em; }
 .hero__rule { width: 64px; }
-@media (min-width: 820px) { }
 
 @keyframes finger-glint {
   0% { opacity: 0; transform: scale(.4); }
@@ -2485,10 +2459,6 @@ html { scroll-padding-block-end: 96px; }
 @media (min-width: 1024px) {
 }
 @media (min-width: 1400px) {.doors__list, .pull__text, .season{ max-width: 860px; }
-}
-@media (min-width: 1024px) {
-}
-@media (min-width: 1400px) {
 }
 @media (min-width: 900px) {
   .stage--plain .stage__inner { grid-template-columns: minmax(0, .5fr) minmax(0, 1.9fr); }
@@ -2907,7 +2877,6 @@ body.is-preview { padding-block-start: 34px; }
 .search__hit mark { background: color-mix(in srgb, var(--accent) 34%, transparent); color: inherit; padding: 0 1px; border-radius: 2px; }
 .search__where { font-size: var(--t-7); color: var(--muted); }
 .search__results { overflow-y: auto; max-height: 60vh; }
-.is-search-hit { animation: searchHit 2.6s var(--ease); }
 @keyframes searchHit {
   0%, 62% { box-shadow: inset 3px 0 0 var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
   100% { box-shadow: inset 3px 0 0 transparent; background: transparent; }

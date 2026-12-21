@@ -43,10 +43,4 @@ export type Section =
   | (Common & { type: 'seasonBar'; href: string; label: string })
   | (Common & { type: 'doors'; label: string; doors: { title: string; href: string; join?: boolean }[] })
 
-export type PageDef = {
-  id: string;
-  path: string;
-  title: string;
-  kicker?: string;
-  sections: Section[];
-};
+;

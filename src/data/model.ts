@@ -242,5 +242,4 @@ const withSlogans = (list: SectionDef[]) =>
 
 for (const k of Object.keys(PAGES)) PAGES[k] = withSlogans(PAGES[k]);
 
-export const DEFAULT_PAGES = PAGES;
 export const MODEL: Record<string, SectionDef[]> = fromFile() ?? PAGES;

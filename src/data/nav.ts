@@ -79,24 +79,6 @@ export function tabsFor(path: string): Tab[] {
   return [];
 }
 
-export function nextFor(path: string): Tab | null {
-  const i = order.indexOf(path);
-  if (i < 0 || i >= order.length - 1) return null;
-  const next = order[i + 1];
-  const info = pages[next];
-  if (!info) return null;
-  return { label: pageName(next, info.title), href: next };
-}
-
-export function prevFor(path: string): Tab | null {
-  const i = order.indexOf(path);
-  if (i <= 0) return null;
-  const prev = order[i - 1];
-  const info = pages[prev];
-  if (!info) return null;
-  return { label: pageName(prev, info.title), href: prev };
-}
-
 /* ------------------------------------------------------------------
    ترتيب واحد للتنقل: نفس ترتيب القائمة الجانبية بالحرف.
    جذر كل قسم بييجي الأول، وبعده أجزاؤه بترتيب القائمة، والروابط
@@ -140,10 +122,6 @@ const buildSequence = (): SeqEntry[] => {
 };
 
 export const sequence: SeqEntry[] = buildSequence();
-
-export function partsFor(path: string): SeqEntry[] {
-  return sequence.filter((entry) => entry.path === path);
-}
 
 /* ------------------------------------------------------------------
    التنقل على مستويين: صفحة عامة (المستوى الأول) وجوّه القسم (المستوى الثاني).
@@ -195,14 +173,9 @@ export const topLevels: { href: string; label: string }[] = [
   ...sectionModels.map((section) => ({ href: section.root, label: section.label })),
 ];
 
-export const pagerLabels = {
-  page: { prev: 'الصفحة اللي قبلها', next: 'الصفحة اللي بعدها' },
-  section: { prev: 'القسم اللي قبله', next: 'القسم اللي بعده' },
-};
+;
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
-export const bareTitle = (t: string) => t.replace(/^[\u0660-\u0669]+\s*/, '');
-
 export const arDigits = (value: number) =>
   String(value)
     .split('')
@@ -218,12 +191,6 @@ export function sectionFor(path: string): SectionModel | null {
 }
 
 /* الجزء الثابت: صفحة فرعية بمسارها الخاص (زي ميديا PLATO)، مش جزء بالهاش */
-export function fixedIndexFor(path: string): number {
-  const section = sectionFor(path);
-  if (!section) return -1;
-  return section.subs.findIndex((sub) => !sub.hash && sub.href.split('#')[0] === path);
-}
-
 export type PagerStep = { kind: 'page' | 'section'; href: string; title: string };
 export type PagerState = {
   level: 'top' | 'sub';
@@ -240,79 +207,6 @@ const stepOf = (kind: 'page' | 'section', href: string, title: string): PagerSte
    - الوجهة جزء تاني جوّه القسم اللي انت واقف فيه: «الصفحة اللي قبلها / بعدها».
    - الوجهة صفحة دخول قسم: «القسم اللي قبله / بعده»، سواء كنت جوّه قسم أو على صفحة عامة.
    - مفيش خانتين بيروحوا نفس المكان، والخانة اللي ملهاش وجهة مش بتترسم. */
-export function pagerState(path: string, activeIndex: number): PagerState {
-  let pagePrev: PagerStep | null = null;
-  let pageNext: PagerStep | null = null;
-  let secPrev: PagerStep | null = null;
-  let secNext: PagerStep | null = null;
-  let meta = '';
-  const key = (v: string) => v.replace(/\/$/, '') || '/';
-  const section = sectionFor(path);
-
-  if (!section) {
-    /* صفحة بره الأقسام (الرئيسية): اللي بعدها أول قسم، ومفيش اللي قبلها */
-    const tIndex = topLevels.findIndex((entry) => entry.href === path);
-    if (tIndex >= 0) {
-      for (let j = tIndex + 1; j < topLevels.length; j += 1) {
-        if (sectionModels.some((entry) => entry.root === topLevels[j].href)) {
-          secNext = stepOf('section', topLevels[j].href, topLevels[j].label);
-          break;
-        }
-      }
-    }
-    return { level: 'top', meta, pagePrev, pageNext, secPrev, secNext };
-  }
-
-  const here = key(path.split('#')[0] || '/');
-  const pageOfRoot = (root: string) => key(root.split('#')[0] || '/');
-  const sIndex = pagerSections.findIndex((entry) => entry.root === section.root);
-  const prevSection = (() => {
-    for (let j = sIndex - 1; j >= 0; j -= 1) {
-      if (pageOfRoot(pagerSections[j].root) !== here) return pagerSections[j];
-    }
-    return null;
-  })();
-  const nextSection = (() => {
-    for (let j = sIndex + 1; j < pagerSections.length; j += 1) {
-      if (pageOfRoot(pagerSections[j].root) !== here) return pagerSections[j];
-    }
-    return null;
-  })();
-  /* المراسي مش صفحات: السلسلة بتمشي على الصفحات اللي ليها مسار بس */
-  const fixed = section.subs.filter((sub) => !sub.hash && sub.href.startsWith('/'));
-  const isRoot = key(path) === key(section.root);
-  const at = fixed.findIndex((sub) => key(sub.href.split('#')[0]) === key(path));
-
-  if (isRoot) {
-    if (fixed.length) pageNext = stepOf('page', fixed[0].href, fixed[0].label);
-    else if (nextSection) secNext = stepOf('section', nextSection.root, nextSection.label);
-    /* الرجوع لآخر صفحة في القسم اللي قبله، ولو مفيش، لجذر القسم.
-       وأول قسم بيرجع للرئيسية، مش بيفضل من غير رجوع. */
-    if (prevSection) {
-      const prevFixed = prevSection.subs.filter((sub) => !sub.hash && sub.href.startsWith('/'));
-      const last = prevFixed[prevFixed.length - 1];
-      secPrev = last
-        ? stepOf('page', last.href, last.label)
-        : stepOf('section', prevSection.root, prevSection.label);
-    } else if (sIndex === 0) {
-      secPrev = stepOf('section', '/', pageName('/', 'الرئيسية'));
-    }
-    return { level: 'sub', meta, pagePrev, pageNext, secPrev, secNext };
-  }
-
-  if (at >= 0) {
-    pagePrev =
-      at > 0
-        ? stepOf('page', fixed[at - 1].href, fixed[at - 1].label)
-        : stepOf('page', section.root, section.label);
-    if (at < fixed.length - 1) pageNext = stepOf('page', fixed[at + 1].href, fixed[at + 1].label);
-    else if (nextSection) secNext = stepOf('section', nextSection.root, nextSection.label);
-    meta = `${section.label} · ${arDigits(at + 1)} من ${arDigits(fixed.length)}`;
-  }
-
-  return { level: 'sub', meta, pagePrev, pageNext, secPrev, secNext };
-}
-
 /* المسار اللي انت ماشي فيه: صفحات القسم اللي انت جوّاه (أو الأقسام الرئيسية لو انت برّه).
    ده اللي بيترسم كعلامات في البيجر، ورقم الموضع بيتحسب منه. */
 export type Chain = {
@@ -322,26 +216,3 @@ export type Chain = {
   total: number;
 };
 
-export function chainFor(path: string): Chain | null {
-  const key = (v: string) => v.replace(/\/$/, '') || '/';
-  const section = sectionFor(path);
-  if (section) {
-    const fixed = section.subs.filter((sub) => !sub.hash && sub.href.startsWith('/'));
-    const items = [{ href: section.root, label: section.label }, ...fixed];
-    const index = items.findIndex((item) => key(item.href.split('#')[0]) === key(path));
-    return {
-      title: section.label,
-      items: items.map((item, i) => ({ ...item, current: i === index })),
-      index: index < 0 ? 0 : index,
-      total: items.length,
-    };
-  }
-  const index = topLevels.findIndex((entry) => key(entry.href) === key(path));
-  if (index < 0) return null;
-  return {
-    title: pageName('/', 'الرئيسية'),
-    items: topLevels.map((entry, i) => ({ ...entry, current: i === index })),
-    index,
-    total: topLevels.length,
-  };
-}
