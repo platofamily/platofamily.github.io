@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import PathDialog from '../components/PathDialog.astro';
 import ShareButton from '../components/ShareButton.astro';
 import Section from '../components/Section.astro';
 import { followCards } from '../data/content';
@@ -15,12 +14,10 @@ const sections: SectionDef[] = MODEL.home;
     {sections.filter((x) => x.type === 'numbers').map((section) => <Section section={section} />)}
   </div>
 
-  <PathDialog />
+  {sections.filter((x) => x.type === 'pullLines').map((section) => <Section section={section} />)}
 
   <div class="home-top">
     {sections.filter((x) => x.type === 'hero').map((section) => <Section section={section} />)}
-
-    {sections.filter((x) => x.type === 'pullLines').map((section) => <Section section={section} />)}
 
     {sections.filter((x) => x.type === 'browseCta').map((section) => <Section section={section} />)}
   </div>

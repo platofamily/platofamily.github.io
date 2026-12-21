@@ -26,6 +26,16 @@
       "menuLabel": ""
     },
     {
+      "id": "oath",
+      "type": "pullLines",
+      "label": "كلمة الأسرة",
+      "lines": [
+        "من يهتم، يسأل.",
+        "ومن يسأل، يبدأ.",
+        "ومن يبدأ، يصل."
+      ]
+    },
+    {
       "id": "hero",
       "type": "hero",
       "tagline": "إحنا مش مجرد أسرة طلابية. إحنا PLATO.",
@@ -856,7 +866,7 @@
           "title": "التقديمات لأسرة PLATO",
           "href": "/apply",
           "tone": "gold",
-          "image": "covers/cover-page.webp"
+          "cover": "logo"
         }
       ]
     },

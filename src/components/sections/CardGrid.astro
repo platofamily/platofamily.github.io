@@ -10,6 +10,8 @@ type Props = {
   id?: string;
 };
 const { cards, back, heading, flush, id } = Astro.props;
+/* اللينك الجوّاني يفتح في نفس الصفحة: في متصفحات الأب فيسبوك التاب الجديد بيرجع لصفحة قديمة */
+const external = (href: string) => /^https?:/i.test(href);
 ---
 
 <section class={`sec${flush ? ' sec--flush' : ''}`} id={id}>
@@ -27,8 +29,13 @@ const { cards, back, heading, flush, id } = Astro.props;
       cards.length > 0 && (
         <div class="follow">
           {cards.map((c) => (
-            <a class="fcard" href={c.href} target="_blank" rel="noopener">
-              {c.image ? (
+            <a class="fcard" href={c.href} target={external(c.href) ? '_blank' : undefined} rel={external(c.href) ? 'noopener' : undefined}>
+              {(c as { cover?: string }).cover === 'logo' ? (
+                <div class="fcard__cover fcard__cover--logo" aria-hidden="true">
+                  <span class="fcard__logo-word">PLATO</span>
+                  <span class="fcard__logo-rule" />
+                </div>
+              ) : c.image ? (
                 <Photo src={c.image} class="fcard__cover" alt={c.title} />
               ) : (
                 <div class={`fcard__cover placeholder placeholder--${c.tone}`}>

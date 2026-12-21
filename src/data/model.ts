@@ -194,6 +194,7 @@ const homeSections: SectionDef[] = [
       { value: studyYears, label: 'سنين دراسة' },
     ],
   },
+  { id: 'oath', type: 'pullLines', label: 'كلمة الأسرة', lines: ['من يهتم، يسأل.', 'ومن يسأل، يبدأ.', 'ومن يبدأ، يصل.'] },
   { id: 'hero', type: 'hero', tagline, secondary: { label: 'قدّم معانا', href: '/apply' } },
   { id: 'browse', type: 'browseCta', label: 'ابدأ التصفح في الموقع', href: '/philosophy' },
   { id: 'season', type: 'seasonBar', href: '/apply', label: 'قدّم معانا' },
