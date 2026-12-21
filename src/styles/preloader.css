@@ -145,7 +145,6 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 }
 .pl__mark { display: block; width: calc(var(--fig-h) * 0.52); height: auto; }
 .pl__word {
-  color: #fff;
   direction: ltr;
   font-family: var(--font-head);
   font-weight: 700;
@@ -153,7 +152,8 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   letter-spacing: .26em;
   text-indent: .26em;
   line-height: 1;
-  color: var(--logo);
+  /* الأبيض على الخلفية الفاتحة كان ٢.٢:١ — مش مقروء. الحبر ٦.٥:١، ونفس نظام الهيدر: علامة حمرا وكلمة غامقة */
+  color: var(--ink);
 }
 .pl__rule {
   width: 1px;
