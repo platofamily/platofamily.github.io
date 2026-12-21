@@ -252,15 +252,16 @@ const pre = preloadCopy();
           last = value;
           setCount(value);
           /* آخر خطوة (الصفر) صوتها النقرة الأعمق بس، من غير تكرار */
-          if (p < 1) tick(760 + value * 40, 0.13, 0.04);
+          if (p < 1) tick(760 + value * 40, 0.22, 0.06);
         }
         if (p < 1) raf = window.requestAnimationFrame(frame);
         else {
-          /* التكة الأخيرة هي اللي بتفتح الموقع: نفس اللحظة، مفيش تأخير */
+          /* ٠: نبضة أخيرة بتدي وقت للتكة اللي بتفتح الموقع، والموقع بيفتح عليها */
           root.classList.add('is-ready');
           root.style.setProperty('--blur', '0px');
-          tick(520, 0.2, 0.06);
-          leave();
+          setCount(0);
+          tick(520, 0.24, 0.08);
+          window.setTimeout(leave, 800);
         }
       };
       raf = window.requestAnimationFrame(frame);
@@ -270,7 +271,7 @@ const pre = preloadCopy();
     /* ---------- الشرخ: صوت + اهتزاز + خطوط على الزجاج، في نفس اللحظة ---------- */
     const crack = () => {
       play(crackAudio);
-      tick(1180, 0.18, 0.05);
+      tick(1180, 0.24, 0.07);
       try {
         if (typeof navigator.vibrate === 'function') navigator.vibrate([12, 40, 18]);
       } catch {
