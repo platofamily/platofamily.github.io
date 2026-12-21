@@ -3422,5 +3422,34 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 #main > section { scroll-margin-block-start: calc(var(--header-h) + 18px); }
 .grades__pct { text-align: start; }
 @media (max-width: 700px) {
-  .grades__table { min-width: 620px; }
+  .grades__table { min-width: 0; }
+  .grades__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .grades__table, .grades__table tbody, .grades__table tr, .grades__table th, .grades__table td { display: block; width: auto; }
+  .grades__table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    padding: 12px 14px;
+    border-block-end: 1px solid var(--rule-soft);
+  }
+  .grades__table tr:last-child { border-block-end: 0; }
+  .grades__table th, .grades__table td { padding: 0; border: 0; }
+  .grades__table tbody th {
+    grid-column: 1 / -1;
+    font-size: var(--t-5);
+    font-weight: 600;
+  }
+  .grades__table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--t-7);
+    color: var(--muted);
+    margin-block-end: 2px;
+  }
+  .grades__pct { white-space: normal; }
+}
+
+/* الشريط السفلي مبيغطيش آخر الصفحة */
+@media (max-width: 900px) {
+  body { padding-block-end: calc(96px + env(safe-area-inset-bottom, 0px)); }
 }

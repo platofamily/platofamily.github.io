@@ -40,10 +40,10 @@ const rows = [
         <tbody>
           {rows.map((r) => (
             <tr>
-              <th scope="row">{r.grade}</th>
-              <td class="grades__letter" lang="en" dir="ltr">{r.letter}</td>
-              <td class="grades__num" lang="en" dir="ltr">{r.points}</td>
-              <td class="grades__pct">
+              <th scope="row" data-label="التقدير">{r.grade}</th>
+              <td class="grades__letter" data-label="التقدير في الشهادة" lang="en" dir="ltr">{r.letter}</td>
+              <td class="grades__num" data-label="الرقم في الشهادة" lang="en" dir="ltr">{r.points}</td>
+              <td class="grades__pct" data-label="النسبة المئوية">
                 {(() => {
                   const m = r.pct.match(/^([0-9]+):([0-9]+)%$/);
                   if (!m) return r.pct;
