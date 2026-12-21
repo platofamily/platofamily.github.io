@@ -7,7 +7,7 @@ const ar = (v: string) => String(v || '').replace(/[0-9]/g, (d) => AR_DIGITS[+d]
 
 const yearHtml = (g: any) =>
   g.yearTo
-    ? `<span class="yrs" dir="ltr"><bdi>${esc(ar(g.yearFrom))}</bdi><span class="yrs__waw">و</span><bdi>${esc(ar(g.yearTo))}</bdi></span>`
+    ? `<span class="yrs" dir="ltr"><bdi>${esc(ar(g.yearFrom))}</bdi><span class="yrs__waw">–</span><bdi>${esc(ar(g.yearTo))}</bdi></span>`
     : `<bdi>${esc(ar(g.yearFrom || ''))}</bdi>`;
 
 const esc = (s: string) =>

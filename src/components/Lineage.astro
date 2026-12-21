@@ -29,7 +29,7 @@ const hands = (i: number) => i + 1 < rows.length && rows[i].head === rows[i + 1]
               <span class="lin__node" aria-hidden="true" />
               <span class="lin__year">
                 {g.yearTo ? (
-                  <span class="yrs" dir="ltr"><bdi>{g.yearFrom}</bdi><span class="yrs__waw">و</span><bdi>{g.yearTo}</bdi></span>
+                  <span class="yrs" dir="ltr"><bdi>{g.yearFrom}</bdi><span class="yrs__waw">–</span><bdi>{g.yearTo}</bdi></span>
                 ) : (
                   <bdi>{g.yearFrom}</bdi>
                 )}
