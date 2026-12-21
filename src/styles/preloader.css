@@ -127,7 +127,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 }
 .pl__lockup {
   /* التمثال هو المسطرة، وكل حاجة بتتحسب منه — نفس النسبة على كل المقاسات */
-  --fig-h: min(32vh, 520px, 50vw);
+  --fig-h: min(28vh, 520px, 50vw);
   direction: ltr;
   display: grid;
   /* عمودين متساويين حوالين الفاصل، فالفاصل بيقع على منتصف الشاشة بالظبط،
