@@ -190,16 +190,15 @@ const slots = [
         }
       }
 
-      /* جذر القسم صفحة كمان: لو مفيش صفحة بعدها، أول صفحة جوّاه هي اللي بعدها،
+      /* جذر القسم صفحة كمان: لو مفيش صفحة بعده، أول صفحة جوّاه هي اللي بعده،
          وأول صفحة جوّاه ترجع لجذر القسم. بيملا الفراغ بس، ومش بيغيّر أي لينك شغّال. */
-      if (section && inSection) {
+      if (section) {
         const inner = section.subs.filter((sub) => sub.href.startsWith('/'));
-        if (index === -1) {
-          if (!pageNext && inner.length) pageNext = { href: inner[0].href, title: inner[0].label };
-        } else {
-          const at = inner.findIndex((sub) => sub.href.split('#')[0] === path);
-          if (!pagePrev && at === 0) pagePrev = { href: section.r, title: section.l };
+        if (path === section.r && !pageNext && inner.length) {
+          pageNext = { href: inner[0].href, title: inner[0].label };
         }
+        const at = inner.findIndex((sub) => sub.href.split('#')[0] === path);
+        if (at === 0 && !pagePrev) pagePrev = { href: section.r, title: section.l };
       }
       if (secPrev && pagePrev && secPrev.href === pagePrev.href) secPrev = null;
       if (secNext && pageNext && secNext.href === pageNext.href) secNext = null;
