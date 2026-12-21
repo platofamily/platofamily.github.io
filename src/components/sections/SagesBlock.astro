@@ -1,0 +1,41 @@
+---
+type Sage = { name: string; line: string };
+type Props = {
+  anchor?: string;
+  kicker: string;
+  heading: string;
+  lede?: string;
+  paragraphs?: string[];
+  names: Sage[];
+  note?: string;
+};
+const { anchor, kicker, heading, lede, paragraphs = [], names, note } = Astro.props;
+/* أرقام عربية-هندية زي باقي الموقع */
+const ar = (value: number) => String(value).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+---
+
+<section class="sages" id={anchor} aria-labelledby="sages-title">
+  <div class="wrap sages__inner">
+    <div class="sages__head">
+      <span class="sages__kicker">{kicker}</span>
+      <span class="sages__line" aria-hidden="true"></span>
+    </div>
+    <h2 class="sages__title" id="sages-title">{heading}</h2>
+    {lede && <p class="sages__lede">{lede}</p>}
+    {paragraphs.map((p) => <p class="sages__p">{p}</p>)}
+    <ol class="sages__list">
+      {
+        names.map((s, i) => (
+          <li class="sage">
+            <span class="sage__num" aria-hidden="true">{ar(i + 1)}</span>
+            <span class="sage__body">
+              <span class="sage__name">{s.name}</span>
+              <span class="sage__line-text">{s.line}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+    {note && <p class="sages__note">{note}</p>}
+  </div>
+</section>

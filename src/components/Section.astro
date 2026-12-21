@@ -26,6 +26,7 @@ import SeasonBar from './sections/SeasonBar.astro';
 import Doors from './sections/Doors.astro';
 import GradesBlock from './sections/GradesBlock.astro';
 import BrowseCta from './sections/BrowseCta.astro';
+import SagesBlock from './sections/SagesBlock.astro';
 
 type Props = { section: { type: string; [key: string]: unknown } };
 const { section } = Astro.props;
@@ -56,5 +57,6 @@ const { section } = Astro.props;
 {section.type === 'pullLines' && <PullLines {...section} />}
 {section.type === 'seasonBar' && <SeasonBar {...section} />}
 {section.type === 'doors' && <Doors {...section} />}
+{section.type === 'sages' && <SagesBlock {...section} />}
 {section.type === 'grades' && <GradesBlock {...section} />}
 {section.type === 'browseCta' && <BrowseCta {...section} />}
