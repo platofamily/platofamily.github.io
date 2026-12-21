@@ -137,7 +137,10 @@ function applyMap(map: Record<string, string>, page = '') {
   if (main) nodes.push(...collectEditable(main, 'm:', page));
   if (footer) nodes.push(...collectEditable(footer, 'f:', page));
   nodes.forEach((node) => {
-    const next = map[node.key];
+    /* المنشور في site.json مفاتيحه من غير اسم الصفحة (الصفحة هي الحاوية)،
+       والمحلي على المتصفح مفتاحه بالصفحة. بنجرب الاتنين. */
+    const bare = page && node.key.startsWith(`${page}|`) ? node.key.slice(page.length + 1) : null;
+    const next = map[node.key] ?? (bare ? map[bare] : undefined);
     if (typeof next === 'string' && next.trim() && next !== node.value) {
       node.el.textContent = next;
     }
