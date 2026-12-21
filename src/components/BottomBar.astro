@@ -37,38 +37,5 @@ const target = (href: string) => BASE + href.replace(/^\//, '');
 </nav>
 
 <script>
-  /* نقرة خفيفة في اليد على كل زرار في الشريط السفلي */
-  document.querySelectorAll('#dock .dock__item').forEach((item) => {
-    /* مفيش اهتزاز هنا: التأثير بصري بس. الاهتزاز محصور في زرار الدخول INTRA */
-    item.addEventListener('pointerdown', () => item.classList.add('is-pressed'));
-    item.addEventListener('pointerup', () => item.classList.remove('is-pressed'));
-    item.addEventListener('pointercancel', () => item.classList.remove('is-pressed'));
-  });
-
-  const dock = document.getElementById('dock');
-  const footer = document.querySelector('footer');
-  if (dock && footer && 'IntersectionObserver' in window) {
-    let io = null;
-    const build = () => {
-      if (io) io.disconnect();
-      const strip = Math.max(0, window.innerHeight - 88);
-      io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => dock.classList.toggle('is-on-dark', e.isIntersecting));
-        },
-        { rootMargin: `-${strip}px 0px 0px 0px`, threshold: 0 },
-      );
-      io.observe(footer);
-    };
-    build();
-    let timer = 0;
-    window.addEventListener(
-      'resize',
-      () => {
-        window.clearTimeout(timer);
-        timer = window.setTimeout(build, 160);
-      },
-      { passive: true },
-    );
-  }
+  /* الشريط: ضغطة بصرية خفيفة بس، والحالة الحالية جاية من aria-current في الـHTML */
 </script>

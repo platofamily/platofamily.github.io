@@ -81,40 +81,23 @@ html[data-theme="night"] .site-header__wordmark { filter: brightness(0) invert(1
 
 /* --------------------------- الشريط السفلي --------------------------- */
 .dock {
-  color: var(--ink);
-  transition: color .28s var(--ease);
   position: fixed;
   inset-inline: 0;
   inset-block-end: 0;
   z-index: 70;
   display: flex;
   justify-content: center;
-  padding: 6px 10px max(10px, env(safe-area-inset-bottom));
+  padding: 0 8px calc(8px + env(safe-area-inset-bottom));
   pointer-events: none;
+  color: var(--ink);
 }
-
-.dock.is-on-dark { color: var(--ink); }
-
 .dock__inner {
-  position: relative;
-  max-width: calc(100vw - 16px);
   pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 1px;
   max-width: 100%;
   padding: 7px 8px;
-  border-radius: 0;
-  border: 0;
-  background: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: none;
-  transition: padding .45s var(--ease), gap .45s var(--ease);
-}
-
-/* الشريط: كارت بيج مصمت، ثابت وواضح في كل حالات السكرول والثيمين */
-.dock__inner {
   border-radius: 16px;
   border: 1px solid color-mix(in srgb, #17140f 12%, transparent);
   background: #f3eee4;
@@ -123,125 +106,32 @@ html[data-theme="night"] .site-header__wordmark { filter: brightness(0) invert(1
 }
 html[data-theme="night"] .dock__inner {
   border-color: color-mix(in srgb, #17140f 22%, transparent);
-  background: #f3eee4;
-  color: #17140f;
   box-shadow: 0 2px 12px rgba(0, 0, 0, .28);
 }
-/* أي حالة سكرول أو وقوف فوق الفوتر: نفس الشكل بالظبط، مفيش شفافية */
-.dock.dock--scrolling .dock__inner,
-.dock.is-on-dark .dock__inner,
-.dock.is-on-dark.dock--scrolling .dock__inner,
-html[data-theme="night"] .dock.dock--scrolling .dock__inner,
-html[data-theme="night"] .dock.is-on-dark .dock__inner {
-  border-color: color-mix(in srgb, #17140f 12%, transparent);
-  background: #f3eee4;
-  color: #17140f;
-  box-shadow: 0 2px 10px rgba(26, 20, 14, .10);
-}
-
 .dock__item {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 8px 12px 7px;
-  border-radius: 0;
-  color: inherit;
+  gap: 3px;
+  padding: 4px 6px;
+  border: 0;
   background: none;
+  color: inherit;
+  font: inherit;
   text-decoration: none;
-  font-size: 13px;
-  line-height: 1.15;
-  white-space: nowrap;
-  transition: color .3s var(--ease), opacity .3s var(--ease);
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background-color .12s var(--ease), color .12s var(--ease), transform .09s var(--ease);
 }
-
-.dock__item svg {
-  width: 21px;
-  height: 21px;
-  stroke-width: 1.4;
+.dock__item:active { transform: scale(.95); background-color: color-mix(in srgb, #17140f 7%, transparent); }
+.dock__item[aria-current="page"] { color: var(--accent); background-color: color-mix(in srgb, var(--accent) 10%, transparent); }
+.dock__label { font-size: var(--t-7); line-height: 1.15; text-align: center; }
+.dock__sep { width: 1px; align-self: stretch; margin: 6px 4px; background: color-mix(in srgb, #17140f 14%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .dock__item { transition: none; }
+  .dock__item:active { transform: none; }
 }
-
-.dock__label {
-  display: block;
-  max-height: 18px;
-  opacity: 1;
-  overflow: hidden;
-  transition: max-height .4s var(--ease), opacity .3s var(--ease), transform .4s var(--ease);
-}
-
-.dock__item:hover { color: var(--accent); background: none; }
-/* ضغطة محسوسة: العنصر بينزل ويلمع ذهبي، حتى لو الجهاز مش بيهتز */
-.dock__item:active,
-.dock__item.is-press {
-  color: var(--accent);
-  transform: translateY(1px) scale(.96);
-  transition-duration: .08s;
-}
-.dock__item svg { transition: transform .12s var(--ease); }
-.dock__item:active svg,
-.dock__item.is-press svg { transform: scale(.92); }
-
-.dock__item[aria-current="page"] { color: inherit; }
-.dock__item[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  inset-block-end: 1px;
-  width: 14px;
-  height: 1.5px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-
-.dock__item.is-active { color: inherit; background: none; }
-
-.dock__sep {
-  width: 1px;
-  height: 26px;
-  margin-inline: 4px;
-  background: var(--accent);
-  opacity: .55;
-  flex: none;
-}
-
-/* الشريط ما بيصغرش وقت السكرول: نفس المقاس دايماً */
-.dock--compact .dock__item { padding: 7px 11px 6px; }
-
-@media (max-width: 760px) {
-  .dock { inset-block-end: 10px; padding-inline: 6px; }
-  .dock__inner { padding: 6px 3px; border-radius: 14px; gap: 0; width: 100%; }
-  /* ستة عناصر: الأيقونة بتصغر والاسم بياخد المكان اللي محتاجه،
-     وبيلف على سطرين بدل ما يتقصّ أو يتقري بالعافية */
-  .dock__item {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 7px 1px 8px;
-    gap: 3px;
-    font-size: 11px;
-  }
-  .dock__item svg { width: 17px; height: 17px; }
-  /* آخر عنصر اسمه طويل: بياخد عرض أكبر بدل ما يتقصّ */
-  .dock__item:last-child { flex: 1.9 1 0; }
-  .dock__sep { height: 20px; margin-inline: 3px; flex: none; }
-  .dock__label {
-    font-size: 11px;
-    line-height: 1.2;
-    letter-spacing: 0;
-    min-height: 2.4em;
-    max-height: 3.6em;
-    white-space: normal;
-    text-align: center;
-    overflow-wrap: normal;
-    word-break: keep-all;
-    hyphens: none;
-    display: grid;
-    align-content: start;
-    justify-items: center;
-  }
-}
-
-
 /* --------------------------- القائمة الجانبية --------------------------- */
 .sidebar-scrim {
   position: fixed;
@@ -3496,9 +3386,6 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 /* رقم القسم في قائمة الفوتر، زي القائمة */
 .footer__num { opacity: .45; margin-inline-end: .45em; font-variant-numeric: tabular-nums; }
 
-/* ضغطة خفيفة على عناصر الشريط، من غير اهتزاز */
-.dock__item.is-pressed { transform: scale(.95); background-color: color-mix(in srgb, #17140f 7%, transparent); }
-
 /* ---------- نظام واحد للضغط والحالة الحالية، على كل عنصر تفاعلي ---------- */
 :where(a, button, [role="button"], .door, .card, .tab, .chip):not(.dock__item) {
   transition: transform .09s var(--ease), background-color .09s var(--ease), color .09s var(--ease);
@@ -3507,7 +3394,6 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   transform: scale(.97);
   background-color: color-mix(in srgb, var(--ink) 7%, transparent);
 }
-:where(.btn, .dock__item):active { transform: scale(.95); }
 
 /* الحالة الحالية: علامة واضحة وباقية بعد التحميل */
 :where([aria-current="page"], .is-current) {
@@ -3519,7 +3405,6 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 }
 :where(.sidebar__link)[aria-current="page"] { box-shadow: inset 2px 0 0 var(--accent); }
 :where(.footer__nav a)[aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; }
-:where(.dock__item)[aria-current="page"] { background-color: color-mix(in srgb, var(--accent) 10%, transparent); }
 
 @media (prefers-reduced-motion: reduce) {
   :where(a, button, [role="button"], .door, .card, .tab, .chip):active { transform: none; }
