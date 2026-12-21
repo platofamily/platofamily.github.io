@@ -253,7 +253,7 @@ const pre = preloadCopy();
           last = value;
           setCount(value);
           /* آخر خطوة (الصفر) صوتها النقرة الأعمق بس، من غير تكرار */
-          if (p < 1) tick(760 + value * 40, 0.22, 0.06);
+          if (p < 1) tick(760, 0.22, 0.06); /* الأربعة تكات بنفس الصوت بالظبط */
         }
         if (p < 1) raf = window.requestAnimationFrame(frame);
         else {
@@ -261,7 +261,7 @@ const pre = preloadCopy();
           root.classList.add('is-ready');
           root.style.setProperty('--blur', '0px');
           setCount(0);
-          tick(520, 0.24, 0.08);
+          tick(196, 0.3, 0.22); /* صوت الدخول: أعمق وأطول، مختلف عن التكات */
           window.setTimeout(leave, 800);
         }
       };
