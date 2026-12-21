@@ -3,20 +3,34 @@ import { pageName, sectionMenuLabel } from './copy';
 import { navSections } from './site';
 export type PageInfo = { title: string; section?: string; sectionHref?: string };
 
+/* الصفحات والترتيب من الهيكل الوحيد (navSections): نفس اللي القائمة الجانبية
+   والدوك بيقروا منه. مفيش خريطة تانية ولا ترتيب مكتوب هنا. */
+const isPageHref = (href: string) => !href.includes('#') && !href.startsWith('http');
+
+type DerivedPage = { href: string; label: string; section?: string; sectionHref?: string };
+const derivedPages: DerivedPage[] = [];
+for (const section of navSections) {
+  if (isPageHref(section.href)) {
+    derivedPages.push({ href: section.href, label: section.label, sectionHref: section.href });
+  }
+  for (const child of section.children) {
+    if (!isPageHref(child.href)) continue;
+    derivedPages.push({
+      href: child.href,
+      label: sectionMenuLabel(child.href, child.label),
+      section: section.label,
+      sectionHref: section.href,
+    });
+  }
+}
+
 export const pages: Record<string, PageInfo> = {
   '/': { title: 'الرئيسية' },
-  '/philosophy': { title: 'قسم الفلسفة', section: 'قسم الفلسفة', sectionHref: '/philosophy' },
-  '/about': { title: 'اتعرف علينا' },
-  '/work': { title: 'بنعمل ايه', section: 'اتعرف علينا', sectionHref: '/about' },
-  '/philosophy/sages': { title: 'الحكماء السبعة', section: 'قسم الفلسفة', sectionHref: '/philosophy' },
-  '/archive': { title: 'أرشيف PLATO', section: 'أرشيف PLATO', sectionHref: '/archive' },
-  '/archive/media': { title: 'ميديا PLATO', section: 'أرشيف PLATO', sectionHref: '/archive' },
-  '/join': { title: 'خليك معانا', section: 'خليك معانا', sectionHref: '/join' },
-  '/join/contact': { title: 'تواصل مع مقرر الأسرة', section: 'خليك معانا', sectionHref: '/join' },
-  '/apply': { title: 'التقديمات لأسرة PLATO', section: 'خليك معانا', sectionHref: '/join' },
+  ...Object.fromEntries(
+    derivedPages.map((page) => [page.href, { title: page.label, section: page.section, sectionHref: page.sectionHref }]),
+  ),
   '/404': { title: 'الصفحة مش موجودة' },
 };
-
 
 /* أرقام الأقسام الرئيسية بترتيب القائمة (الشريط الجانبي) — نفس الأرقام في كل مكان */
 const AR_NUM = '٠١٢٣٤٥٦٧٨٩';
@@ -37,18 +51,7 @@ export const sectionTabs: Record<string, Tab[]> = {
   ],
 };
 
-export const order: string[] = [
-  '/',
-  '/philosophy',
-  '/about',
-  '/work',
-  '/archive',
-  '/philosophy/sages',
-  '/archive/media',
-  '/join',
-  '/apply',
-  '/join/contact',
-];
+export const order: string[] = ['/', ...derivedPages.map((page) => page.href)];
 
 export function cleanPath(pathname: string, base: string) {
   let p = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;

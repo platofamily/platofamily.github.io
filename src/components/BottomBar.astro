@@ -31,11 +31,10 @@ const dockItems = PICKS.map((pick) => {
   return { ...pick, label: pick.short || canonical };
 });
 
-/* ترتيب الدوك لازم يتبع ترتيب الهيكل، وإلا البناء بيقف */
+/* ترتيب الدوك هو ترتيب الهيكل نفسه: لو الهيكل اتعاد ترتيبه، الدوك بيتبعه
+   لوحده من غير أي تعديل تاني. */
 const order = [...labels.keys()];
-const seen = dockItems.map((d) => order.indexOf(d.href)).filter((i) => i >= 0);
-const sorted = [...seen].sort((a, b) => a - b);
-if (seen.join() !== sorted.join()) throw new Error('dock order does not match the canonical structure');
+dockItems.sort((a, b) => order.indexOf(a.href) - order.indexOf(b.href));
 
 const norm = (p: string) => p.replace(/\/$/, '') || '/';
 const path = norm(Astro.url.pathname);
