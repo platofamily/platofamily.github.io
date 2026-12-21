@@ -1211,11 +1211,33 @@ const PREVIEW_PAGES = [
       const st = $('order-status');
       orderBusy = true;
       if (btn) { btn.disabled = true; btn.textContent = 'بننشر…'; }
-      const navOrder = {
-        sections: orderModel.map((s) => s.href),
-        children: Object.fromEntries(orderModel.map((s) => [s.href, s.children.map((c) => c.href)])),
-      };
-      const res = await publishSitePatch({ navOrder });
+      /* الهيكل نفسه هو اللي بينشر: بنجيب الشجرة من site.json ونعيد ترتيب
+         أقسامها وأولادها بالسهمين، من غير نسخة ترتيب تانية. */
+      let tree: any[] = [];
+      try {
+        const raw = document.documentElement.dataset.base || '/';
+        const base = raw.endsWith('/') ? raw : `${raw}/`;
+        const res = await fetch(`${base}data/site.json`, { cache: 'no-store' });
+        const data = await res.json();
+        tree = Array.isArray(data?.nav) ? data.nav : [];
+      } catch {
+        tree = [];
+      }
+      const byHref = new Map(orderModel.map((s) => [s.href, s]));
+      const ordered = orderModel.map((s) => tree.find((t) => t.href === s.href)).filter(Boolean);
+      tree.forEach((t) => { if (!byHref.has(t.href)) ordered.push(t); });
+      const nav = ordered.map((node: any) => {
+        const model = byHref.get(node.href);
+        if (!model || !Array.isArray(node.children)) return node;
+        const wanted = new Map(model.children.map((c: { href: string }, i: number) => [c.href, i]));
+        const kids = [...node.children].sort((a: any, b: any) => {
+          const ia = wanted.has(a.href) ? (wanted.get(a.href) as number) : Number.MAX_SAFE_INTEGER;
+          const ib = wanted.has(b.href) ? (wanted.get(b.href) as number) : Number.MAX_SAFE_INTEGER;
+          return ia - ib;
+        });
+        return { ...node, children: kids };
+      });
+      const res = await publishSitePatch({ nav });
       if (st) { st.textContent = res.message; st.dataset.state = res.ok ? 'ok' : 'err'; }
       if (btn) { btn.disabled = false; btn.textContent = 'تطبيق على الموقع'; }
       orderBusy = false;
