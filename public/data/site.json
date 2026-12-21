@@ -156,5 +156,10 @@
     "label": "",
     "facebook": "https://facebook.com/shahd.walid.911062",
     "whatsapp": "https://wa.me/201274574555"
+  },
+  "video": {
+    "url": "/assets/video/plato-intro-4vg3fm.mp4",
+    "caption": "اسأل براحتك",
+    "poster": "/assets/video/plato-intro-poster.jpg"
   }
 }
