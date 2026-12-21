@@ -114,11 +114,8 @@ export function collectEditable(root: Element, prefix: string, page = ''): Edita
     const parts = [near && near !== group ? near : group, rowName, type].filter(Boolean);
     const label = parts.join(' — ');
     const raw = prefix + pathOf(el, root);
-    /* القائمة والهيدر والدوك في كل صفحة: بيتعدّلوا مرة واحدة ويطبقوا على
-       كل الصفحات، مش صفحة صفحة. */
-    const scope = el.closest('.sidebar, #site-header, .dock') ? '*' : page;
     el.dataset.editUnit = '1';
-    out.push({ key: scope ? `${scope}|${raw}` : raw, value, el, group, label });
+    out.push({ key: page ? `${page}|${raw}` : raw, value, el, group, label });
   });
   return out;
 }
@@ -164,18 +161,19 @@ const setRichText = (el: HTMLElement, text: string) => {
 function applyMap(map: Record<string, string>, page = '') {
   if (!map || !Object.keys(map).length) return;
   const nodes: Editable[] = [];
+  /* محتوى الصفحة والفوتر بس. التنقل (القائمة، الهيدر، الدوك، الباجر)
+     مش بيتعدّل من نص مخزّن، عشان مايقدرش يكتب على نفسه اسم قديم. */
   const zones: [string, string][] = [
     ['#main', 'm:'],
     ['footer', 'f:'],
-    ['.sidebar', 's:'],
-    ['#site-header', 'h:'],
-    ['.dock', 'd:'],
   ];
   zones.forEach(([sel, prefix]) => {
     const zone = document.querySelector(sel);
     if (zone) nodes.push(...collectEditable(zone, prefix, page));
   });
   nodes.forEach((node) => {
+    /* التنقل جوّه المحتوى (الباجر، المسار، أي nav) مش بيتعدّل من نص مخزّن. */
+    if (node.el.closest('[data-pager], .pager, .navbar, .crumbs, .tabs')) return;
     /* المنشور في site.json مفاتيحه من غير اسم الصفحة (الصفحة هي الحاوية)،
        والمحلي على المتصفح مفتاحه بالصفحة. بنجرب الاتنين. */
     const bare = page && node.key.startsWith(`${page}|`) ? node.key.slice(page.length + 1) : null;

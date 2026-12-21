@@ -17,7 +17,7 @@
   z-index: 80;
   height: var(--header-h);
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
   padding-inline: var(--gut);
   background: color-mix(in srgb, var(--paper) 70%, transparent);
@@ -49,27 +49,11 @@
 }
 .site-header__logo:hover .site-header__mark { transform: rotate(45deg); }
 
-.site-header__brand {
-  justify-self: center;
-  display: inline-flex;
-  align-items: center;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  user-select: none;
-}
+
 /* PLATO في الهيدر: نفس حروف اللوجو الأصلي، مش خط شبيه.
    أسود في النهاري، أبيض في الليلي. */
-.site-header__wordmark {
-  display: block;
-  height: 17px;
-  width: auto;
-  filter: brightness(0);
-}
-html[data-theme="night"] .site-header__wordmark { filter: brightness(0) invert(1); }
+
+
 
 .site-header__actions {
   justify-self: end;
@@ -86,7 +70,8 @@ html[data-theme="night"] .site-header__wordmark { filter: brightness(0) invert(1
 }
 
 /* --------------------------- الشريط السفلي --------------------------- */
-/* خمسة عناصر، كل اسم في سطر واحد، والحالة الحالية من aria-current */
+/* ستة عناصر بأعمدة متساوية: أيقونة على خط واحد، والاسم تحتها في نفس السطر
+   عند الستة. خفيف وشفاف، بيطفو فوق الصفحة، مش لوح متثبّت في الأرض. */
 .dock {
   position: fixed;
   inset-inline: 0;
@@ -94,29 +79,28 @@ html[data-theme="night"] .site-header__wordmark { filter: brightness(0) invert(1
   z-index: 70;
   display: flex;
   justify-content: center;
-  padding: 0 6px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding: 0 10px calc(12px + env(safe-area-inset-bottom, 0px));
   pointer-events: none;
   color: var(--ink);
 }
 .dock__inner {
   pointer-events: auto;
-  /* صف واحد للأيقونات وصف واحد للنص، الاتنين مشتركين بين الستة:
-     كل الأيقونات على خط واحد، والنص بيلف تحتها وبينزل لتحت. */
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: start;
-  width: min(100%, 560px);
-  gap: 2px;
-  padding: 6px;
-  border-radius: 16px;
-  border: 1px solid color-mix(in srgb, #17140f 12%, transparent);
-  background: #f3eee4;
-  color: #17140f;
-  box-shadow: 0 2px 10px rgba(26, 20, 14, .10);
+  width: min(100%, 540px);
+  padding: 7px 6px 6px;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow: 0 1px 1px rgba(26, 20, 14, .03), 0 10px 30px -16px rgba(26, 20, 14, .22);
 }
 html[data-theme="night"] .dock__inner {
-  border-color: color-mix(in srgb, #17140f 22%, transparent);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, .28);
+  border-color: color-mix(in srgb, #f7f1e6 13%, transparent);
+  background: color-mix(in srgb, #1a1512 80%, transparent);
+  box-shadow: 0 10px 30px -16px rgba(0, 0, 0, .55);
 }
 .dock__item {
   /* أعمدة متساوية: كل عنصر بياخد نفس المساحة، فمفيش عنصر بيدخل في التاني */
@@ -125,22 +109,23 @@ html[data-theme="night"] .dock__inner {
   grid-template-rows: auto auto;
   justify-items: center;
   align-content: start;
-  gap: 3px;
-  padding: 6px 2px 5px;
+  gap: 5px;
+  padding: 6px 3px 4px;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
   text-decoration: none;
   cursor: pointer;
-  border-radius: 10px;
-  transition: background-color .12s var(--ease), color .12s var(--ease), transform .09s var(--ease);
+  border-radius: 14px;
+  transition: background-color .12s var(--ease), color .12s var(--ease);
 }
+.dock__item svg { width: 20px; height: 20px; }
 .dock__label {
   display: block;
   max-width: 100%;
-  font-size: 9px;
-  line-height: 1.08;
+  font-size: clamp(8.5px, 2.35vw, 10px);
+  line-height: 1.2;
   letter-spacing: 0;
   /* الاسم الطويل بيلف على سطرين تلاتة بدل ما يزق اللي جنبه */
   white-space: normal;
@@ -149,6 +134,7 @@ html[data-theme="night"] .dock__inner {
   word-break: normal;
   text-align: center;
   hyphens: none;
+  color: color-mix(in srgb, var(--ink) 76%, transparent);
 }
 /* الصفوف مشتركة: أيقونة على خط واحد للستة، والنص كله بيبدأ من نفس السطر */
 @supports (grid-template-rows: subgrid) {
@@ -157,35 +143,30 @@ html[data-theme="night"] .dock__inner {
 }
 @media (max-width: 359px) { .dock__label { font-size: 8px; } }
 @media (min-width: 760px) { .dock__label { font-size: 10.5px; } }
-/* «القائمة» بتفضل مفصولة، بس من غير عنصر زيادة بيبوّظ التوزيع:
-   الخط جوّه العنصر نفسه، فالستة بيفضلوا متساويين بالظبط. */
+/* «القائمة» مفصولة بخط رفيع، من غير عنصر زيادة بيبوّظ التوزيع */
 .dock__item:first-child {
-  border-inline-end: 1px solid color-mix(in srgb, #17140f 16%, transparent);
+  border-inline-end: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
   border-start-end-radius: 0;
   border-end-end-radius: 0;
 }
-.dock__item svg { width: 19px; height: 19px; }
-.dock__item:active { background-color: color-mix(in srgb, #17140f 12%, transparent); }
+.dock__item:active { background-color: color-mix(in srgb, var(--ink) 7%, transparent); }
 .dock__item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* علامة المكان اللي انت واقف فيه: شرطة فوق العنصر + لون + خلفية خفيفة.
-   مفيش اهتزاز ولا حركة، العلامة ثابتة. */
-.dock__item[aria-current="page"] {
-  position: relative;
-  color: var(--accent);
-  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
-}
+/* علامة المكان اللي انت واقف فيه: شرطة قصيرة فوق الأيقونة + الاسم بلون الحبر
+   الكامل ووزن أثقل. علامة واحدة، ثابتة، مفيش حركة ولا اهتزاز. */
+.dock__item[aria-current="page"] { position: relative; background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.dock__item[aria-current="page"] .dock__label { color: var(--accent); font-weight: 700; }
+.dock__item[aria-current="page"] svg { color: var(--accent); }
 .dock__item[aria-current="page"]::before {
   content: "";
   position: absolute;
-  inset-block-start: -3px;
-  inset-inline: 28%;
+  inset-block-start: 1px;
+  inset-inline: 32%;
   height: 2px;
   border-radius: 2px;
   background: var(--accent);
 }
 @media (prefers-reduced-motion: reduce) {
   .dock__item { transition: none; }
-  .dock__item:active { transform: none; }
 }
 /* --------------------------- القائمة الجانبية --------------------------- */
 .sidebar-scrim {
@@ -255,7 +236,6 @@ html[data-theme="night"] .dock__inner {
   text-decoration: none;
 }
 .sidebar__brand .site-header__mark { width: 30px; height: 30px; }
-.sidebar__brand span { font-size: var(--t-7); letter-spacing: .32em; padding-inline-start: .32em; }
 
 .sidebar__quote {
   margin: 18px 0 0;
@@ -915,10 +895,7 @@ main { padding-block-start: var(--header-h); }
 
 .footer__brand .site-header__mark { width: 32px; height: 32px; color: var(--logo-on-dark); }
 
-.footer__brand .wordmark {
-  font-size: var(--t-5);
-  color: var(--logo-on-dark);
-}
+
 
 .footer__line {
   color: rgba(239, 230, 214, .72);
@@ -3679,11 +3656,16 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 }
 .brandtop__mark {
   margin: 0;
-  font-size: clamp(64px, 17vw, 190px);
-  line-height: .9;
-  letter-spacing: 0;
-  color: var(--ink);
+  line-height: 0;
+  color: var(--logo);
   text-align: center;
+}
+/* مقاس العلامة: كبيرة زي ما كانت الكلمة، بس الشعار نفسه. */
+.brandtop__glyph {
+  display: block;
+  width: clamp(96px, 24vw, 200px);
+  height: auto;
+  margin-inline: auto;
 }
 /* الضغط على اللوجو بيلفّه حول محوره ويرجع — حركة واحدة، من غير تنقل ومن غير اهتزاز. */
 .brandtop__flip {

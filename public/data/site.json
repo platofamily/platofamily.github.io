@@ -79,22 +79,6 @@
     "side.theme": "تبديل الثيم",
     "side.exit": "خروج",
     "side.logout": "هيتم تسجيل خروجك من الموقع، وهتحتاج تدخل كلمة المرور تاني عشان تدخل الإدارة. متأكد؟",
-    "nav.quick": "روابط سريعة",
-    "nav./": "الرئيسية",
-    "nav./philosophy": "قسم الفلسفة",
-    "nav./about": "اتعرف علينا",
-    "nav./work": "بنعمل إيه",
-    "nav./archive": "أرشيف PLATO",
-    "nav./archive#shelf": "القيادات والأجيال",
-    "nav./archive/media": "ميديا PLATO",
-    "nav./join": "خليك معانا وكون جزء من أسرتنا",
-    "nav./join/contact": "تواصل مع مقرر الأسرة",
-    "nav./apply": "التقديمات لأسرة PLATO",
-    "dock.#menu": "القائمة",
-    "dock./": "الرئيسية",
-    "dock./join": "خليك معانا وكون جزء من أسرتنا",
-    "dock./about": "إحنا مين",
-    "dock./work": "بنعمل إيه",
     "seo./.title": "PLATO",
     "seo./.desc": "إحنا مش مجرد أسرة طلابية. إحنا PLATO.",
     "seo./philosophy.title": "PLATO — قسم الفلسفة",
@@ -108,7 +92,6 @@
     "seo./join/contact.title": "PLATO — تواصل مع مقرر الأسرة",
     "seo./join/contact.desc": "تواصل مع مقرر الأسرة: واتساب +20 127 457 4555، فيسبوك شهد وليد.",
     "seo./apply.title": "PLATO — التقديمات لأسرة PLATO",
-    "dock./archive/media": "ميديا PLATO",
     "/|m:div0/section0/div0/div0/span0": "أرقام مهمة",
     "/|m:div0/section0/div0/ul1/li0/span0": "١١",
     "/|m:div0/section0/div0/ul1/li1/span1/bdi0/span0": "PLATO",
@@ -150,11 +133,6 @@
     "/|m:section6/div0/nav0/a3/span0": "القيادات",
     "/|m:section6/div0/nav0/a4/span0": "أرشيف PLATO",
     "/|m:section6/div0/nav0/a5/span0": "خليك معانا",
-    "/|m:nav7/div0/div1/div0/span0/span0/span1": "الصفحة اللي قبلها",
-    "/|m:nav7/div0/div1/div0/span1/span0/span0": "الصفحة اللي بعدها",
-    "/|m:nav7/div0/div1/div2/span0/span0/span1": "القسم اللي قبله",
-    "/|m:nav7/div0/div1/div2/a1/span0/span0": "القسم اللي بعده",
-    "/|m:nav7/div0/div1/div2/a1/span1": "١ قسم الفلسفة",
     "/|f:div0/div1/div0/div0/span1/span0": "PLATO",
     "/|f:div0/div1/div0/p1": "الموقع الرسمي لأسرة PLATO",
     "/|f:div0/div1/div0/p2": "أُنشئ الموقع في فترة مقرر الأسرة شهد وليد، ونائب مقرر الأسرة زياد محمد",
@@ -171,52 +149,7 @@
     "/|f:div0/div2/p0": "شهد وليد",
     "/|f:div0/div2/p1/a0": "فيسبوك",
     "/|f:div0/div2/p1/a1": "واتساب",
-    "/|f:div0/div3/span0": "© ٢٠٢٦ PLATO",
-    "*|s:div1/div0/a0/span1/span0": "PLATO",
-    "*|s:div1/div0/blockquote1/span0": "من يهتم، يسأل.",
-    "*|s:div1/div0/blockquote1/span1": "ومن يسأل، يبدأ.",
-    "*|s:div1/div0/blockquote1/span2": "ومن يبدأ، يصل.",
-    "*|s:div1/nav1/div0/a0/span1": "قسم الفلسفة",
-    "*|s:div1/nav1/div0/ul1/li0/a0": "اعرف القسم اللي يناسبك",
-    "*|s:div1/nav1/div0/ul1/li1/a0": "طبيعة الدراسة",
-    "*|s:div1/nav1/div0/ul1/li2/a0": "نظام الدراسة والتشعب",
-    "*|s:div1/nav1/div0/ul1/li3/a0": "الشُّعبة العامة",
-    "*|s:div1/nav1/div0/ul1/li4/a0": "شُعبة تاريخ العلوم وفلسفتها",
-    "*|s:div1/nav1/div0/ul1/li5/a0": "شُعبة فلسفة السياسة",
-    "*|s:div1/nav1/div0/ul1/li6/a0": "حساب التقديرات والـGPA",
-    "*|s:div1/nav1/div0/ul1/li7/a0": "الحكماء السبعة",
-    "*|s:div1/nav1/div1/a0/span1": "اتعرف علينا",
-    "*|s:div1/nav1/div1/ul1/li0/a0": "الاسم والحكاية",
-    "*|s:div1/nav1/div1/ul1/li1/a0": "إحنا مين",
-    "*|s:div1/nav1/div1/ul1/li2/a0": "النظام الإداري",
-    "*|s:div1/nav1/div1/ul1/li3/a0": "طموحنا",
-    "*|s:div1/nav1/div1/ul1/li4/a0": "وعدنا: من أول يوم لحد التخرج",
-    "*|s:div1/nav1/div2/a0/span1": "بنعمل إيه",
-    "*|s:div1/nav1/div2/ul1/li0/a0": "الندوات العلمية",
-    "*|s:div1/nav1/div2/ul1/li1/a0": "تنظيم الامتحانات",
-    "*|s:div1/nav1/div2/ul1/li2/a0": "الورش التدريبية",
-    "*|s:div1/nav1/div2/ul1/li3/a0": "التعاون مع اتحاد الطلاب والكليات",
-    "*|s:div1/nav1/div2/ul1/li4/a0": "الرحلات",
-    "*|s:div1/nav1/div2/ul1/li5/a0": "الإيفنتات",
-    "*|s:div1/nav1/div2/ul1/li6/a0": "إفطار الفلاسفة السنوي",
-    "*|s:div1/nav1/div3/a0/span1": "القيادات",
-    "*|s:div1/nav1/div3/ul1/li0/a0": "القيادة الحالية",
-    "*|s:div1/nav1/div3/ul1/li1/a0": "القيادات والأجيال",
-    "*|s:div1/nav1/div4/a0/span1": "أرشيف PLATO",
-    "*|s:div1/nav1/div4/ul1/li0/a0": "هويتنا",
-    "*|s:div1/nav1/div4/ul1/li1/a0": "أثرنا في القسم",
-    "*|s:div1/nav1/div4/ul1/li2/a0": "ميديا PLATO",
-    "*|s:div1/nav1/div5/a0/span1": "خليك معانا",
-    "*|s:div1/nav1/div5/ul1/li0/a0": "الصفحة الرسمية للأسرة",
-    "*|s:div1/nav1/div5/ul1/li1/a0": "جروب المستوى الأول",
-    "*|s:div1/nav1/div5/ul1/li2/a0": "جروب المستوى الثاني",
-    "*|s:div1/nav1/div5/ul1/li3/a0": "جروب المستوى الثالث",
-    "*|s:div1/nav1/div5/ul1/li4/a0": "جروب المستوى الرابع",
-    "*|s:div1/nav1/div5/ul1/li5/a0": "التقديمات لأسرة PLATO",
-    "*|s:div1/nav1/div5/ul1/li6/a0": "تواصل مع مقرر الأسرة",
-    "*|s:div2/button0/span1": "الإدارة",
-    "*|s:div2/button1/span2": "تبديل الثيم",
-    "*|s:div2/button2/span1": "خروج"
+    "/|f:div0/div3/span0": "© ٢٠٢٦ PLATO"
   },
   "apply": {
     "state": "closed",
@@ -249,141 +182,5 @@
         "/philosophy/sages"
       ]
     }
-  },
-  "nav": [
-    {
-      "label": "قسم الفلسفة",
-      "href": "/philosophy",
-      "children": [
-        {
-          "label": "الحكماء السبعة",
-          "href": "/philosophy/sages"
-        },
-        {
-          "label": "اعرف القسم اللي يناسبك",
-          "href": "/philosophy#matcher"
-        },
-        {
-          "label": "طبيعة الدراسة",
-          "href": "/philosophy#nature"
-        },
-        {
-          "label": "نظام الدراسة والتشعب",
-          "href": "/philosophy#system"
-        },
-        {
-          "label": "الشُّعبة العامة",
-          "href": "/philosophy#general"
-        },
-        {
-          "label": "شُعبة تاريخ العلوم وفلسفتها",
-          "href": "/philosophy#science"
-        },
-        {
-          "label": "شُعبة فلسفة السياسة",
-          "href": "/philosophy#politics"
-        },
-        {
-          "label": "حساب التقديرات والـGPA",
-          "href": "/philosophy#grades"
-        }
-      ]
-    },
-    {
-      "label": "اتعرف علينا",
-      "href": "/about",
-      "children": [
-        {
-          "label": "الاسم والحكاية",
-          "href": "/about#name"
-        },
-        {
-          "label": "إحنا مين",
-          "href": "/about#who"
-        },
-        {
-          "label": "بنعمل إيه",
-          "href": "/work"
-        },
-        {
-          "label": "النظام الإداري",
-          "href": "/about#system"
-        },
-        {
-          "label": "طموحنا",
-          "href": "/about#ambition"
-        },
-        {
-          "label": "وعدنا: من أول يوم لحد التخرج",
-          "href": "/about#promise"
-        }
-      ]
-    },
-    {
-      "label": "القيادات والأجيال",
-      "href": "/archive#shelf",
-      "children": [
-        {
-          "label": "القيادة الحالية",
-          "href": "/archive#shelf"
-        },
-        {
-          "label": "القيادات السابقة والأجيال",
-          "href": "/archive#timeline"
-        }
-      ]
-    },
-    {
-      "label": "أرشيف PLATO",
-      "href": "/archive",
-      "children": [
-        {
-          "label": "هويتنا",
-          "href": "/archive#identity"
-        },
-        {
-          "label": "أثرنا في القسم",
-          "href": "/archive#impact"
-        },
-        {
-          "label": "ميديا PLATO",
-          "href": "/archive/media"
-        }
-      ]
-    },
-    {
-      "label": "خليك معانا وكون جزء من أسرتنا",
-      "href": "/join",
-      "children": [
-        {
-          "label": "الصفحة الرسمية للأسرة",
-          "href": "https://facebook.com/profile.php?id=61555999348153"
-        },
-        {
-          "label": "جروب المستوى الأول",
-          "href": "https://facebook.com/groups/861883486916900"
-        },
-        {
-          "label": "جروب المستوى الثاني",
-          "href": "https://facebook.com/groups/1067812702210021"
-        },
-        {
-          "label": "جروب المستوى الثالث",
-          "href": "https://facebook.com/groups/844581291197090"
-        },
-        {
-          "label": "جروب المستوى الرابع",
-          "href": "https://facebook.com/groups/6992914364093530"
-        },
-        {
-          "label": "التقديمات لأسرة PLATO",
-          "href": "/apply"
-        },
-        {
-          "label": "تواصل مع مقرر الأسرة",
-          "href": "/join/contact"
-        }
-      ]
-    }
-  ]
+  }
 }

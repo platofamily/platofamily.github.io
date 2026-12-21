@@ -59,14 +59,16 @@ export function firstParagraph(sections: unknown): string {
   return '';
 }
 
-/** اسم الصفحة كما يظهر في المسار والتابات والتنقل. */
-export function pageName(href: string, fallback: string): string {
-  return copy(`nav.${href}`, fallback);
+/** اسم الصفحة كما يظهر في المسار والتابات والتنقل.
+    الاسم من الهيكل نفسه (site.ts / pages.json)، مش من نص مخزّن،
+    عشان أي نسخة قديمة في التخزين ما ترجّعش اسم مختصر أو غلط. */
+export function pageName(_href: string, fallback: string): string {
+  return fallback;
 }
 
-/** تسمية عنصر في الشريط السفلي. */
-export function dockName(href: string, fallback: string): string {
-  return copy(`dock.${href}`, fallback);
+/** تسمية عنصر في الشريط السفلي: من قائمة الدوك نفسها، مش من نص مخزّن. */
+export function dockName(_href: string, fallback: string): string {
+  return fallback;
 }
 
 /** إعدادات شاشة الدخول: النصوص من الملف، والتشغيل من مفتاح gate. */

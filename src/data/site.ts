@@ -110,43 +110,17 @@ const orderBy = <T>(items: T[], keyOf: (item: T) => string, order?: string[]): T
 
 const navOrder = readNavOrder();
 
-/* الهيكل كله من ملف البيانات: الأقسام وأسماؤها وترتيبها وترتيب ما تحتها.
-   الكود هنا fallback بس لو الملف مافيهوش هيكل. */
-const readNavTree = (): NavSection[] | null => {
-  try {
-    const file = path.join(process.cwd(), 'public', 'data', 'site.json');
-    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const tree = data && data.nav;
-    if (!Array.isArray(tree) || !tree.length) return null;
-    return tree as NavSection[];
-  } catch {
-    return null;
-  }
-};
-
-const tree = readNavTree();
-
-export const navSections: NavSection[] = tree
-  ? tree
-  : orderBy(
-      [...sections.slice(0, archiveAt), leadershipNav, ...sections.slice(archiveAt)],
-      (section) => section.href,
-      navOrder.sections,
-    ).map((section) => ({
-      ...section,
-      children: orderBy(section.children, (child) => child.href, (navOrder.children || {})[section.href]),
-    }));
-
-// الشريط السفلي: القائمة مفصولة بصرياً، وبعدها عناصر التنقل بالترتيب.
-export const bottomBar = [
-  { label: 'القائمة', href: '#menu', icon: 'menu' },
-  { label: 'الرئيسية', href: '/', icon: 'home' },
-  { label: 'إحنا مين', href: '/about', icon: 'who' },
-  { label: 'بنعمل إيه', href: '/work', icon: 'work' },
-  { label: 'ميديا PLATO', href: '/archive/media', icon: 'media' },
-  { label: 'خليك معانا وكون جزء من أسرتنا', href: '/join', icon: 'join' },
-];
-
+/* الهيكل من الكود وحده: الأقسام وأسماؤها وترتيبها المكتوب فوق.
+   مفيش أي نسخة مخزّنة تقدر تبدّل الهيكل أو تجيب اسم قديم تاني.
+   الترتيب (navOrder) بس هو اللي الإدارة بتكتبه، وترتيب مش هيكل. */
+export const navSections: NavSection[] = orderBy(
+  [...sections.slice(0, archiveAt), leadershipNav, ...sections.slice(archiveAt)],
+  (section) => section.href,
+  navOrder.sections,
+).map((section) => ({
+  ...section,
+  children: orderBy(section.children, (child) => child.href, (navOrder.children || {})[section.href]),
+}));
 
 // التقديمات: مفتوحة/مغلقة بالتواريخ. لا تواريخ متفق عليها بعد، فالحالة الهادئة هي الافتراضية.
 /* حالة الموسم من ملف البيانات (seasonMode)، والكود fallback. */

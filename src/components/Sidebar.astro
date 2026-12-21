@@ -1,18 +1,20 @@
 ---
+/* القائمة الجانبية: بتتبني من الهيكل وحده (navSections).
+   مفيش اسم ولا ترتيب ولا عنصر بييجي من تخزين، ولا نسخة تانية من الترتيب. */
 import LogoMark from './LogoMark.astro';
 import Icon from './Icon.astro';
 import { navSections, leadershipHashes, BASE } from '../data/site';
 import { cleanPath } from '../data/nav';
-import { copy, sidebarLines, pageName, sectionMenuLabel } from '../data/copy';
+import { copy, sidebarLines, sectionMenuLabel } from '../data/copy';
 
 const u = (p: string) => (p.startsWith('#') ? p : BASE + p.replace(/^\//, ''));
 const path = cleanPath(Astro.url.pathname, BASE);
 const isSection = (href: string) => path === href || path.startsWith(`${href}/`);
 const isLeaf = (href: string) => href.split('#')[0] === path;
 const quoteLines = sidebarLines();
+
 /* PLATO دايماً بخط اللوجو، حتى جوّه اسم في القائمة */
 const brand = (text: string) => text.split('PLATO');
-/* أرقام الأقسام الرئيسية عربي-هندي، بترتيب القائمة نفسها */
 const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const arNum = (n: number) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
 ---
@@ -27,7 +29,6 @@ const arNum = (n: number) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
     <div class="sidebar__top">
       <a class="sidebar__brand" href={BASE}>
         <LogoMark size={30} cls="site-header__mark" />
-        <span class="wordmark">PLATO</span>
       </a>
       <blockquote class="sidebar__quote">
         {quoteLines.map((line) => <span>{line}</span>)}
@@ -35,54 +36,45 @@ const arNum = (n: number) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
     </div>
 
     <nav class="sidebar__nav" aria-label="أقسام الموقع" data-leadership-hashes={leadershipHashes.join(',')}>
-      {
-        navSections.map((s, i) => (
-          <div class="sidebar__group">
-            <a
-              class={`sidebar__link${isSection(s.href) ? ' is-current' : ''}`}
-              href={u(s.href)}
-              data-nav-path={s.href.includes('#') ? u(s.href) : undefined}
-              data-nav-class={s.href.includes('#') ? 'is-current' : undefined}
-              aria-current={path === s.href ? 'page' : undefined}
-            >
-              {!s.href.startsWith('/join/contact') && (
-                <span class="sidebar__num" aria-hidden="true">
-                  {arNum(navSections.filter((x) => !x.href.startsWith('/join/contact')).indexOf(s) + 1)}
-                </span>
-              )}
-              <span>
-                {brand(pageName(s.href, s.label)).map((part, k, all) => (
-                  <>{part}{k < all.length - 1 && <span class="wordmark">PLATO</span>}</>
-                ))}
-              </span>
-            </a>
-            {s.children.length > 0 && (
-              <ul class="sidebar__sub">
-                {s.children.map((c) => {
-                  const ext = c.href.startsWith('http');
-                  return (
-                    <li>
-                      <a
-                        class={isLeaf(c.href) ? 'is-current' : ''}
-                        href={ext ? c.href : u(c.href)}
-                        target={ext ? '_blank' : undefined}
-                        rel={ext ? 'noopener' : undefined}
-                        aria-current={isLeaf(c.href) ? 'page' : undefined}
-                      >
-                        {brand(sectionMenuLabel(c.href, c.label)).map((part, k, all) => (
-                          <>{part}{k < all.length - 1 && <span class="wordmark">PLATO</span>}</>
-                        ))}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </div>
-        ))
-      }
+      {navSections.map((s, i) => (
+        <div class="sidebar__group">
+          <a
+            class={`sidebar__link${isSection(s.href) ? ' is-current' : ''}`}
+            href={u(s.href)}
+            aria-current={path === s.href ? 'page' : undefined}
+          >
+            <span class="sidebar__num" aria-hidden="true">{arNum(i + 1)}</span>
+            <span>
+              {brand(s.label).map((part, k, all) => (
+                <>{part}{k < all.length - 1 && <span class="wordmark">PLATO</span>}</>
+              ))}
+            </span>
+          </a>
+          {s.children.length > 0 && (
+            <ul class="sidebar__sub">
+              {s.children.map((c) => {
+                const ext = c.href.startsWith('http');
+                return (
+                  <li>
+                    <a
+                      class={isLeaf(c.href) ? 'is-current' : ''}
+                      href={ext ? c.href : u(c.href)}
+                      target={ext ? '_blank' : undefined}
+                      rel={ext ? 'noopener' : undefined}
+                      aria-current={isLeaf(c.href) ? 'page' : undefined}
+                    >
+                      {brand(sectionMenuLabel(c.href, c.label)).map((part, k, all) => (
+                        <>{part}{k < all.length - 1 && <span class="wordmark">PLATO</span>}</>
+                      ))}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      ))}
     </nav>
-
   </div>
 
   <div class="sidebar__foot">

@@ -1,14 +1,15 @@
 ---
-/* اللوجو لوحده فوق الصفحة، عايم على الورق: مفيش إطار ولا خلفية ولا صورة.
+/* العلامة نفسها فوق الصفحة: الشعار الأحمر، من غير كلمة جنبه.
    مش لينك: الضغط بيلفّه ٣٦٠ درجة ويرجع مكانه، مفيش تنقل ولا اهتزاز. */
+import LogoMark from '../LogoMark.astro';
 type Props = { label?: string };
 const { label = 'PLATO' } = Astro.props;
 ---
 
-<section class="brandtop" aria-label="PLATO">
-  <h1 class="brandtop__mark wordmark">
-    <button type="button" class="brandtop__flip" aria-label="PLATO">
-      <span class="brandtop__face">{label}</span>
+<section class="brandtop" aria-label={label}>
+  <h1 class="brandtop__mark">
+    <button type="button" class="brandtop__flip" aria-label={label}>
+      <span class="brandtop__face"><LogoMark size={220} cls="brandtop__glyph" /></span>
     </button>
   </h1>
 </section>
