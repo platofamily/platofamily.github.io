@@ -71,7 +71,15 @@ export const pageOf = () => {
 export function collectEditable(root: Element, prefix: string, page = ''): Editable[] {
   const out: Editable[] = [];
   root.querySelectorAll<HTMLElement>(SEL).forEach((el) => {
-    if (el.children.length > 0) return;
+    /* عنصر جواه عناصر تانية ومفيش نص مباشر = حاوية، مش نص.
+       لكن فقرة فيها «PLATO» ملفوفة في span هي نص واحد، فبتتاخد كلها. */
+    const ownText = Array.prototype.filter
+      .call(el.childNodes, (n: Node) => n.nodeType === 3)
+      .map((n: Node) => n.nodeValue || '')
+      .join('')
+      .trim();
+    if (el.children.length > 0 && !ownText) return;
+    if (el.parentElement && el.parentElement.closest('[data-edit-unit]')) return;
     if (el.closest(SKIP)) return;
     const value = (el.textContent || '').replace(/\s+/g, ' ').trim();
     if (value.length < 2) return;
@@ -106,6 +114,7 @@ export function collectEditable(root: Element, prefix: string, page = ''): Edita
     const parts = [near && near !== group ? near : group, rowName, type].filter(Boolean);
     const label = parts.join(' — ');
     const raw = prefix + pathOf(el, root);
+    el.dataset.editUnit = '1';
     out.push({ key: page ? `${page}|${raw}` : raw, value, el, group, label });
   });
   return out;
@@ -129,6 +138,26 @@ export function writeLocal(map: Record<string, string>) {
   }
 }
 
+/* اسم PLATO بيفضل بشكله في اللوجو حتى لو النص اتكتب من الإدارة:
+   بنلفّه في نفس الـ span اللي البناء بيحطه. */
+const setRichText = (el: HTMLElement, text: string) => {
+  if (!text.includes('PLATO')) {
+    el.textContent = text;
+    return;
+  }
+  const parts = text.split('PLATO');
+  el.textContent = '';
+  parts.forEach((part, i) => {
+    if (part) el.appendChild(document.createTextNode(part));
+    if (i < parts.length - 1) {
+      const mark = document.createElement('span');
+      mark.className = 'wordmark';
+      mark.textContent = 'PLATO';
+      el.appendChild(mark);
+    }
+  });
+};
+
 function applyMap(map: Record<string, string>, page = '') {
   if (!map || !Object.keys(map).length) return;
   const main = document.getElementById('main');
@@ -142,7 +171,7 @@ function applyMap(map: Record<string, string>, page = '') {
     const bare = page && node.key.startsWith(`${page}|`) ? node.key.slice(page.length + 1) : null;
     const next = map[node.key] ?? (bare ? map[bare] : undefined);
     if (typeof next === 'string' && next.trim() && next !== node.value) {
-      node.el.textContent = next;
+      setRichText(node.el, next);
     }
   });
 }
