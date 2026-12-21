@@ -130,13 +130,16 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   --fig-h: min(40vh, 520px, 46vw);
   direction: ltr;
   display: grid;
-  grid-template-columns: auto auto auto;
+  /* عمودين متساويين حوالين الفاصل، فالفاصل بيقع على منتصف الشاشة بالظبط،
+     وهو نفس محور دايرة العداد تحته */
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
   align-items: center;
   gap: calc(var(--fig-h) * 0.11);
 }
 .pl__brand {
   display: grid;
   justify-items: center;
+  justify-self: end;
   gap: calc(var(--fig-h) * 0.055);
   color: var(--logo);
 }
@@ -159,6 +162,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   background: linear-gradient(to bottom, rgba(171, 133, 44, 0) 0%, var(--gold) 22%, var(--gold) 78%, rgba(171, 133, 44, 0) 100%);
 }
 .pl__figure {
+  justify-self: start;
   position: relative;
   height: var(--fig-h);
   max-height: 100%;
