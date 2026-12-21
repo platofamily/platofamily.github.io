@@ -2768,6 +2768,8 @@ bdi { unicode-bidi: isolate; }
 .ring, .ring--lg { display: none !important; }
 /* مفيش letter-spacing على العناوين العربية */
 h1:not(.wordmark), h2, h3, h4, .gt__node, .num__label { letter-spacing: normal !important; }
+/* وكل نص عربي تاني: مفيش letter-spacing خالص، موجب أو سالب */
+.bye__ar, .figures__kicker, .figure__value, .door__title, .page-head__kicker, .slogan__by, .album-card__count, .contact__label, .pagenav__meta, .footer__current, .footer__sign-name, .invite__state, .ask__num, .footer__nav-h, .sec__date, .nature__label, .footer__sign-label, .sidebar__brand span, .hero__title, .lin__year, .lin__pass, .lin__base, .gen-frame__note, .shelf__note { letter-spacing: 0 !important; }
 /* النص ياخد عرضه كله، مفيش عمود فاضي */
 .prose, .prose p, .prose q, .prose--lead, .prose__first { max-width: none !important; }
 /* كارت الشُّعبة زي باقي الكروت */
