@@ -3496,3 +3496,29 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 
 /* ضغطة خفيفة على عناصر الشريط، من غير اهتزاز */
 .dock__item.is-pressed { transform: scale(.95); background-color: color-mix(in srgb, #17140f 7%, transparent); }
+
+/* ---------- نظام واحد للضغط والحالة الحالية، على كل عنصر تفاعلي ---------- */
+:where(a, button, [role="button"], .door, .card, .tab, .chip) {
+  transition: transform .09s var(--ease), background-color .09s var(--ease), color .09s var(--ease);
+}
+:where(a, button, [role="button"], .door, .card, .tab, .chip):active {
+  transform: scale(.97);
+  background-color: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+:where(.btn, .dock__item):active { transform: scale(.95); }
+
+/* الحالة الحالية: علامة واضحة وباقية بعد التحميل */
+:where([aria-current="page"], .is-current) {
+  color: var(--accent);
+  font-weight: 600;
+}
+:where(.sidebar__link, .footer__nav a, .dock__item)[aria-current="page"]::after {
+  content: "";
+}
+:where(.sidebar__link)[aria-current="page"] { box-shadow: inset 2px 0 0 var(--accent); }
+:where(.footer__nav a)[aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; }
+:where(.dock__item)[aria-current="page"] { background-color: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button, [role="button"], .door, .card, .tab, .chip):active { transform: none; }
+}
