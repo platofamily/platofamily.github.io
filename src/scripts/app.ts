@@ -306,21 +306,31 @@ function landFromSearch() {
   const word = normalize(new URLSearchParams(window.location.search).get('q') || '');
   const hash = decodeURIComponent(window.location.hash.replace('#', ''));
   if (!word) return true;
-  const root = (hash && document.getElementById(hash)) || document.querySelector('main');
+  /* مفيش مرساة: بندوّر في الصفحة كلها، لأن مش كل حاجة جوه main */
+  const root = (hash && document.getElementById(hash)) || document.querySelector('main') || document.body;
   if (!root) return false;
 
+  /* الكلمة ممكن تكون متقسّمة على أكتر من عنصر: «لقطات PLATO» على صفحة الميديا
+     «لقطات» في عقدة نص، و«PLATO» في عنصر العلامة جنبها. فلو الجملة كلها مش
+     موجودة في عقدة واحدة، بننوّر أطول جزء منها موجود. */
+  const needles = [word];
+  const parts = word.split(' ').filter(Boolean);
+  for (let n = parts.length - 1; n >= 1; n -= 1) needles.push(parts.slice(0, n).join(' '));
+
   let hit: HTMLElement | null = root.querySelector('mark.search__land');
-  if (!hit) {
+  let needle = word;
+  for (const candidate of hit ? [] : needles) {
+    needle = candidate;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const parent = node.parentElement;
         if (!parent || /^(SCRIPT|STYLE|MARK|TEXTAREA)$/.test(parent.tagName)) return NodeFilter.FILTER_REJECT;
-        return normalize(node.nodeValue || '').includes(word) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        return normalize(node.nodeValue || '').includes(needle) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       },
     });
     let node = walker.nextNode() as Text | null;
     while (node && !hit) {
-      const spans = locate(node.nodeValue || '', word);
+      const spans = locate(node.nodeValue || '', needle);
       if (spans.length) {
         const [from, to] = spans[0];
         const range = document.createRange();
