@@ -823,6 +823,11 @@
       ]
     },
     {
+      "id": "join-quote",
+      "type": "slogan",
+      "sloganId": "join"
+    },
+    {
       "id": "contact",
       "type": "linkLine",
       "anchor": "contact",

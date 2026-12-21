@@ -120,6 +120,7 @@ const archiveSections: SectionDef[] = [
 
 const joinSections: SectionDef[] = [
   { id: 'page', type: 'cardGrid', anchor: 'page', flush: true, cards: followCards.map((c, i) => ({ ...c, image: [covers.page, ...covers.levels][i] ?? covers.page })) },
+  { id: 'join-quote', type: 'slogan', sloganId: 'join' },
   {
     id: 'contact',
     type: 'linkLine',

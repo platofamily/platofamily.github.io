@@ -1296,6 +1296,9 @@ main { padding-block-start: var(--header-h); }
 .contact__label { font-size: var(--t-7); color: var(--muted); letter-spacing: .04em; }
 .contact__value { font-family: var(--font-head); font-weight: 600; font-size: var(--t-5); }
 
+/* خليك معانا: الاقتباس بيقف في الفراغ بين الكروت وسطر التواصل، بمساحة حواليه */
+.wrap--slogan:has(+ .linkline) { margin-block: clamp(34px, 8vw, 68px) clamp(22px, 4vw, 34px); }
+
 /* سطر واحد بيودّي على صفحة: اللينك كله، ومساحة اللمس ٤٤px */
 .linkline { padding-block: clamp(10px, 2.4vw, 18px); }
 .linkline__a {
