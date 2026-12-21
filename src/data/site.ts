@@ -73,12 +73,8 @@ export const sections: NavSection[] = [
       { label: 'جروب المستوى الثالث', href: links.group3 },
       { label: 'جروب المستوى الرابع', href: links.group4 },
       { label: 'التقديمات لأسرة PLATO', href: '/apply' },
+      { label: 'تواصل مع مقرر الأسرة', href: '/join/contact' },
     ],
-  },
-  {
-    label: 'تواصل مع مقرر الأسرة',
-    href: '/join/contact',
-    children: [],
   },
 ];
 

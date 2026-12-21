@@ -207,7 +207,6 @@ const homeSections: SectionDef[] = [
       { title: 'القيادات', href: '/archive#shelf' },
       { title: 'أرشيف PLATO', href: '/archive' },
       { title: 'خليك معانا', href: '/join', join: true },
-      { title: 'تواصل مع مقرر الأسرة', href: '/join/contact' },
     ],
   },
 ];
