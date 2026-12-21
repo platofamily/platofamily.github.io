@@ -251,6 +251,18 @@ export function pagerState(path: string, activeIndex: number): PagerState {
     }
   }
 
+  /* جذر القسم صفحة كمان: أول صفحة جوّاه هي اللي بعده، وأول صفحة جوّاه ترجع له.
+     الفراغ ده هو اللي كان بيقطّع السلسلة عند /join. */
+  if (section) {
+    const key = (v: string) => v.replace(/\/$/, '') || '/';
+    const inner = section.subs.filter((sub) => sub.href.startsWith('/'));
+    if (key(path) === key(section.root) && !pageNext && inner.length) {
+      pageNext = stepOf('page', inner[0].href, inner[0].label);
+    }
+    const at = inner.findIndex((sub) => key(sub.href.split('#')[0]) === key(path));
+    if (at === 0 && !pagePrev) pagePrev = stepOf('page', section.root, section.label);
+  }
+
   /* لو الخانتين بيروحوا نفس المكان، القسم مش بيتكرّر: خانة الصفحة هي اللي بتحمله */
   if (secPrev && pagePrev && secPrev.href === pagePrev.href) secPrev = null;
   if (secNext && pageNext && secNext.href === pageNext.href) secNext = null;
