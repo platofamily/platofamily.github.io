@@ -3415,3 +3415,9 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 /* زرار «ابدأ التصفح في الموقع» تحت المقولات */
 .browse-cta { display: flex; justify-content: center; padding-block: clamp(18px, 4vh, 34px) 0; }
 .browse-cta__btn { padding-inline: clamp(18px, 4vw, 28px); }
+
+/* العناوين بتفضل تحت الهيدر الثابت، مش وراه */
+.page-head,
+.sec,
+#main > section { scroll-margin-block-start: calc(var(--header-h) + 18px); }
+.grades__pct { text-align: start; }
