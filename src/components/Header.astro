@@ -38,6 +38,17 @@ const isHome = cleanPath(Astro.url.pathname, BASE) === '/';
 <script>
   /* العلامة: تروح للرئيسية من أولها، ولو انت عليها بالفعل تطلع لفوق */
   const home = document.querySelector<HTMLAnchorElement>('.site-header__logo[data-home-top]');
+  /* على اللمس: نفس اللفة عند الضغط. مفيش اهتزاز ولا حاجة تتحرك غير العلامة. */
+  const mark = home?.querySelector<SVGElement>('.site-header__mark');
+  const spin = () => {
+    if (!mark || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    mark.classList.remove('is-spinning');
+    void mark.getBoundingClientRect();
+    mark.classList.add('is-spinning');
+    mark.addEventListener('animationend', () => mark.classList.remove('is-spinning'), { once: true });
+  };
+  home?.addEventListener('pointerdown', spin);
+
   home?.addEventListener('click', (ev) => {
     const path = window.location.pathname.replace(/\/?$/, '/');
     const base = home.getAttribute('href') || '/';

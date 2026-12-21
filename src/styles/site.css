@@ -69,12 +69,26 @@
 .site-header__word:hover,
 .site-header__word:focus-visible { color: var(--ink); }
 .site-header__mark {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   color: var(--logo);
   transition: transform .6s var(--ease);
 }
-.site-header__logo:hover .site-header__mark { transform: rotate(45deg); }
+
+/* العلامة بتلف لفة كاملة واحدة، سريعة وخفيفة، وبترجع مكانها بالظبط.
+   في مساحة ٤٤px حوالين علامة ٢٨px، فالقُطر ٣٩.٦px — مش بتقص ولا بتلمس حاجة. */
+@keyframes mark-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-header__logo:hover .site-header__mark { animation: mark-spin .6s cubic-bezier(.32,.72,.28,1); }
+}
+.site-header__mark.is-spinning { animation: mark-spin .6s cubic-bezier(.32,.72,.28,1); }
+@media (prefers-reduced-motion: reduce) {
+  .site-header__logo:hover .site-header__mark,
+  .site-header__mark.is-spinning { animation: none; }
+}
 
 
 /* PLATO في الهيدر: نفس حروف اللوجو الأصلي، مش خط شبيه.
