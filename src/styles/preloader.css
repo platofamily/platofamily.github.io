@@ -127,7 +127,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 }
 .pl__lockup {
   /* التمثال هو المسطرة، وكل حاجة بتتحسب منه — نفس النسبة على كل المقاسات */
-  --fig-h: min(40vh, 520px, 46vw);
+  --fig-h: min(44vh, 560px, 50vw);
   direction: ltr;
   display: grid;
   /* عمودين متساويين حوالين الفاصل، فالفاصل بيقع على منتصف الشاشة بالظبط،
@@ -145,6 +145,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 }
 .pl__mark { display: block; width: calc(var(--fig-h) * 0.52); height: auto; }
 .pl__word {
+  color: #fff;
   direction: ltr;
   font-family: var(--font-head);
   font-weight: 700;
@@ -156,9 +157,10 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 }
 .pl__rule {
   width: 1px;
-  align-self: stretch;
-  height: auto;
-  min-height: 100%;
+  /* الشريط أصغر حاجة في المجموعة، وطاير ما بيلمسش حاجة: لا فوق ولا تحت ولا جنب */
+  align-self: center;
+  height: 56%;
+  min-height: 0;
   background: linear-gradient(to bottom, rgba(171, 133, 44, 0) 0%, var(--gold) 22%, var(--gold) 78%, rgba(171, 133, 44, 0) 100%);
 }
 .pl__figure {
@@ -309,7 +311,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 }
 
 @media (max-width: 600px) {
-  .pl__lockup { --fig-h: min(50vh, 480px, 58vw); gap: calc(var(--fig-h) * 0.10); }
+  .pl__lockup { --fig-h: min(46vh, 500px, 60vw); gap: calc(var(--fig-h) * 0.10); }
   .pl__count { font-size: 1rem; }
   }
 
