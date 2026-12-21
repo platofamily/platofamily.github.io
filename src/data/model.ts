@@ -182,7 +182,6 @@ const mediaSections: SectionDef[] = [
 
 const homeSections: SectionDef[] = [
   { id: 'hero', type: 'hero', tagline, secondary: { label: 'قدّم معانا', href: '/apply' } },
-  { id: 'quotes', type: 'pullLines', label: 'من كلام الأسرة', lines: sidebarQuote, hero: true },
   { id: 'browse', type: 'browseCta', label: 'ابدأ التصفح في الموقع', href: '/philosophy' },
   {
     id: 'numbers',
