@@ -365,6 +365,27 @@ export function sectionsEditor() {
       list.splice(index, 1);
       render();
     });
+    /* بساطة الطلب: سهم لفوق وسهم لتحت، مفيش سحب بالسحب */
+    const mkMove = (dir: -1 | 1, glyph: string, label: string) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ed__move';
+      b.textContent = glyph;
+      b.title = label;
+      b.setAttribute('aria-label', label);
+      b.disabled = dir === -1 ? index === 0 : index === list.length - 1;
+      b.addEventListener('click', (e) => {
+        e.preventDefault();
+        const to = index + dir;
+        if (to < 0 || to >= list.length) return;
+        const [moved] = list.splice(index, 1);
+        list.splice(to, 0, moved);
+        render();
+      });
+      return b;
+    };
+    sum.appendChild(mkMove(-1, '▲', 'قدّم القسم'));
+    sum.appendChild(mkMove(1, '▼', 'أخّر القسم'));
     sum.appendChild(handle);
     sum.appendChild(t);
     sum.appendChild(title);
