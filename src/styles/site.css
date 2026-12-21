@@ -3297,10 +3297,15 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   white-space: nowrap;
 }
 .grades__pct { color: var(--ink-2); }
-.grades__table th:first-child, .grades__table td:first-child { width: 30%; }
+.grades__table th:first-child, .grades__table td:first-child { width: 32%; }
+.grades__table th:nth-child(2), .grades__table td:nth-child(2) { width: 11%; }
+.grades__table th:nth-child(3), .grades__table td:nth-child(3) { width: 27%; }
+.grades__table th:nth-child(4), .grades__table td:nth-child(4) { width: 30%; }
+.grades__letter, .grades__num { font-size: var(--t-6); }
 @media (max-width: 430px) {
-  .grades__table { font-size: 11px; }
-  .grades__table th, .grades__table td { padding: 9px 7px; }
+  .grades__table { font-size: 12px; }
+  .grades__table th, .grades__table td { padding: 9px 6px; }
+  .grades__letter, .grades__num { font-size: 12px; }
 }
 /* زرار «ابدأ التصفح في الموقع» تحت المقولات */
 .browse-cta { display: flex; justify-content: center; padding-block: clamp(14px, 2.4vh, 22px) 0; }
