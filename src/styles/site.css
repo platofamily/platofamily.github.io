@@ -896,7 +896,7 @@ main { padding-block-start: var(--header-h); }
   background: #14110b;
   color: #efe6d6;
   border-block-start: 1px solid rgba(239, 230, 214, .16);
-  padding-block: clamp(38px, 6vw, 66px) clamp(112px, 15vw, 132px);
+  padding-block: clamp(38px, 6vw, 66px) 0;
 }
 
 [data-theme="night"] .footer {
@@ -2471,7 +2471,8 @@ body:not([data-path]) .ask { padding-block: clamp(16px, 4vw, 30px) clamp(24px, 6
 .flow__ph:nth-child(5n) { aspect-ratio: 1 / 1; }
 
 /* الفوتر: مساحة للشريط السفلي */
-.footer { padding-block-end: calc(120px + env(safe-area-inset-bottom, 0px)); }
+.footer { padding-block-end: calc(93px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 700px) { .footer { padding-block-end: calc(87px + env(safe-area-inset-bottom, 0px)); } }
 
 /* الرئيسية: تقفيل الفراغات الميتة */
 .ask { padding-block-end: 6px; }
