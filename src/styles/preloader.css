@@ -40,7 +40,7 @@ html[data-pl="skip"] .pl { display: none; }
   inset: 0;
   z-index: 500;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr);
   overflow: hidden;
   background: var(--paper);
   color: var(--ink);
@@ -123,11 +123,11 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   place-items: center;
   min-height: 0;
   overflow: visible;
-  padding: clamp(10px, 2vh, 24px) clamp(16px, 5vw, 56px);
+  padding: clamp(8px, 1.6vh, 20px) clamp(16px, 5vw, 56px) 0;
 }
 .pl__lockup {
   /* التمثال هو المسطرة، وكل حاجة بتتحسب منه — نفس النسبة على كل المقاسات */
-  --fig-h: min(44vh, 560px, 50vw);
+  --fig-h: min(38vh, 520px, 50vw);
   direction: ltr;
   display: grid;
   /* عمودين متساويين حوالين الفاصل، فالفاصل بيقع على منتصف الشاشة بالظبط،
@@ -190,7 +190,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
   justify-items: center;
   align-content: stretch;
   gap: 0;
-  padding: clamp(6px, 1.2vh, 14px) clamp(16px, 5vw, 56px) clamp(22px, 4vh, 44px);
+  padding: 0 clamp(16px, 5vw, 56px) clamp(22px, 4vh, 44px);
 }
 
 /* العدّاد جنب الساعة، بيقرأ كإنه عدّادها */
@@ -311,7 +311,7 @@ html[data-theme="night"] .pl__quote-by { color: var(--ink-2); opacity: .82; }
 }
 
 @media (max-width: 600px) {
-  .pl__lockup { --fig-h: min(46vh, 500px, 60vw); gap: calc(var(--fig-h) * 0.10); }
+  .pl__lockup { --fig-h: min(40vh, 460px, 56vw); gap: calc(var(--fig-h) * 0.10); }
   .pl__count { font-size: 1rem; }
   }
 
