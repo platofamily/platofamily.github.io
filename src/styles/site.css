@@ -1252,6 +1252,8 @@ main { padding-block-start: var(--header-h); }
   display: grid;
   gap: 12px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  /* كل كارت على قد محتواه: الكارت اللي فيه سطر واحد مايتسحبش لطول اللي جنبه */
+  align-items: start;
   max-width: 720px;
 }
 
