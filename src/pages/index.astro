@@ -16,13 +16,13 @@ const sections: SectionDef[] = MODEL.home;
 <Base preloader description="إحنا مش مجرد أسرة طلابية. إحنا PLATO.">
   {sections.filter((x) => x.type === 'brandTop').map((section) => <Section section={section} />)}
 
+  {sections.filter((x) => x.type === 'pullLines').map((section) => <Section section={section} />)}
+
   <HomeHeadline />
 
   <VideoCaption />
 
   <VideoSlot url={video?.url} poster={video?.poster} />
-
-  {sections.filter((x) => x.type === 'pullLines').map((section) => <Section section={section} />)}
 
   <div class="home-figures">
     {sections.filter((x) => x.type === 'numbers').map((section) => <Section section={section} />)}
