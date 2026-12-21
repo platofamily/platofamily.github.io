@@ -73,6 +73,7 @@ const PREVIEW_PAGES = [
 
       <nav class="admin__tabs" role="tablist">
         <button type="button" class="is-on" data-tab="sections">الأقسام</button>
+        <button type="button" data-tab="order">الترتيب</button>
         <button type="button" data-tab="albums">الألبومات</button>
         <button type="button" data-tab="content">النصوص</button>
         <button type="button" data-tab="settings">الإعدادات</button>
@@ -87,6 +88,15 @@ const PREVIEW_PAGES = [
         </div>
         <p class="admin__status" id="ed-status" role="status"></p>
         <div class="ed" id="ed-root"></div>
+      </div>
+
+      <div class="admin__tab" id="tab-order" hidden>
+        <div class="admin__tools">
+          <button class="btn btn--solid" type="button" id="order-save">تطبيق على الموقع</button>
+        </div>
+        <p class="admin__status" id="order-status" role="status"></p>
+        <p class="admin__note">القائمة اللي تحت هي ترتيب الموقع نفسه. سهم لفوق وسهم لتحت، والبادجير بيمشي على نفس الترتيب.</p>
+        <div class="ed" id="order-root"></div>
       </div>
 
       <div class="admin__tab" id="tab-albums" hidden>
@@ -1094,12 +1104,128 @@ const PREVIEW_PAGES = [
     if (res.ok) await loadCopy();
   });
 
+  /* ---------- ترتيب القائمة: سهمين لكل حاجة، والبادجير بيتبعه ---------- */
+  type OrderItem = { href: string; label: string };
+  type OrderSection = { href: string; label: string; children: OrderItem[] };
+  let orderModel: OrderSection[] | null = null;
+  let orderBusy = false;
+
+  async function buildOrderModel(): Promise<OrderSection[]> {
+    const doc = await loadFrame(BASE);
+    const sc = doc.querySelector('.sidebar__scroll');
+    const out: OrderSection[] = [];
+    if (!sc) return out;
+    let current: OrderSection | null = null;
+    sc.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => {
+      const href = a.getAttribute('href') || '';
+      if (!href) return;
+      const isSection = a.classList.contains('sidebar__link');
+      const labelEl = isSection ? a.querySelector('span:not(.sidebar__num)') : a;
+      const label = ((labelEl && labelEl.textContent) || a.textContent || '').trim().replace(/\s+/g, ' ');
+      if (isSection) {
+        current = { href, label, children: [] };
+        out.push(current);
+      } else if (current) {
+        (current as OrderSection).children.push({ href, label });
+      }
+    });
+    return out;
+  }
+
+  function renderOrder() {
+    const root = $('order-root');
+    if (!root || !orderModel) return;
+    root.innerHTML = '';
+    const move = (list: { href: string }[], i: number, dir: -1 | 1) => {
+      const to = i + dir;
+      if (to < 0 || to >= list.length) return;
+      const [m] = list.splice(i, 1);
+      list.splice(to, 0, m);
+      renderOrder();
+    };
+    const arrows = (list: { href: string }[], i: number) => {
+      const box = document.createElement('span');
+      box.className = 'ed__moves';
+      const up = document.createElement('button');
+      up.type = 'button'; up.className = 'ed__move'; up.textContent = '▲';
+      up.title = 'فوق'; up.disabled = i === 0;
+      up.addEventListener('click', () => move(list, i, -1));
+      const down = document.createElement('button');
+      down.type = 'button'; down.className = 'ed__move'; down.textContent = '▼';
+      down.title = 'تحت'; down.disabled = i === list.length - 1;
+      down.addEventListener('click', () => move(list, i, 1));
+      box.appendChild(up); box.appendChild(down);
+      return box;
+    };
+
+    orderModel.forEach((section, i) => {
+      const row = document.createElement('div');
+      row.className = 'ed__sec ed__sec--open';
+      const head = document.createElement('div');
+      head.className = 'ed__row';
+      head.appendChild(arrows(orderModel as { href: string }[], i));
+      const t = document.createElement('span');
+      t.className = 'ed__sectitle';
+      t.textContent = section.label;
+      head.appendChild(t);
+      row.appendChild(head);
+      const kids = document.createElement('div');
+      kids.className = 'ed__kids';
+      section.children.forEach((child, j) => {
+        const kr = document.createElement('div');
+        kr.className = 'ed__row ed__row--kid';
+        kr.appendChild(arrows(section.children, j));
+        const kt = document.createElement('span');
+        kt.textContent = child.label;
+        kr.appendChild(kt);
+        kids.appendChild(kr);
+      });
+      row.appendChild(kids);
+      root.appendChild(row);
+    });
+  }
+
+  window.addEventListener('plato:order-open', () => {
+    void (async () => {
+      if (orderModel) {
+        renderOrder();
+        return;
+      }
+      const root = $('order-root');
+      if (root) root.innerHTML = '<p class="admin__status">جاري التحميل…</p>';
+      try {
+        orderModel = await buildOrderModel();
+      } catch {
+        orderModel = [];
+      }
+      renderOrder();
+    })();
+  });
+
+  $('order-save')?.addEventListener('click', () => {
+    void (async () => {
+      if (!orderModel || orderBusy) return;
+      const btn = $('order-save') as HTMLButtonElement | null;
+      const st = $('order-status');
+      orderBusy = true;
+      if (btn) { btn.disabled = true; btn.textContent = 'بننشر…'; }
+      const navOrder = {
+        sections: orderModel.map((s) => s.href),
+        children: Object.fromEntries(orderModel.map((s) => [s.href, s.children.map((c) => c.href)])),
+      };
+      const res = await publishSitePatch({ navOrder });
+      if (st) { st.textContent = res.message; st.dataset.state = res.ok ? 'ok' : 'err'; }
+      if (btn) { btn.disabled = false; btn.textContent = 'تطبيق على الموقع'; }
+      orderBusy = false;
+    })();
+  });
+
   document.querySelectorAll<HTMLElement>('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-tab]').forEach((b) => b.classList.remove('is-on'));
       btn.classList.add('is-on');
       const name = btn.dataset.tab || 'content';
-      ['sections', 'albums', 'content', 'team', 'settings', 'guide'].forEach((tab) => {
+      ['sections', 'order', 'albums', 'content', 'team', 'settings', 'guide'].forEach((tab) => {
         const el = document.getElementById(`tab-${tab}`);
         if (el) el.hidden = tab !== name;
       });
@@ -1109,6 +1235,7 @@ const PREVIEW_PAGES = [
       }
       if (name === 'team') window.dispatchEvent(new Event('plato:team-open'));
       if (name === 'sections') window.dispatchEvent(new Event('plato:sections-open'));
+      if (name === 'order') window.dispatchEvent(new Event('plato:order-open'));
     });
   });
 </script>

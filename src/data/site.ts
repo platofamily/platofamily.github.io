@@ -1,4 +1,6 @@
 // إعدادات الموقع ومسارات الأقسام. كل النصوص هنا منقولة من ملف المواصفات حرفياً.
+import fs from 'node:fs';
+import path from 'node:path';
 const RAW_BASE = import.meta.env.BASE_URL || '/';
 export const BASE = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`;
 // أصل الموقع الكامل (بيتغيّر من astro.config.mjs: site)
@@ -93,12 +95,41 @@ export const leadershipHashes = ['#shelf', '#timeline'];
 
 const archiveAt = sections.findIndex((s) => s.label === 'أرشيف PLATO');
 
-// ترتيب التنقل: «القيادات» بين «بنعمل ايه» و«أرشيف PLATO»، والباقي زي ما هو.
-export const navSections: NavSection[] = [
-  ...sections.slice(0, archiveAt),
-  leadershipNav,
-  ...sections.slice(archiveAt),
-];
+/* ترتيب التنقل بييجي من public/data/site.json لو موجود (navOrder)،
+   وبيرجع للترتيب المكتوب هنا لو مش موجود. الإدارة بتكتب فيه بسهمين. */
+type NavOrder = { sections?: string[]; children?: Record<string, string[]> };
+
+const readNavOrder = (): NavOrder => {
+  try {
+    const file = path.join(process.cwd(), 'public', 'data', 'site.json');
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return (data && data.navOrder) || {};
+  } catch {
+    return {};
+  }
+};
+
+const orderBy = <T>(items: T[], keyOf: (item: T) => string, order?: string[]): T[] => {
+  if (!order || !order.length) return items;
+  const at = new Map(order.map((href, i) => [href, i]));
+  /* الفرز مستقر: اللي مش مذكور في الترتيب بيفضل في مكانه في الآخر */
+  return [...items].sort((a, b) => {
+    const ia = at.has(keyOf(a)) ? (at.get(keyOf(a)) as number) : Number.MAX_SAFE_INTEGER;
+    const ib = at.has(keyOf(b)) ? (at.get(keyOf(b)) as number) : Number.MAX_SAFE_INTEGER;
+    return ia - ib;
+  });
+};
+
+const navOrder = readNavOrder();
+
+export const navSections: NavSection[] = orderBy(
+  [...sections.slice(0, archiveAt), leadershipNav, ...sections.slice(archiveAt)],
+  (section) => section.href,
+  navOrder.sections,
+).map((section) => ({
+  ...section,
+  children: orderBy(section.children, (child) => child.href, (navOrder.children || {})[section.href]),
+}));
 
 // الشريط السفلي: القائمة مفصولة بصرياً، وبعدها عناصر التنقل بالترتيب.
 export const bottomBar = [
