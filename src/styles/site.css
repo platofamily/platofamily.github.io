@@ -908,7 +908,7 @@ main { padding-block-start: var(--header-h); }
 }
 
 @media (min-width: 880px) {
-  .footer__inner { grid-template-columns: 1.35fr .65fr; }
+  .footer__inner { grid-template-columns: 1fr 1fr; }
 }
 
 .footer__brand {
@@ -3314,7 +3314,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 /* --------------------------- سطر الفيديو --------------------------- */
 /* بيخصّ الفيديو: أصغر وأهدى، قريب من المكان، ومسافة فوقه أكتر من تحته. */
 .vidcap {
-  padding-block: clamp(6px, 1.4vw, 12px) 0;
+  padding-block: 0;
   background: none;
   border: 0;
 }
@@ -3336,15 +3336,15 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 /* نصّين، والوقفة بينهم هي التصميم: الأول أخف شوية، والتاني هو اللي بيقفل السطر.
    من غير letterspacing (عربي)، ومن غير أي حركة. */
 .homehead {
-  padding-block: 0 clamp(12px, 2.2vw, 22px);
+  padding-block: clamp(6px, 1.4vw, 14px) clamp(6px, 1vw, 10px);
   background: none;
   border: 0;
 }
 .homehead__line {
   margin: 0;
   font-family: var(--font-head);
-  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.85rem);
-  line-height: 1.45;
+  font-size: var(--t-2);
+  line-height: 1.3;
   letter-spacing: 0;
   text-align: center;
   color: var(--ink);
@@ -3359,7 +3359,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
    من الفيديو اللي جوّه، ويسيب فراغ تحته ويرفع الصفحة لما الفيديو ينزل. */
 .videoslot {
   width: min(100%, 980px);
-  margin: clamp(6px, 2vw, 18px) auto clamp(32px, 2.6vw, 38px);
+  margin: clamp(12px, 2.2vw, 22px) auto clamp(32px, 2.6vw, 38px);
   padding-inline: clamp(16px, 5vw, 40px);
 }
 .videoslot--reserved { background: none; }
@@ -3405,6 +3405,17 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .videoslot__player { position: relative; }
 .videoslot__still[hidden], .videoslot__player[hidden] { display: none; }
 .videoslot.is-still { cursor: pointer; }
+
+/* الترجمة العربية: مقروءة على الموبايل، وبخلفية هادية تحت الكروت بتاعة الفيلم */
+.videoslot__player::cue {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 2.2vw, 19px);
+  line-height: 1.5;
+  color: #f7f2e8;
+  background: rgba(20, 17, 11, .78);
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
 
 /* PLATO جوّه اسم في الدوك أو القائمة: نفس مقاس النص حواليه، ومش بيمنع اللف */
 .dock__label .wordmark,
