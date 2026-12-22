@@ -3319,9 +3319,11 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
   border: 0;
 }
 .vidcap__line {
-  margin: 0;
+  /* سطر الترجمة تحت العنوان: بيلف على سطرين على الموبايل بدل ما يتزنق في سطر واحد */
+  margin: 0 auto;
+  max-width: 32ch;
   font-family: var(--font-body);
-  font-size: var(--t-6);
+  font-size: clamp(.9rem, .86rem + .25vw, 1.05rem);
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0;
