@@ -150,30 +150,13 @@ export const sectionModels: SectionModel[] = navSections
 
 /* الأقسام كلها بترتيب القائمة، بما فيها اللي مدخلها مرساة (زي «القيادات والأجيال»).
    السلسلة بتمشي عليها، بس بتتخطى أي وجهة على نفس الصفحة اللي انت واقف عليها. */
-export const pagerSections: SectionModel[] = navSections.map((section, index) => {
-  const known = sectionModels.find((model) => model.root === section.href);
-  if (known) return known;
-  const numbered = navSections.filter((x) => !UNNUMBERED.includes(x.href));
-  return {
-    root: section.href,
-    label: UNNUMBERED.includes(section.href)
-      ? pageName(section.href, section.label)
-      : `${arNum(numbered.indexOf(section) + 1)} ${pageName(section.href, section.label)}`,
-    subs: section.children
-      .filter((child) => !child.href.startsWith('http'))
-      .map((child) => {
-        const [, hash = ''] = child.href.split('#');
-        return { href: child.href, hash: hash ? `#${hash}` : '', label: sectionMenuLabel(child.href, child.label) };
-      }),
-  };
-});
 
-export const topLevels: { href: string; label: string }[] = [
+
+[] = [
   { href: '/', label: pageName('/', 'الرئيسية') },
   ...sectionModels.map((section) => ({ href: section.root, label: section.label })),
 ];
 
-;
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 export const arDigits = (value: number) =>
@@ -182,25 +165,8 @@ export const arDigits = (value: number) =>
     .map((d) => AR_DIGITS[Number(d)] ?? d)
     .join('');
 
-export function sectionFor(path: string): SectionModel | null {
-  return (
-    sectionModels.find(
-      (section) => section.root === path || section.subs.some((sub) => sub.href.split('#')[0] === path),
-    ) || null
-  );
-}
-
 /* الجزء الثابت: صفحة فرعية بمسارها الخاص (زي ميديا PLATO)، مش جزء بالهاش */
 export type PagerStep = { kind: 'page' | 'section'; href: string; title: string };
-export type PagerState = {
-  level: 'top' | 'sub';
-  meta: string;
-  pagePrev: PagerStep | null;
-  pageNext: PagerStep | null;
-  secPrev: PagerStep | null;
-  secNext: PagerStep | null;
-};
-
 const stepOf = (kind: 'page' | 'section', href: string, title: string): PagerStep => ({ kind, href, title });
 
 /* أربع خانات ثابتة، واللافتة بتتبع الوجهة مش الموضع:
@@ -209,10 +175,3 @@ const stepOf = (kind: 'page' | 'section', href: string, title: string): PagerSte
    - مفيش خانتين بيروحوا نفس المكان، والخانة اللي ملهاش وجهة مش بتترسم. */
 /* المسار اللي انت ماشي فيه: صفحات القسم اللي انت جوّاه (أو الأقسام الرئيسية لو انت برّه).
    ده اللي بيترسم كعلامات في البيجر، ورقم الموضع بيتحسب منه. */
-export type Chain = {
-  title: string;
-  items: { href: string; label: string; current: boolean }[];
-  index: number;
-  total: number;
-};
-
