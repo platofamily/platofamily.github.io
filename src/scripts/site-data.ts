@@ -14,6 +14,8 @@ export type SiteData = {
   video?: { url: string; poster?: string; caption?: string };
   /* نص الصفحات المنشور من الإدارة: مسار الصفحة → مفتاح العنصر → النص */
   pageText?: Record<string, Record<string, string>>;
+  /* النص اللي اتشال لما اتعمل التعديل: {صفحة: {مفتاح العنصر: النص القديم}} */
+  pageTextOld?: Record<string, Record<string, string>>;
 };
 
 export const PREVIEW_KEY = 'plato-preview';

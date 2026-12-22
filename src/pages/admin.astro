@@ -438,6 +438,9 @@ const PREVIEW_PAGES = [
   let siteModel: SiteData | null = null;
   let overrides: Record<string, string> = {};
   let published: Record<string, string> = {};
+  /* النص الأصلي لكل خانة وقت ما الصفحة اتحمّلت: بيتنشر مع أول تعديل،
+     عشان فهرس البحث يعرف يشيل الكلمة القديمة بدل ما يفضل يدوّر عليها. */
+  const originals: Record<string, string> = {};
 
   /* إطار مخفي بيحمّل الصفحة الحقيقية، وبندير منه قائمة النصوص.
      كده مفاتيح النص بتتطابق مع اللي الموقع بيطبّقه بالظبط. */
@@ -519,6 +522,7 @@ const PREVIEW_PAGES = [
         box.appendChild(sum);
         group.items.forEach((item) => {
           const value = overrides[item.key] ?? published[item.key] ?? item.value;
+          if (!(item.key in originals)) originals[item.key] = item.value;
           const wrap = document.createElement('label');
           wrap.className = 'admin__item';
           wrap.dataset.label = item.label;
@@ -667,7 +671,18 @@ const PREVIEW_PAGES = [
       if (!page || !field || !value) return;
       pageText[page] = { ...(pageText[page] || {}), [field]: value };
     });
-    return { ...base, text, pageText };
+    /* النص اللي التعديل شاله: بيتحفظ أول مرة بس، ومش بيتكتب فوقه تاني. */
+    const pageTextOld: Record<string, Record<string, string>> = { ...((base as any).pageTextOld || {}) };
+    Object.keys(pageText).forEach((page) => {
+      const fields = pageText[page] || {};
+      Object.keys(fields).forEach((field) => {
+        const old = originals[`${page}|${field}`];
+        if (!old) return;
+        if (pageTextOld[page] && pageTextOld[page][field]) return;
+        pageTextOld[page] = { ...(pageTextOld[page] || {}), [field]: old };
+      });
+    });
+    return { ...base, text, pageText, pageTextOld };
   }
 
   async function publish() {

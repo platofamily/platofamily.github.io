@@ -1,4 +1,6 @@
 import type { APIRoute } from 'astro';
+import fs from 'node:fs';
+import path from 'node:path';
 import { searchIndex } from '../data/search';
 import { philosophy } from '../data/philosophy';
 import { about } from '../data/about';
@@ -87,15 +89,63 @@ const bodies: Record<string, string> = {
   ),
 };
 
+/* تعديلات النصوص اللي بتتنشر من لوحة الإدارة بتتطبق في المتصفح، والفهرس بيتولد
+   من الأصل — فبيفضل يدوّر على الكلمة اللي اتشالت. هنا بنعمل العكس: بنشيل النص
+   القديم ونحط الجديد، عشان البحث يلاقي اللي على الصفحة مش اللي كان. */
+type Overrides = { pageText: Record<string, Record<string, string>>; pageTextOld: Record<string, Record<string, string>> };
+
+const readOverrides = (): Overrides => {
+  try {
+    const file = path.join(process.cwd(), 'public', 'data', 'site.json');
+    const data = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, any>;
+    const pageText: Record<string, Record<string, string>> = { ...(data.pageText || {}) };
+    /* المفاتيح القديمة شكلها «/صفحة|مفتاح» — بنفكّها لنفس الشكل. */
+    Object.keys(data.text || {}).forEach((key) => {
+      const bar = key.indexOf('|');
+      if (bar <= 0) return;
+      const page = key.slice(0, bar);
+      const field = key.slice(bar + 1);
+      if (!page.startsWith('/') && !page.startsWith('*')) return;
+      pageText[page] = { ...(pageText[page] || {}), [field]: data.text[key] };
+    });
+    return { pageText, pageTextOld: data.pageTextOld || {} };
+  } catch {
+    return { pageText: {}, pageTextOld: {} };
+  }
+};
+
+const pageOfKey = (key: string) => {
+  const bare = key.split('#')[0] || '/';
+  return bare === '/' ? '/' : bare.replace(/\/$/, '');
+};
+
+const applyOverrides = (body: string, page: string, ov: Overrides) => {
+  let out = body;
+  for (const pageKey of [page, `${page}/`, page === '/' ? '/' : page]) {
+    const fields = ov.pageText[pageKey];
+    const olds = ov.pageTextOld[pageKey];
+    if (!fields) continue;
+    Object.keys(fields).forEach((field) => {
+      const next = (fields[field] || '').trim();
+      const prev = olds ? (olds[field] || '').trim() : '';
+      if (!next || !prev || prev === next) return;
+      out = out.split(prev).join(next);
+    });
+  }
+  return out;
+};
+
 export const GET: APIRoute = () =>
   new Response(
     JSON.stringify(
-      searchIndex.map((item) => ({
-        t: item.t,
-        s: item.s,
-        h: item.h,
-        b: bodies[item.k || item.h] || bodies[item.h] || '',
-      })),
+      (() => {
+        const ov = readOverrides();
+        return searchIndex.map((item) => {
+          const key = item.k || item.h;
+          const raw = bodies[key] || bodies[item.h] || '';
+          return { t: item.t, s: item.s, h: item.h, b: applyOverrides(raw, pageOfKey(key), ov) };
+        });
+      })(),
     ),
     { headers: { 'content-type': 'application/json; charset=utf-8' } },
   );
