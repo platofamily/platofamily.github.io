@@ -51,3 +51,24 @@ const sections: SectionDef[] = MODEL.home;
   </section>
 
 </Base>
+
+<script>
+  /* الفيلم لازم يبان كامل في أول شاشة: بنقيس اللي فاضل تحت العنوان
+     والسطر بتاعه، وبنحط للفيديو أقصى عرض يمكّنه من ١٦:٩ جوه الباقي. */
+  const fitFilm = () => {
+    const slot = document.querySelector<HTMLElement>('.videoslot');
+    if (!slot) return;
+    slot.style.removeProperty('--fit-w');
+    const cs = getComputedStyle(slot);
+    const pad = (parseFloat(cs.paddingInlineStart) || 0) + (parseFloat(cs.paddingInlineEnd) || 0);
+    const top = slot.getBoundingClientRect().top + window.scrollY;
+    const room = window.innerHeight - top - 10;
+    if (room <= 80) return;
+    const width = Math.min(window.innerWidth, room * (16 / 9) + pad);
+    slot.style.setProperty('--fit-w', `${Math.round(width)}px`);
+  };
+  fitFilm();
+  window.addEventListener('load', fitFilm);
+  window.addEventListener('resize', fitFilm, { passive: true });
+  window.addEventListener('orientationchange', fitFilm);
+</script>

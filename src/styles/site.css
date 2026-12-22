@@ -1880,6 +1880,10 @@ html.js .reveal.is-in { opacity: 1; }
 .pull--hero { border-block-start: 1px solid var(--rule-soft); background: none; padding-block: clamp(24px, 5vw, 44px); }
 .pull--hero .pull__text { display: grid; gap: 6px; font-size: var(--t-3); }
 .pull__line { display: block; }
+/* السطور التلاتة في أول الرئيسية: صندوق السطر أضيق والخط أكبر شوية،
+   عشان الكلام يبان أوضح والبلوك يبقى أقصر، والفيلم يفضل كامل في أول شاشة. */
+.pull--lines .pull__text { font-size: clamp(1.05rem, .95rem + .8vw, 1.5rem); line-height: 1.32; }
+.pull--lines { padding-block: clamp(14px, 2.4vw, 30px); }
 .pull__line:nth-child(2) { color: var(--accent); }
 
 @media (min-width: 760px) {
@@ -3271,7 +3275,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 .brandtop {
   display: flex;
   justify-content: center;
-  padding-block: clamp(28px, 7vw, 64px) clamp(10px, 2vw, 20px);
+  padding-block: clamp(16px, 3vw, 34px) clamp(6px, 1.2vw, 12px);
   background: none;
   border: 0;
 }
@@ -3284,7 +3288,7 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 /* مقاس العلامة: كبيرة زي ما كانت الكلمة، بس الشعار نفسه. */
 .brandtop__glyph {
   display: block;
-  width: clamp(96px, 24vw, 200px);
+  width: clamp(56px, 9vw, 96px);
   height: auto;
   margin-inline: auto;
 }
@@ -3360,7 +3364,9 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
    القسم عليه padding جانبي، فلو حطّينا النسبة عليه هو كمان كان بيطلع أطول
    من الفيديو اللي جوّه، ويسيب فراغ تحته ويرفع الصفحة لما الفيديو ينزل. */
 .videoslot {
-  width: min(100%, 980px);
+  /* العرض بيتحدد من اللي فاضل في أول شاشة بعد اللوجو والسطور والعنوان،
+     فالفيديو بيدخل كامل من غير سكرول، وبنسبته ١٦:٩ زي ما هي. */
+  width: min(100%, 980px, var(--fit-w, 100%));
   margin: clamp(12px, 2.2vw, 22px) auto clamp(32px, 2.6vw, 38px);
   padding-inline: clamp(16px, 5vw, 40px);
 }
@@ -3433,10 +3439,10 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 /* على الموبايل زي ما هي. على الشاشة الكبيرة بتاخد حضورها جوه عمود الصفحة
    نفسه، مش مركونة على الحرف الشمال وواخدة نص الصفحة فاضي. */
 @media (min-width: 1024px) {
-  .pull--lines { padding-block: clamp(52px, 6.4vw, 96px); }
+  .pull--lines { padding-block: clamp(18px, 2.6vw, 34px); }
   .pull--lines .pull__text {
-    font-size: clamp(1.6rem, 1.05rem + 1.6vw, 2.35rem);
-    line-height: 1.5;
+    font-size: clamp(1.5rem, 1.05rem + 1.2vw, 2rem);
+    line-height: 1.32;
     max-width: 26ch;
     margin-inline: auto;
     text-align: center;
