@@ -155,6 +155,17 @@ const PREVIEW_PAGES = [
       </div>
 
       <div class="admin__tab" id="tab-settings" hidden>
+        <h3 class="admin__pass-title">ألقاب القيادة</h3>
+        <p class="admin__note">اللقبين اللي بيظهروا جنب أسماء القيادة في الأجيال والخط الزمني. بيتكتبوا في مصدر الموقع نفسه، مش كنص متجاوز.</p>
+        <div class="admin__grid">
+          <label class="admin__field"><span>لقب المقرر</span><input id="role-head" type="text" dir="auto" /></label>
+          <label class="admin__field"><span>لقب النائب</span><input id="role-vice" type="text" dir="auto" /></label>
+        </div>
+        <div class="admin__tools">
+          <button class="btn btn--solid" type="button" id="role-push">تطبيق الألقاب</button>
+        </div>
+        <p class="admin__status" id="role-status" role="status"></p>
+
         <div class="admin__grid">
           <label class="admin__field"><span>المفتاح (token)</span><input id="set-token" type="text" dir="ltr" /></label>
           <label class="admin__field"><span>مالك الريبو على GitHub</span><input id="set-owner" type="text" dir="ltr" placeholder="platofamily" /></label>
@@ -260,7 +271,8 @@ const PREVIEW_PAGES = [
 
 <script>
   import { collectEditable, readLocal, writeLocal, type Editable } from '../scripts/content-lib';
-  import { loadSite, publishSite, previewSite, endPreview, publishPages, fetchApply, publishApply, publishSitePatch, fetchPassHash, publishPassHash } from '../scripts/admin-store';
+  import { loadSite, publishSite, previewSite, endPreview, publishPages, fetchApply, publishApply, publishSitePatch, fetchPassHash, publishPassHash, publishRoles } from '../scripts/admin-store';
+  import { roles } from '../data/roles';
   import type { SiteData } from '../scripts/site-data';
   import { renderPreview, readPreviewModel } from '../scripts/preview-render';
 
@@ -855,6 +867,26 @@ const PREVIEW_PAGES = [
     ls.set(SETTINGS_KEY, JSON.stringify(apps));
     const st = $('set-status');
     if (st) st.textContent = 'اتحفظت الإعدادات على الجهاز ده.';
+  });
+
+  {
+    const rh = $('role-head') as HTMLInputElement | null;
+    const rv = $('role-vice') as HTMLInputElement | null;
+    if (rh) rh.value = roles.head;
+    if (rv) rv.value = roles.vice;
+  }
+
+  $('role-push')?.addEventListener('click', async () => {
+    const st = $('role-status');
+    const head = ($('role-head') as HTMLInputElement | null)?.value.trim() || '';
+    const vice = ($('role-vice') as HTMLInputElement | null)?.value.trim() || '';
+    if (!head || !vice) {
+      if (st) st.textContent = 'اللقبين لازم يكونوا مكتوبين.';
+      return;
+    }
+    if (st) st.textContent = 'بننشر…';
+    const res = await publishRoles({ head, vice });
+    if (st) { st.textContent = res.message; st.dataset.state = res.ok ? 'ok' : 'err'; }
   });
 
   $('set-season-push')?.addEventListener('click', async () => {

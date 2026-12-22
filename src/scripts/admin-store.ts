@@ -389,6 +389,43 @@ export async function publishSitePatch(patch: Record<string, unknown>): Promise<
   }
 }
 
+/* ---------- ألقاب القيادة: بتتكتب في المصدر نفسه ---------- */
+const ROLES_PATH = 'src/data/roles.ts';
+
+/** بيغيّر اللقبين في src/data/roles.ts ويسيب باقي الملف زي ما هو. */
+export async function publishRoles(labels: { head: string; vice: string }): Promise<PublishResult> {
+  const { token, owner, repo, branch } = ghConfig();
+  if (!token) return { ok: false, message: 'محتاج التوكن الأول من تاب «النصوص».' };
+  const api = `https://api.github.com/repos/${owner}/${repo}/contents/${ROLES_PATH}`;
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  const clean = (v: string) => v.replace(/\\/g, '').replace(/'/g, '').trim();
+  try {
+    const head = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
+    if (head.status === 401) return { ok: false, message: 'التوكن غلط أو منتهي.' };
+    if (head.status === 403) return { ok: false, message: 'التوكن ملوش صلاحية Contents.' };
+    if (head.status !== 200) return { ok: false, message: 'مش لاقي ملف الأدوار في الريبو.' };
+    const meta = await head.json();
+    const text = fromBase64Utf8(String(meta.content || ''));
+    const next = text
+      .replace(/head:\s*'[^']*'/, `head: '${clean(labels.head)}'`)
+      .replace(/vice:\s*'[^']*'/, `vice: '${clean(labels.vice)}'`);
+    if (next === text) return { ok: false, message: 'مفيش تغيير في الألقاب.' };
+    const putBody: Record<string, unknown> = { message: 'ألقاب القيادة من لوحة الإدارة', content: toBase64(next), branch };
+    if (typeof meta.sha === 'string') putBody.sha = meta.sha;
+    const put = await fetch(api, { method: 'PUT', headers, body: JSON.stringify(putBody) });
+    if (!put.ok) return { ok: false, message: `فشل النشر (كود ${put.status}).` };
+    const done = await put.json().catch(() => null);
+    const commit = typeof done?.commit?.sha === 'string' ? done.commit.sha.slice(0, 7) : '';
+    return { ok: true, message: commit ? `اتنشرت الألقاب. الكوميت ${commit}.` : 'اتنشرت الألقاب.' };
+  } catch {
+    return { ok: false, message: 'مش قادر أوصل GitHub من المتصفح ده.' };
+  }
+}
+
 /* ---------- كلمة مرور اللوحة ---------- */
 const AUTH_PATH = 'public/data/admin-auth.json';
 
