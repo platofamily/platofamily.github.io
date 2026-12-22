@@ -50,7 +50,7 @@ export const work = {
     },
     {
       "id": "trips",
-      "image": "outings/outing-cover.webp",
+      "image": "outings/1.webp",
       "title": "الرحلات",
       "blocks": [
         {
@@ -61,7 +61,7 @@ export const work = {
     },
     {
       "id": "events",
-      "image": "events/events-cover.webp",
+      "image": "events/1.webp",
       "title": "الإيفنتات",
       "blocks": [
         {
@@ -101,7 +101,7 @@ export const work = {
     },
     {
       "id": "iftar",
-      "image": "ramadan/ramadan-iftar-images-cover.webp",
+      "image": "ramadan/1.webp",
       "title": "إفطار الفلاسفة السنوي",
       "paragraphs": [
         "يُعد الإفطار الرمضاني الجماعي من أبرز وأهم الإيفنتات التي تتميز بها أسرة PLATO، حيث نجحت الأسرة في تنظيم ٨ إفطارات رمضانية متتالية على مدار السنوات الثماني الأخيرة، لتصبح من الإيفنتات السنوية المميزة والمنتظرة على مستوى كلية الآداب.",

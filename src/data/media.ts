@@ -9,7 +9,7 @@ export const covers = {
 };
 
 export const events = {
-  cover: 'events/events-cover.webp',
+  cover: 'events/1.webp',
   album: seq(21).map((f) => `events/${f}`),
 };
 
@@ -19,12 +19,12 @@ export const exams = {
 };
 
 export const fayoum = {
-  cover: 'fayoum/fayoum-trip-cover.webp',
+  cover: 'fayoum/1.webp',
   album: seq(2).map((f) => `fayoum/${f}`),
 };
 
 export const outings = {
-  cover: 'outings/outing-cover.webp',
+  cover: 'outings/1.webp',
   album: seq(3).map((f) => `outings/${f}`),
 };
 
