@@ -143,9 +143,9 @@ export const season = {
 /* فيديو الصفحة الرئيسية: المكان محجوز من دلوقتي، فلو الفيديو نزل الصفحة مش هتتحرك.
    البيانات في site.json → video: { url, poster } */
 const DEFAULT_VIDEO = {
-  url: '/assets/video/plato-intro-4vg3fm.mp4',
+  url: '/assets/video/plato-intro-2263417a.mp4',
   poster: '/assets/video/plato-intro-poster.jpg',
-  caption: 'اسأل براحتك',
+  caption: 'الفيديو ده هيساعدك تبدأ رحلة المعرفة اللي بالمناسبة مبتنتهيش',
 };
 
 const readVideo = (): { url: string; poster?: string; caption?: string } | null => {

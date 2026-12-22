@@ -27,7 +27,6 @@ const { url = null, poster = null } = Astro.props;
         data-video
       >
         <source src={url} type="video/mp4" />
-        <track kind="captions" src="/assets/video/plato-intro-ar.vtt" srclang="ar" label="العربية" />
       </video>
       {poster && <img class="videoslot__still" src={poster} alt="" data-video-still hidden />}
       <span class="videoslot__frame" aria-hidden="true" />
