@@ -77,6 +77,7 @@ export function preloadCopy() {
     quoteTr: clean(pre.quoteTr) || 'اعرف نفسك',
     quoteBy: clean(pre.quoteBy) || 'نقش معبد أبولو في دلفي',
     entry: clean(pre.entry) || 'الدهشة بداية الفلسفة، هيَّا بنا نكتشف منابع الحكمة معًا.',
+    note: clean(pre.note) || 'نُسبت إلى الحكماء السبعة. كان معناها «اعرف حدودك»، حتى حوّلها أفلاطون إلى «اعرف روحك».',
   };
 }
 
