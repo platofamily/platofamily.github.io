@@ -32,7 +32,7 @@ export function videoEditor() {
 
   const current = h('p', 'admin__note');
   const captionField = h('label', 'admin__field');
-  const captionLabel = h('span', '', 'السطر اللي تحت الفيلم');
+  const captionLabel = h('span', '', 'السطر تحت العنوان (فوق الفيلم)');
   const captionInput = document.createElement('input');
   captionInput.type = 'text';
   captionInput.dir = 'auto';
