@@ -3482,14 +3482,16 @@ html.js .invite.is-in .invite__state { opacity: 1; transform: none; }
 /* الشاشات القصيرة (لابتوب ٧٢٠ و٧٤٠): الهيرو بياخد مساحة أقل
    عشان الفيديو يفضل محترم الحجم ولسه كامل فوق الدوك. */
 @media (max-height: 940px) {
-  .brandtop { padding-block: 8px 4px; }
-  .brandtop__glyph { width: 44px; }
-  .pull--lines { padding-block: 8px; }
-  .pull--lines .pull__text { font-size: 1rem; line-height: 1.24; }
-  .homehead { padding-block: 2px; }
-  .homehead__line { font-size: 1.3rem; line-height: 1.22; }
-  .vidcap__line { font-size: .86rem; }
-  .videoslot { margin-block: 8px auto 20px; }
+  /* أرضية مقروءة للهيرو: الكلام بينزل شوية على الشاشات القصيرة،
+     بس مش لدرجة إنه يبقى صغير على شاشة كبيرة. الفيلم بياخد اللي فاضل. */
+  .brandtop { padding-block: 14px 8px; }
+  .brandtop__glyph { width: 64px; }
+  .pull--lines { padding-block: 14px; }
+  .pull--lines .pull__text { font-size: 1.45rem; line-height: 1.28; }
+  .homehead { padding-block: 4px 6px; }
+  .homehead__line { font-size: 1.75rem; line-height: 1.24; }
+  .vidcap__line { font-size: .95rem; }
+  .videoslot { margin-block: 10px auto 22px; }
 }
 
 /* --------------------------- «شارك» في الفوتر --------------------------- */

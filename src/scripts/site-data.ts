@@ -11,7 +11,7 @@ export type SiteData = {
   albums: { id: string; title: string; cover: string; photos: string[] }[];
   events: { id: string; title: string; kind: string; count: string; href: string }[];
   /* فيلم الرئيسية: الملف والبوستر والسطر اللي تحته */
-  video?: { url: string; poster?: string; caption?: string };
+  video?: { url: string; poster?: string; caption?: string; light?: string };
   /* نص الصفحات المنشور من الإدارة: مسار الصفحة → مفتاح العنصر → النص */
   pageText?: Record<string, Record<string, string>>;
   /* النص اللي اتشال لما اتعمل التعديل: {صفحة: {مفتاح العنصر: النص القديم}} */

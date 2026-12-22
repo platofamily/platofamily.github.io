@@ -28,7 +28,7 @@ export function videoEditor() {
   const host = document.getElementById('video-panel');
   if (!host) return;
 
-  const state = { url: '', poster: '', caption: '' };
+  const state = { url: '', poster: '', caption: '', light: '' };
 
   const current = h('p', 'admin__note');
   const captionField = h('label', 'admin__field');
@@ -45,6 +45,13 @@ export function videoEditor() {
   filmInput.accept = 'video/mp4';
   filmField.append(filmInput);
 
+  const lightField = h('label', 'admin__field');
+  lightField.append(h('span', '', 'النسخة الخفيفة (mp4)'));
+  const lightInput = document.createElement('input');
+  lightInput.type = 'file';
+  lightInput.accept = 'video/mp4';
+  lightField.append(lightInput);
+
   const posterField = h('label', 'admin__field');
   posterField.append(h('span', '', 'بوستر الفيلم (صورة)'));
   const posterInput = document.createElement('input');
@@ -60,7 +67,7 @@ export function videoEditor() {
   status.setAttribute('role', 'status');
 
   const grid = h('div', 'admin__grid');
-  grid.append(captionField, filmField, posterField);
+  grid.append(captionField, filmField, lightField, posterField);
 
   host.append(
     h('h3', 'admin__pass-title', 'فيلم الرئيسية'),
@@ -82,6 +89,7 @@ export function videoEditor() {
       state.url = v.url || '';
       state.poster = v.poster || '';
       state.caption = v.caption || '';
+      state.light = v.light || '';
     }
     paint();
   });
@@ -92,6 +100,7 @@ export function videoEditor() {
     const caption = captionInput.value.trim();
     let url = state.url;
     let poster = state.poster;
+    let light = state.light;
 
     const film = filmInput.files?.[0];
     if (film) {
@@ -124,9 +133,25 @@ export function videoEditor() {
       poster = `/assets/video/${name}`;
     }
 
+    const lightFile = lightInput.files?.[0];
+    if (lightFile) {
+      status.textContent = 'بنرفع النسخة الخفيفة…';
+      const b64 = await toBase64(lightFile);
+      const name = `plato-intro-light-${hash(b64)}.mp4`;
+      const up = await uploadAsset(`public/assets/video/${name}`, b64, 'نسخة خفيفة من فيلم الرئيسية');
+      if (!up.ok) {
+        status.textContent = `النسخة الخفيفة ما اترفعتش: ${up.message}`;
+        status.dataset.state = 'err';
+        push.disabled = false;
+        return;
+      }
+      light = `/assets/video/${name}`;
+    }
+
     status.textContent = 'بننشر…';
     const patch: Record<string, unknown> = { video: { url, caption } };
     if (poster) (patch.video as Record<string, unknown>).poster = poster;
+    if (light) (patch.video as Record<string, unknown>).light = light;
     const res = await publishSitePatch(patch);
     status.textContent = res.message;
     status.dataset.state = res.ok ? 'ok' : 'err';
@@ -134,8 +159,10 @@ export function videoEditor() {
       state.url = url;
       state.poster = poster;
       state.caption = caption;
+      state.light = light;
       filmInput.value = '';
       posterInput.value = '';
+      lightInput.value = '';
       paint();
     }
     push.disabled = false;

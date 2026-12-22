@@ -1,10 +1,10 @@
 ---
 /* مكان الفيديو: محجوز بنسبة ١٦:٩ من دلوقتي، فالفيديو لما ينزل مفيش حاجة بتتحرك.
-   الفيلم مش بيتحمّل مع الصفحة: preload="none"، والبوستر هو اللي بيبان.
-   الضغطة بتشغّله جوّه الصفحة (playsinline)، والكنترولز بتاعته ظاهرة.
+   الفيلم مش بيتحمّل مع الصفحة: مفيش أي بايت بيتطلب قبل ما حد يدوس تشغيل،
+   والبوستر هو وش المكان. الضغطة بتشغّله جوّه الصفحة (playsinline)، والكنترولز ظاهرة.
    ولو الملف مافتتحش، المكان بيفضل واقف على صورة ثابتة — مش بيرجع فاضي ولا أسود. */
-type Props = { url?: string | null; poster?: string | null };
-const { url = null, poster = null } = Astro.props;
+type Props = { url?: string | null; poster?: string | null; light?: string | null };
+const { url = null, poster = null, light = null } = Astro.props;
 ---
 
 <section
@@ -16,7 +16,7 @@ const { url = null, poster = null } = Astro.props;
   <div class="videoslot__media">
     {url && (
       <>
-      {/* السرير الهادي: بيبان لو الفيديو مافتحش ومفيش صورة بديله */}
+      {/* السرير الهادي: بيبان لو الفيديو مافتتحش ومفيش صورة بديله */}
       <div class="videoslot__panel" aria-hidden="true"></div>
       <video
         class="videoslot__player"
@@ -25,9 +25,9 @@ const { url = null, poster = null } = Astro.props;
         preload="none"
         poster={poster || undefined}
         data-video
-      >
-        <source src={url} type="video/mp4" />
-      </video>
+        data-master={url}
+        data-light={light || undefined}
+      ></video>
       {poster && <img class="videoslot__still" src={poster} alt="" data-video-still hidden />}
       <span class="videoslot__frame" aria-hidden="true" />
       </>
@@ -36,12 +36,27 @@ const { url = null, poster = null } = Astro.props;
 </section>
 
 <script>
-  /* الفيديو لو مافتتحش (متصفح جوه تطبيق، شبكة بطيئة، ملف مش موجود):
+  /* الفيلم لو مافتتحش (متصفح جوه تطبيق، شبكة بطيئة، ملف مش موجود):
      بنشيل الفيديو ونسيب الصورة الثابتة في نفس المكان. */
   document.querySelectorAll<HTMLElement>('[data-video-slot]').forEach((slot) => {
     const video = slot.querySelector<HTMLVideoElement>('[data-video]');
     const still = slot.querySelector<HTMLImageElement>('[data-video-still]');
     if (!video) return;
+
+    /* نسخة أخف للشبكات الضعيفة: توفير البيانات أولاً، وبعدين نوع الاتصال،
+       وبعدين مقاس الشاشة. ومفيش حالة ما بنختارش فيها حاجة — الأستاذ هو الافتراضي. */
+    const master = video.dataset.master || '';
+    const light = video.dataset.light || master;
+    const pick = () => {
+      const conn = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+      if (conn && conn.saveData) return light;
+      const type = (conn && conn.effectiveType) || '';
+      if (type === 'slow-2g' || type === '2g' || type === '3g') return light;
+      if (window.innerWidth <= 480) return light;
+      return master;
+    };
+    /* بنحط المصدر من غير تحميل: preload=none، فمفيش طلب قبل التشغيل. */
+    if (master) video.src = pick() || master;
 
     const fail = () => {
       video.hidden = true;
@@ -51,7 +66,5 @@ const { url = null, poster = null } = Astro.props;
     };
 
     video.addEventListener('error', fail);
-    const source = video.querySelector('source');
-    source?.addEventListener('error', fail);
   });
 </script>

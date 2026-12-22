@@ -121,6 +121,7 @@
   "video": {
     "url": "/assets/video/plato-intro-e57f9661.mp4",
     "caption": "الفيديو ده هيساعدك تبدأ رحلة المعرفة اللي بالمناسبة مبتنتهيش",
-    "poster": "/assets/video/plato-intro-poster-d94d8ac7.jpg"
+    "poster": "/assets/video/plato-intro-poster-d94d8ac7.jpg",
+    "light": "/assets/video/plato-intro-light-e57f9661.mp4"
   }
 }

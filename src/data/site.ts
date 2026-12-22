@@ -145,10 +145,11 @@ export const season = {
 const DEFAULT_VIDEO = {
   url: '/assets/video/plato-intro-e57f9661.mp4',
   poster: '/assets/video/plato-intro-poster-d94d8ac7.jpg',
+  light: '/assets/video/plato-intro-light-e57f9661.mp4',
   caption: 'الفيديو ده هيساعدك تبدأ رحلة المعرفة اللي بالمناسبة مبتنتهيش',
 };
 
-const readVideo = (): { url: string; poster?: string; caption?: string } | null => {
+const readVideo = (): { url: string; poster?: string; caption?: string; light?: string } | null => {
   try {
     const file = path.join(process.cwd(), 'public', 'data', 'site.json');
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -157,6 +158,7 @@ const readVideo = (): { url: string; poster?: string; caption?: string } | null 
       return {
         url: v.url.trim(),
         poster: typeof v.poster === 'string' ? v.poster : undefined,
+        light: typeof v.light === 'string' && v.light.trim() ? v.light.trim() : undefined,
         caption: typeof v.caption === 'string' && v.caption.trim() ? v.caption.trim() : DEFAULT_VIDEO.caption,
       };
     }

@@ -22,7 +22,7 @@ const sections: SectionDef[] = MODEL.home;
 
   <VideoCaption caption={video?.caption} />
 
-  <VideoSlot url={video?.url} poster={video?.poster} />
+  <VideoSlot url={video?.url} poster={video?.poster} light={video?.light} />
 
   <div class="home-figures">
     {sections.filter((x) => x.type === 'numbers').map((section) => <Section section={section} />)}
